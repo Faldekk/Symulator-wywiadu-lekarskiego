@@ -22,6 +22,7 @@ class Exam(StrEnum):
     URINE = "urine"
     DOPPLER = "doppler"
     CT = "ct"
+    RTG ="rtg"
     CHEST_XRAY = "chest-xray"
     SINUS_XRAY = "sinus-xray"
     SINUS_CT = "sinus-ct"
@@ -55,6 +56,7 @@ TEST_NAMES = {
     Exam.HEAD_CT: ("tk glowy", "tomografia glowy"),
     Exam.HEAD_MRI: ("mr glowy", "mri glowy", "rezonans glowy", "rezonans magnetyczny glowy"),
     Exam.CELIAC: ("ttg", "ttg iga", "anty ttg iga", "przeciwciala przeciw transglutaminazie tkankowej iga", "serologia celiakii"),
+    Exam.RTG: ("rtg","rentgen", "zdjęcie rentgenowskie")
 }
 
 

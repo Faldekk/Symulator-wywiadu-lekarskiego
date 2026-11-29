@@ -17,7 +17,7 @@ Przećwiczyć wywiad lekarski w rozmowie z wirtualnym pacjentem. Zebrać objawy,
 ## Jak to działa
 
 - Obsługiwać interfejs za pomocą HTML, CSS i JavaScriptu, a zapytania przez Python i FastAPI.
-- Generować wypowiedzi pacjenta lokalnie przy użyciu Qwen 3.5 4B w Ollamie.
+- Generować wypowiedzi pacjenta lokalnie przy użyciu Bielik 4.5B v3.0 Instruct Q4_K_M w Ollamie.
 - Rozpoznawać mowę przez faster-whisper i odczytywać odpowiedzi przez Piper.
 - Przechowywać karty przypadków w plikach YAML. Korzystać z fikcyjnych wywiadów oraz wybranych syntetycznych wyników i rozpoznań z [Synthea](https://synthetichealth.github.io/downloads.html).
 - Traktować projekt jako ćwiczenie. Do oceny używać danych zapisanych w scenariuszu.
@@ -27,7 +27,7 @@ Przećwiczyć wywiad lekarski w rozmowie z wirtualnym pacjentem. Zebrać objawy,
 1. Zainstalować Python 3.12 i Ollamę. Włączyć Ollamę i pobrać model:
 
    ```powershell
-   ollama pull qwen3.5:4b
+   ollama pull hf.co/DevQuasar/speakleash.Bielik-4.5B-v3.0-Instruct-GGUF:Q4_K_M
    ```
 
 2. W folderze projektu uruchomić dwuklikiem `Uruchom czat.cmd`. Przy pierwszym uruchomieniu skrypt tworzy środowisko `.venv` i instaluje zależności z `requirements.txt`.
@@ -49,3 +49,5 @@ Przećwiczyć wywiad lekarski w rozmowie z wirtualnym pacjentem. Zebrać objawy,
 - `backend/tts/` — synteza mowy.
 - `backend/main/` — API i uruchamianie aplikacji.
 
+
+Aby wybrać inny model, ustawić zmienną PATIENT_MODEL przed uruchomieniem serwera.

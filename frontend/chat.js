@@ -2,8 +2,50 @@ const form = document.querySelector("form");
 const input = document.querySelector("#message");
 const button = form.querySelector("button");
 const messages = document.querySelector("#messages");
-const status = document.querySelector('#status');
+const status = document.querySelector("#status");
 const history = [];
+const diagnosisBox = document.querySelector("#diagnosis-box");
+let diagnosisSession;
+let diagnosisClosed = false;
+const diagnosisForm = document.querySelector("#diagnosis-form");
+
+diagnosisForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const field = document.querySelector("#disease-answer");
+  const submit = diagnosisForm.querySelector("button");
+  const feedback = document.querySelector("#diagnosis-feedback");
+  if (!field.value.trim() || submit.disabled) return;
+  submit.disabled = true;
+  try {
+    const response = await fetch("/api/diagnosis" + caseQuery, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        disease: field.value,
+        session_id: diagnosisSession,
+      }),
+    });
+    const data = await response.json();
+    if (!response.ok)
+      throw new Error(data.detail || "Błąd zapisu rozpoznania.");
+    diagnosisClosed = data.closed;
+    field.readOnly = data.closed;
+    document.querySelector("#diagnosis-score").value = data.score;
+    document.querySelector("#diagnosis-score-value").textContent =
+      data.score + "/100";
+    document.querySelector("#diagnosis-attempts").textContent =
+      "Pozostałe próby: " + data.remaining;
+    feedback.textContent = data.feedback;
+    if (data.reference)
+      feedback.textContent +=
+        " Rozpoznanie w karcie: " + data.reference + ". " + data.explanation;
+  } catch (error) {
+    feedback.textContent = error.message;
+  } finally {
+    submit.disabled = diagnosisClosed;
+  }
+});
+
 const testOrder = document.querySelector("#test-order");
 const testForm = document.querySelector("#test-form");
 const testName = document.querySelector("#test-name");
@@ -23,7 +65,8 @@ testForm.addEventListener("submit", async (event) => {
       body: JSON.stringify({ name, observed: [...facts.keys()] }),
     });
     const data = await response.json();
-    if (!response.ok) throw new Error(data.detail || "Nie udało się zlecić badania.");
+    if (!response.ok)
+      throw new Error(data.detail || "Nie udało się zlecić badania.");
     if (testOrder.hidden) return;
     if (orderedTests.has(data.test)) {
       status.textContent = "Wynik tego badania jest już w panelu pacjenta.";
@@ -46,11 +89,13 @@ const facts = new Map();
 const legacyCaseIds = ["headache", "thirst", "checkup", "home-reading"];
 const currentUrl = new URL(location.href);
 const selectedCase = currentUrl.searchParams.get("case_id");
-const caseNumber = Number(selectedCase) || legacyCaseIds.indexOf(selectedCase) + 1 || 1;
+const caseNumber =
+  Number(selectedCase) || legacyCaseIds.indexOf(selectedCase) + 1 || 1;
 const difficulty = document.querySelector("#difficulty");
-difficulty.value = currentUrl.searchParams.get("difficulty") === "hard" ? "hard" : "normal";
+difficulty.value =
+  currentUrl.searchParams.get("difficulty") === "hard" ? "hard" : "normal";
 const caseQuery = "?case_id=" + caseNumber + "&difficulty=" + difficulty.value;
-let trust = 55;
+let trust = 50;
 let factCount = 0;
 let visitStage = "Wywiad w toku";
 
@@ -64,7 +109,8 @@ function showStats() {
   document.querySelector("#visit-stats").hidden = false;
   document.querySelector("#trust-meter").value = trust;
   document.querySelector("#trust-value").textContent = trust + "/100";
-  document.querySelector("#interview-progress").textContent = "Zebrane informacje: " + facts.size + "/" + factCount;
+  document.querySelector("#interview-progress").textContent =
+    "Zebrane informacje: " + facts.size + "/" + factCount;
   document.querySelector("#visit-stage").textContent = visitStage;
 }
 
@@ -77,7 +123,8 @@ function showCaseLinks(cases) {
     if (number === caseNumber) link.setAttribute("aria-current", "page");
     list.append(link);
   }
-  document.querySelector("#current-case").textContent = "Przypadek " + caseNumber;
+  document.querySelector("#current-case").textContent =
+    "Przypadek " + caseNumber;
   const randomButton = document.querySelector("#random-case");
   const otherCases = cases.filter((number) => number !== caseNumber);
   randomButton.disabled = !otherCases.length;
@@ -101,7 +148,16 @@ function showFacts(details) {
   }
 }
 
-function showLabs({ labs, lab_note, normal_count, source, test, finding, indication, matched_facts }) {
+function showLabs({
+  labs,
+  lab_note,
+  normal_count,
+  source,
+  test,
+  finding,
+  indication,
+  matched_facts,
+}) {
   if (!labs.length && !normal_count && !finding) return;
 
   document.querySelector("#lab-panel").hidden = false;
@@ -111,8 +167,13 @@ function showLabs({ labs, lab_note, normal_count, source, test, finding, indicat
   title.textContent = test;
   const summary = document.createElement("p");
   summary.className = "lab-summary";
-  summary.textContent = finding ? source : (labs.length ? "Poza zakresem: " + labs.length : "Bez odchyleń")
-    + " · W zakresie: " + normal_count + " · " + source;
+  summary.textContent = finding
+    ? source
+    : (labs.length ? "Poza zakresem: " + labs.length : "Bez odchyleń") +
+      " · W zakresie: " +
+      normal_count +
+      " · " +
+      source;
   group.append(title, summary);
   if (finding) {
     const findingText = document.createElement("p");
@@ -135,7 +196,8 @@ function showLabs({ labs, lab_note, normal_count, source, test, finding, indicat
     const explanation = document.createElement("p");
     explanation.className = "lab-summary";
     explanation.textContent = indication;
-    if (matched_facts.length) explanation.textContent += " " + matched_facts.join(", ") + ".";
+    if (matched_facts.length)
+      explanation.textContent += " " + matched_facts.join(", ") + ".";
     group.append(explanation);
   }
 
@@ -176,7 +238,10 @@ function showActions(options) {
     choice.addEventListener("click", async () => {
       choice.disabled = true;
       try {
-        const response = await fetch("/api/actions/" + encodeURIComponent(id) + caseQuery, { method: "POST" });
+        const response = await fetch(
+          "/api/actions/" + encodeURIComponent(id) + caseQuery,
+          { method: "POST" },
+        );
         if (!response.ok) throw new Error();
         const data = await response.json();
         const { result, finished } = data;
@@ -194,7 +259,8 @@ function showActions(options) {
         }
       } catch {
         choice.disabled = false;
-        status.textContent = "Nie udało się wykonać czynności. Spróbuj ponownie.";
+        status.textContent =
+          "Nie udało się wykonać czynności. Spróbuj ponownie.";
       }
     });
     actions.append(choice);
@@ -214,17 +280,31 @@ form.addEventListener("submit", async (event) => {
     const response = await fetch("/api/chat" + caseQuery, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, history: history.slice(-8), trust }),
+      body: JSON.stringify({ text, history: history.slice(-20), trust }),
     });
     const data = await response.json();
-    if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Nie udało się wysłać wiadomości.");
+    if (!response.ok)
+      throw new Error(
+        typeof data.detail === "string"
+          ? data.detail
+          : "Nie udało się wysłać wiadomości.",
+      );
     const { reply } = data;
-    history.push({ role: "user", content: text }, { role: "assistant", content: reply });
+    history.push(
+      { role: "user", content: text },
+      { role: "assistant", content: reply },
+    );
     addMessage("Lekarz", text);
     addMessage("Pacjent", reply);
     showFacts(data.facts);
     if (!form.hidden) {
       trust = data.trust;
+      document.querySelector("#trust-feedback").textContent =
+        "Ocena wypowiedzi: " +
+        data.communication_score +
+        "% · Zmiana zaufania: " +
+        (data.trust_change > 0 ? "+" : "") +
+        data.trust_change;
       if (data.plan_ready) visitStage = "Lekarz przedstawił ocenę lub plan";
       showStats();
     }
@@ -233,7 +313,10 @@ form.addEventListener("submit", async (event) => {
     status.textContent = "";
     if (autoVoice.checked && !form.hidden) playPatient(reply);
   } catch (error) {
-    status.textContent = error instanceof TypeError ? "Brak połączenia z serwerem." : error.message;
+    status.textContent =
+      error instanceof TypeError
+        ? "Brak połączenia z serwerem."
+        : error.message;
   } finally {
     button.disabled = false;
     input.readOnly = false;
@@ -243,7 +326,8 @@ form.addEventListener("submit", async (event) => {
 
 if (location.protocol === "file:") {
   form.hidden = true;
-  status.textContent = "Uruchom plik „Uruchom czat.cmd” z folderu projektu i otwórz http://127.0.0.1:8000/.";
+  status.textContent =
+    "Uruchom plik „Uruchom czat.cmd” z folderu projektu i otwórz http://127.0.0.1:8000/.";
 } else {
   button.disabled = true;
   if (legacyCaseIds.includes(selectedCase)) {
@@ -253,42 +337,52 @@ if (location.protocol === "file:") {
   fetch("/api/cases")
     .then((response) => response.json())
     .then(({ cases }) => showCaseLinks(cases))
-    .catch(() => { status.textContent = "Nie udało się wczytać listy przypadków."; });
+    .catch(() => {
+      status.textContent = "Nie udało się wczytać listy przypadków.";
+    });
   fetch("/api/case" + caseQuery)
     .then((response) => {
       if (!response.ok) throw new Error();
       return response.json();
     })
-    .then(({ opening, profile, trust: initialTrust, fact_count }) => {
-      trust = initialTrust;
-      factCount = fact_count;
-      showStats();
-      document.querySelector("#profile-demographics").textContent = profile.sex + ", lat " + profile.age;
-      document.querySelector("#profile-background").textContent = profile.background;
-      if (profile.history?.length) {
-        const entries = document.querySelector("#history-entries");
-        for (const { when, detail } of profile.history) {
-          const entry = document.createElement("li");
-          const title = document.createElement("strong");
-          title.textContent = when;
-          entry.append(title, document.createTextNode(detail));
-          entries.append(entry);
+    .then(
+      ({ opening, profile, trust: initialTrust, fact_count, session_id }) => {
+        diagnosisSession = session_id;
+        trust = initialTrust;
+        factCount = fact_count;
+        showStats();
+        document.querySelector("#profile-demographics").textContent =
+          profile.sex + ", lat " + profile.age;
+        document.querySelector("#profile-background").textContent =
+          profile.background;
+        const patientHistory = [
+          ...(profile.history || []),
+          ...(profile.context || []).map((detail) => ({
+            when: "Kontekst wizyty",
+            detail,
+          })),
+        ];
+        if (patientHistory.length) {
+          const entries = document.querySelector("#history-entries");
+          for (const { when, detail } of patientHistory) {
+            const entry = document.createElement("li");
+            const title = document.createElement("strong");
+            title.textContent = when;
+            entry.append(title, document.createTextNode(detail));
+            entries.append(entry);
+          }
+          document.querySelector("#patient-history").hidden = false;
         }
-        document.querySelector("#patient-history").hidden = false;
-      }
-      addMessage("Pacjent", opening);
-      document.querySelector("#case-summary").textContent = opening;
-      testOrder.hidden = false;
+        addMessage("Pacjent", opening);
+        document.querySelector("#case-summary").textContent = opening;
+        testOrder.hidden = false;
+        diagnosisBox.hidden = false;
+      },
+    )
+    .catch(() => {
+      status.textContent = "Nie udało się wczytać przypadku. Odśwież stronę.";
     })
-    .catch(() => { status.textContent = "Nie udało się wczytać przypadku. Odśwież stronę."; })
-    .finally(() => { button.disabled = false; });
+    .finally(() => {
+      button.disabled = false;
+    });
 }
-
-
-
-
-
-
-
-
-

@@ -1,28 +1,24 @@
-{
-  "opening": "Ból głowy wraca po pracy.",
-  "profile": {
-    "sex": "Kobieta",
-    "age": 35,
-    "background": "Pracuje zdalnie."
-  },
-  "facts": {
-    "detail_1": "Ucisk po obu stronach głowy",
-    "detail_2": "Chodzenie nie nasila bólu",
-    "detail_3": "Bez nudności i nadwrażliwości na światło",
-    "distinction": "Ból narasta powoli i zwykle pozwala dokończyć pracę."
-  },
-  "fact_labels": {
-    "detail_1": "Charakter objawów",
-    "detail_2": "Okoliczności",
-    "detail_3": "Objawy towarzyszące",
-    "distinction": "Dodatkowe informacje"
-  },
-  "behavior": [
-    "Odpowiada na pytania o objawy i wcześniejsze wizyty prostym językiem."
-  ],
-  "diagnosis": {
-    "label": "Napięciowy ból głowy",
-    "differentiation": "Obustronny ucisk bez nudności i bez nasilenia podczas zwykłej aktywności wspiera napięciowy ból głowy."
-  },
-  "actions": {}
-}
+opening: Ból głowy wraca po pracy.
+profile:
+  sex: Kobieta
+  age: 35
+  background: Pracuje zdalnie.
+  context:
+  - Po kilku godzinach przy ekranie zaczyna zwracać uwagę na ucisk.
+  - Pracę zwykle kończy mimo dolegliwości.
+fact_labels:
+  detail_1: Charakter objawów
+  detail_2: Okoliczności
+  detail_3: Objawy towarzyszące
+  distinction: Dodatkowe informacje
+behavior:
+- Odpowiada na pytania o objawy i wcześniejsze wizyty prostym językiem.
+actions: {}
+symptoms:
+  detail_1: Ucisk po obu stronach głowy
+  detail_2: Chodzenie nie nasila bólu
+  detail_3: Bez nudności i nadwrażliwości na światło
+  distinction: Ból narasta powoli i zwykle pozwala dokończyć pracę.
+patient_knowledge:
+  past_events: []
+  remembered_results: []

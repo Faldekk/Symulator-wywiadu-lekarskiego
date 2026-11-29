@@ -1,4 +1,6 @@
 import re
+from threading import Lock
+from uuid import uuid4
 from pathlib import Path
 from typing import Literal
 
@@ -18,16 +20,16 @@ LEGACY_CASES = ("headache", "thirst", "checkup", "home-reading")
 
 @app.get("/api/cases")
 def case_catalog():
-    return {"cases": list(range(1, 5)) + sorted(int(key) for key in patient.CASES if key.isdigit())}
+    return {"cases": sorted(int(key) for key in patient.CASES if key.isdigit())}
 
 
 def get_case(case_id: str):
-    if case_id in ("1", "2", "3", "4"):
-        case_id = LEGACY_CASES[int(case_id) - 1]
+    if case_id in LEGACY_CASES:
+        case_id = str((2, 4, 1, 3)[LEGACY_CASES.index(case_id)])
     case = patient.CASES.get(case_id)
     if case is None:
         raise HTTPException(404, "Nieznany przypadek.")
-    return case
+    return {**case, "diagnosis": patient.DISEASES.get(case_id, {})}
 
 
 class Turn(BaseModel):
@@ -38,7 +40,7 @@ class Turn(BaseModel):
 class ChatMessage(BaseModel):
     text: str = Field(max_length=1500)
     trust: int | None = Field(default=None, ge=0, le=100)
-    history: list[Turn] = Field(default_factory=list, max_length=8)
+    history: list[Turn] = Field(default_factory=list, max_length=20)
 
 
 class TestOrder(BaseModel):
@@ -46,14 +48,66 @@ class TestOrder(BaseModel):
     observed: list[str] = Field(default_factory=list, max_length=32)
 
 
+diagnosis_sessions = {}
+diagnosis_lock = Lock()
+
+
+class DiagnosisAnswer(BaseModel):
+    session_id: str
+    disease: str = Field(min_length=1, max_length=200)
+
+
+@app.post("/api/diagnosis")
+def submit_diagnosis(answer: DiagnosisAnswer, case_id: str = "headache"):
+    disease = answer.disease.strip()
+    if not disease:
+        raise HTTPException(422, "Wpisz rozpoznanie.")
+    case = get_case(case_id)
+    reference = case["diagnosis"]
+    name = normalize_test_name(disease)
+    aliases = [normalize_test_name(item) for item in [reference["label"], *reference.get("aliases", [])]]
+    exact = name in aliases
+    stopwords = {"podejrzenie", "obraz", "zgodny", "z", "w", "tym", "scenariuszu", "typu"}
+    words = set(name.split()) - stopwords
+    target = set(normalize_test_name(reference["label"]).split()) - stopwords
+    overlap = len(words & target) / max(1, len(target))
+    score = 100 if exact else min(70, round(overlap * 70))
+    with diagnosis_lock:
+        session = diagnosis_sessions.get(answer.session_id)
+        if session is None or session["case"] != case["diagnosis"]["label"]:
+            raise HTTPException(409, "Rozpocznij wizytę ponownie.")
+        if session["closed"]:
+            raise HTTPException(409, "Próby dla tej wizyty zostały zakończone.")
+        session["attempts"] += 1
+        session["closed"] = exact or session["attempts"] == 3
+        closed, attempts = session["closed"], session["attempts"]
+    return {
+        "submitted": disease,
+        "score": score,
+        "remaining": 3 - attempts,
+        "closed": closed,
+        "feedback": "Rozpoznanie zgodne z kartą." if exact else
+            "Częściowa zgodność nazwy. Doprecyzuj rozpoznanie." if score else
+            "Rozpoznanie nie zgadza się z kartą. Wróć do wywiadu i wyników.",
+        "reference": reference["label"] if closed else "",
+        "explanation": " ".join(reference.get(key, "") for key in ("note", "differentiation")).strip() if closed else "",
+    }
+
+
 @app.get("/api/case")
 def case_opening(case_id: str = "headache", difficulty: Difficulty = "normal"):
     case = get_case(case_id)
+    session_id = str(uuid4())
+    with diagnosis_lock:
+        diagnosis_sessions[session_id] = {"case": case["diagnosis"]["label"], "attempts": 0, "closed": False}
+        if len(diagnosis_sessions) > 1000:
+            del diagnosis_sessions[next(iter(diagnosis_sessions))]
     return {
+        "session_id": session_id,
         "opening": patient.opening(case, difficulty),
         "profile": case["profile"],
-        "trust": 25 if difficulty == "hard" else 55,
-        "fact_count": len(case["facts"]),
+        "trust": 50,
+        "fact_count": len(case["symptoms"]),
     }
 
 
@@ -66,28 +120,32 @@ def chat(message: ChatMessage, case_id: str = "headache", difficulty: Difficulty
 
     history = [turn.model_dump() for turn in message.history]
     history.append({"role": "user", "content": text})
-    trust = message.trust if message.trust is not None else (25 if difficulty == "hard" else 55)
+    trust = message.trust if message.trust is not None else (50)
     try:
         turn = patient.reply(history, case, difficulty, trust)
     except (OSError, ValueError, KeyError) as error:
-        raise HTTPException(503, "Brak odpowiedzi z Ollamy. Sprawdź, czy działa i ma model qwen3.5:4b.") from error
+        raise HTTPException(503, "Brak poprawnej odpowiedzi pacjenta. Spróbuj ponownie i sprawdź działanie Ollamy.") from error
     explicit_plan = re.match(
         r"(?i)^(?:(?:moje )?(?:robocze )?rozpoznanie\s*(?:to\s+|:\s*)|plan\s*:\s*)[^?]+(?:[.!]|$)",
         text,
     )
     if not turn.reply.strip():
         raise HTTPException(502, "Model zwrócił pustą odpowiedź. Spróbuj ponownie.")
+    communication_score = round(sum(turn.communication.model_dump().values()) / 3 * 100)
+    trust_change = 12 if communication_score >= 67 else -18
     return {
         "reply": turn.reply.strip(),
-        "trust": max(0, min(100, trust + {"supportive": 12, "neutral": 0, "dismissive": -18}[turn.reaction])),
+        "communication_score": communication_score,
+        "trust_change": trust_change,
+        "trust": max(0, min(100, trust + trust_change)),
         "plan_ready": bool(turn.ready_for_plan or explicit_plan),
         "facts": {
             key: {
                 "label": case["fact_labels"][key],
-                "value": case["facts"][key],
+                "value": case["symptoms"][key],
             }
             for key, quote in turn.revealed.items()
-            if key in case["fact_labels"] and key in case["facts"]
+            if key in case["fact_labels"] and key in case["symptoms"]
             and len(quote.strip()) >= 5 and quote.strip().casefold() in turn.reply.casefold()
         },
         "actions": [
@@ -99,7 +157,7 @@ def chat(message: ChatMessage, case_id: str = "headache", difficulty: Difficulty
 
 
 def case_actions(case):
-    return {**patient.CASES["headache"]["actions"], **case["actions"]}
+    return {**patient.CASES["2"]["actions"], **case["actions"]}
 
 
 def abnormal_labs(rows):
@@ -137,7 +195,7 @@ def visit_action(action_id: str, case_id: str = "headache"):
 
     rows = action.get("labs", [])
     if action_id == "morphology" and "finding" not in action and "labs" not in action:
-        rows = patient.CASES["headache"]["labs"]
+        rows = patient.CASES["2"]["labs"]
     labs = abnormal_labs(rows)
     note = action.get("note", "")
     normal_count = len(rows) - len(labs)
@@ -178,7 +236,7 @@ def order_test(order: TestOrder, case_id: str = "headache"):
         if name == normalize_test_name(action["label"]) or name in names:
             result = visit_action(exam.value, case_id)
             expected = case.get("indications", {}).get(exam.value, [])
-            matched = [key for key in expected if key in order.observed and key in case["facts"]]
+            matched = [key for key in expected if key in order.observed and key in case["symptoms"]]
             result["indication"] = (
                 "W zebranym wywiadzie jest przesłanka do tego badania." if matched
                 else "Wywiad nie wykazał jeszcze przesłanki zapisanej dla tego badania."
