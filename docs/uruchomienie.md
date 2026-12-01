@@ -11,9 +11,9 @@
    ollama pull hf.co/DevQuasar/speakleash.Bielik-4.5B-v3.0-Instruct-GGUF:Q4_K_M
    ```
 
-3. W folderze projektu uruchomić `Przygotuj.cmd`, aby utworzyć `.venv`,
+3. W folderze projektu uruchomić `.\scripts\windows\Przygotuj.cmd`, aby utworzyć `.venv`,
    zainstalować zależności z `requirements.txt` i przygotować `.env`.
-4. Uruchomić `Uruchom czat.cmd` i zostawić otwarte okno konsoli.
+4. Uruchomić `.\scripts\windows\Uruchom czat.cmd` i zostawić otwarte okno konsoli.
 5. Otworzyć [http://127.0.0.1:8000/](http://127.0.0.1:8000/).
 
 Polecenia poniżej wykonywać w folderze projektu.
@@ -50,7 +50,7 @@ Edytować tylko ustawienia potrzebne w danym środowisku.
 Ścieżki względne liczyć od głównego folderu projektu.
 Zmienne środowiskowe ustawione poza plikiem `.env` traktować jako nadrzędne.
 Po zmianie modelu pobrać go do właściwej Ollamy i ponownie uruchomić aplikację.
-Po zmianie zależności ponownie uruchomić `Przygotuj.cmd`.
+Po zmianie zależności ponownie uruchomić `.\scripts\windows\Przygotuj.cmd`.
 Nie dodawać `.env` do repozytorium.
 
 ## Sprawdzenie gotowości
@@ -78,3 +78,25 @@ Do automatycznego startu i ponownego uruchomienia wykorzystać menedżer usług.
 Przy udostępnianiu poza komputerem skonfigurować adres nasłuchiwania oraz HTTPS
 przez reverse proxy. Domyślnie pozostawić dostęp lokalny.
 Dla uruchomienia kontenerowego skorzystać z [instrukcji Dockera](docker.md).
+
+## Osoba prowadząca wizytę
+
+Wybrać w nagłówku „Mężczyzna — lekarz” albo „Kobieta — lekarka”.
+Zachować wybór w przeglądarce między wizytami. Stosować go do kolejnych odpowiedzi
+pacjenta i podpisu nowych wiadomości lekarza, bez przepisywania wcześniejszej rozmowy.
+Nie zmieniać ustawienia podczas oczekiwania na odpowiedź.
+Nie utożsamiać tego wyboru z płcią pacjenta ani głosem pacjenta.
+
+## Formatowanie frontendu
+
+Zainstalować Node.js z npm, aby korzystać z Prettiera. W folderze projektu wykonać:
+
+```powershell
+npm ci
+npm run format
+npm run format:check
+```
+
+Formatować HTML, CSS i JavaScript w `frontend/` oraz konfigurację formatera.
+Nie wymagać Node.js do samego uruchomienia aplikacji. Zachować przypiętą wersję
+Prettiera i `package-lock.json`; nie dodawać `node_modules/` do repozytorium.

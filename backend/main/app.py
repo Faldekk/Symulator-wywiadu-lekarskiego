@@ -59,6 +59,7 @@ class Turn(BaseModel):
 
 
 class ChatMessage(BaseModel):
+    doctor_gender: patient.DoctorGender = "male"
     text: str = Field(max_length=1500)
     trust: int | None = Field(default=None, ge=0, le=100)
     history: list[Turn] = Field(default_factory=list, max_length=40)
@@ -115,7 +116,7 @@ def submit_diagnosis(answer: DiagnosisAnswer, case_id: str = "headache"):
 
 
 @app.get("/api/case")
-def case_opening(case_id: str = "headache", difficulty: Difficulty = "normal"):
+def case_opening(case_id: str = "headache", difficulty: Difficulty = "normal", doctor_gender: patient.DoctorGender = "male"):
     case = get_case(case_id)
     session_id = str(uuid4())
     with diagnosis_lock:
@@ -124,7 +125,8 @@ def case_opening(case_id: str = "headache", difficulty: Difficulty = "normal"):
             del diagnosis_sessions[next(iter(diagnosis_sessions))]
     return {
         "session_id": session_id,
-        "opening": patient.opening(case, difficulty),
+        "opening": patient.opening(case, difficulty, doctor_gender),
+        "doctor_gender": doctor_gender,
         "profile": case["profile"],
         "trust": 50,
         "fact_count": len(case["symptoms"]),
@@ -142,7 +144,7 @@ def chat(message: ChatMessage, case_id: str = "headache", difficulty: Difficulty
     history.append({"role": "user", "content": text})
     trust = message.trust if message.trust is not None else (50)
     try:
-        turn = patient.reply(history, case, difficulty, trust)
+        turn = patient.reply(history, case, difficulty, trust, message.doctor_gender)
     except (OSError, ValueError, KeyError) as error:
         raise HTTPException(503, "Brak poprawnej odpowiedzi pacjenta. Spróbuj ponownie i sprawdź działanie Ollamy.") from error
     explicit_plan = re.match(

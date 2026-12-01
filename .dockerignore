@@ -18,3 +18,4 @@ logs
 htmlcov
 *.gguf
 .ollama
+node_modules/

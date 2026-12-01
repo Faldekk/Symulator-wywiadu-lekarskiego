@@ -6,7 +6,7 @@ import yaml
 from backend.conversation.exams import TEST_NAMES
 from backend.data.repository import DATABASE, connect
 
-BASE = Path(__file__).resolve().parents[1] / "ai"
+BASE = Path(__file__).with_name("seeds")
 
 
 def migrate(destination=DATABASE):
@@ -19,7 +19,7 @@ def migrate(destination=DATABASE):
             for exam, names in TEST_NAMES.items():
                 connection.execute("INSERT INTO exams VALUES (?)", (exam.value,))
                 connection.executemany("INSERT INTO exam_aliases VALUES (?,?)", [(exam.value, name) for name in set(names)])
-            for path in sorted(BASE.glob("*.yaml"), key=lambda p: int(p.stem)):
+            for path in sorted((BASE / "cases").glob("*.yaml"), key=lambda p: int(p.stem)):
                 case_id = int(path.stem)
                 case = yaml.safe_load(path.read_text(encoding="utf-8-sig"))
                 profile = case["profile"]

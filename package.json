@@ -1,0 +1,11 @@
+{
+  "name": "symulator-wywiadu",
+  "private": true,
+  "scripts": {
+    "format": "prettier --write \"frontend/**/*.{html,css,js}\" package.json .prettierrc.json",
+    "format:check": "prettier --check \"frontend/**/*.{html,css,js}\" package.json .prettierrc.json"
+  },
+  "devDependencies": {
+    "prettier": "3.10.1"
+  }
+}

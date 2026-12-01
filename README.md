@@ -6,6 +6,7 @@ wpisać rozpoznanie i porównać je z kartą przypadku.
 ## Możliwości
 
 - Wybrać lub wylosować jeden z 30 syntetycznych przypadków.
+- Wybrać lekarza lub lekarkę i dopasować formy zwrotu pacjenta do osoby prowadzącej.
 - Rozmawiać tekstowo albo nagrać pytanie i odsłuchać odpowiedź pacjenta.
 - Sprawdzić dane pacjenta, historię leczenia i ustalenia z wywiadu.
 - Zlecić badania i odczytać syntetyczne wyniki wraz z zakresem norm.
@@ -22,7 +23,7 @@ wpisać rozpoznanie i porównać je z kartą przypadku.
    ollama pull hf.co/DevQuasar/speakleash.Bielik-4.5B-v3.0-Instruct-GGUF:Q4_K_M
    ```
 
-3. W folderze projektu uruchomić `Przygotuj.cmd`, a następnie `Uruchom czat.cmd`.
+3. W folderze projektu uruchomić `.\scripts\windows\Przygotuj.cmd`, a następnie `.\scripts\windows\Uruchom czat.cmd`.
 4. Otworzyć [aplikację lokalną](http://127.0.0.1:8000/).
 
 Aby włączyć głos, pobrać dodatkowo modele Whisper i Piper według
@@ -46,15 +47,21 @@ faster-whisper i odczytywać odpowiedzi przez Piper. Przechowywać scenariusze w
 
 ```text
 backend/
-  ai/             # Rozmowa pacjenta i źródłowe karty YAML
+  ai/             # Rozmowa pacjenta
   conversation/   # Dobór faktów, nazwy badań i rozpoznawanie mowy
   data/           # SQLite, schemat i migracja
+    seeds/cases/  # Źródłowe przypadki YAML
+    seeds/diseases/ # Źródłowe rozpoznania YAML
   main/           # API, konfiguracja i uruchamianie
   tts/            # Głos pacjenta
-frontend/         # Interfejs i obsługa czatu
-tests/           # Szybkie testy kodu
-evals/           # Zestawy rozmów i narzędzie oceniające
-docs/            # Szczegółowe instrukcje
+frontend/
+  index.html      # Strona aplikacji
+  css/            # Style
+  js/             # Czat, głos i ustawienia
+scripts/windows/  # Przygotowanie i uruchamianie na Windowsie
+tests/            # Szybkie testy kodu
+evals/            # Zestawy rozmów i narzędzie oceniające
+docs/             # Szczegółowe instrukcje
 ```
 
 Korzystać z fikcyjnych wywiadów oraz wybranych syntetycznych danych z

@@ -8,8 +8,8 @@ Korzystać z `backend/data/scenarios.sqlite3` jako źródła danych działające
 Przechowywać w niej 30 syntetycznych przypadków, dane pacjentów, rozpoznania i wyniki.
 Imię oraz inicjał nazwiska zachować jako stałe dane pacjenta w danym scenariuszu.
 
-Zachować pliki `backend/ai/1.yaml`–`30.yaml` jako materiał do odtwarzania bazy,
-a rozpoznania źródłowe w `backend/ai/diseases/`.
+Zachować pliki `backend/data/seeds/cases/1.yaml`–`30.yaml` jako materiał do odtwarzania bazy,
+a rozpoznania źródłowe w `backend/data/seeds/diseases/`.
 Nie oczekiwać zmiany działającej aplikacji po samej edycji YAML.
 
 Korzystać z fikcyjnych wywiadów i wybranych syntetycznych danych z

@@ -1,120 +1,241 @@
 <!doctype html>
 <html lang="pl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Symulator wywiadu</title>
-  <script src="theme.js?v=20261201-names"></script>
-  <link rel="stylesheet" href="style.css?v=20261201-names">
-  <script src="chat.js?v=20261201-names" defer></script>
-  <script src="voice.js?v=20261201-names" defer></script>
-</head>
-<body>
-  <main data-view="chat">
-    <header class="app-header">
-      <div><p class="eyebrow">Trening rozmowy z pacjentem</p><h1>Symulator wywiadu</h1></div>
-      <button id="theme-toggle" type="button" aria-pressed="false">Tryb ciemny</button>
-    </header>
-    <nav class="mobile-nav" aria-label="Widok wizyty">
-      <button type="button" data-view="patient" aria-controls="patient-card" aria-pressed="false">Pacjent</button>
-      <button type="button" data-view="chat" aria-controls="consultation" aria-pressed="true">Rozmowa</button>
-      <button type="button" data-view="workspace" aria-controls="workspace-panel" aria-pressed="false">Badania i diagnoza</button>
-    </nav>
-    <div class="workspace">
-      <aside id="patient-card" class="patient-panel panel" aria-label="Przypadek i karta pacjenta">
-        <section class="scenario-controls">
-          <h2>Przypadek</h2>
-          <label for="case-picker">Scenariusz</label>
-          <select id="case-picker" disabled><option>Wczytywanie…</option></select>
-          <label for="difficulty">Trudność rozmowy</label>
-          <select id="difficulty"><option value="normal">Standardowa</option><option value="hard">Trudna</option></select>
-          <button id="random-case" type="button" disabled>Losuj przypadek</button>
-        </section>
-        <section class="patient-profile">
-          <p class="eyebrow">Pacjent</p>
-          <h2 id="profile-demographics">Wczytywanie pacjenta…</h2>
-          <p id="profile-background" class="muted"></p>
-          <section id="visit-stats" aria-label="Zaufanie pacjenta" hidden>
-            <label for="trust-meter">Zaufanie <strong id="trust-value">50/100</strong></label>
-            <meter id="trust-meter" min="0" max="100" value="50"></meter>
-          </section>
-        </section>
-        <details id="patient-history" hidden>
-          <summary>Historia pacjenta</summary>
-          <ul id="history-entries"></ul>
-        </details>
-        <details class="interview-notes">
-          <summary>Notatki z wywiadu</summary>
-          <h3>Zgłoszenie</h3><p id="case-summary"></p>
-          <h3>Ustalenia</h3>
-          <p id="empty-facts" class="muted">Szczegóły pojawią się w trakcie rozmowy.</p>
-          <dl id="facts"></dl>
-        </details>
-        <section class="progress-details" aria-label="Przebieg wizyty">
-          <h3>Postęp wizyty</h3>
-          <p id="visit-stage">Wywiad w toku</p>
-          <p id="interview-progress"></p>
-          <p id="trust-feedback">Start: 50/100 · Próg wzrostu: 67%</p>
-        </section>
-      </aside>
-      <section id="consultation" class="chat-panel panel" aria-label="Rozmowa z pacjentem">
-        <header class="panel-header"><h2>Rozmowa</h2><span class="muted">Ty jesteś lekarzem</span></header>
-        <section id="messages" role="log" aria-label="Rozmowa" aria-live="polite"></section>
-        <div class="chat-controls">
-          <p id="status" role="status"></p>
-          <section id="actions" aria-label="Plan wizyty" hidden></section>
-          <form id="chat-form">
-            <label class="sr-only" for="message">Wiadomość do pacjenta</label>
-            <div class="composer">
-              <input id="message" maxlength="1500" placeholder="Napisz do pacjenta…" required autocomplete="off" disabled>
-              <button type="submit" class="primary">Wyślij</button>
-            </div>
-            <div class="voice-controls">
-              <button id="mic" type="button" disabled>Nagraj pytanie</button>
-              <label><input id="auto-voice" type="checkbox"> Czytaj odpowiedzi</label>
-            </div>
-          </form>
-          <audio id="voice-player" controls hidden aria-label="Głos pacjenta"></audio>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Symulator wywiadu</title>
+    <script src="js/theme.js?v=20261202-folders"></script>
+    <link rel="stylesheet" href="css/style.css?v=20261202-folders" />
+    <script src="js/chat.js?v=20261202-folders" defer></script>
+    <script src="js/voice.js?v=20261202-folders" defer></script>
+  </head>
+  <body>
+    <main data-view="chat">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Trening rozmowy z pacjentem</p>
+          <h1>Symulator wywiadu</h1>
         </div>
-      </section>
-      <aside id="workspace-panel" class="workspace-panel panel" aria-label="Badania i rozpoznanie">
-        <nav class="panel-tabs" aria-label="Narzędzia wizyty">
-          <button type="button" data-panel="test-order" aria-controls="test-order" aria-pressed="true" disabled>Badania</button>
-          <button type="button" data-panel="diagnosis-box" aria-controls="diagnosis-box" aria-pressed="false" disabled>Diagnoza</button>
-        </nav>
-        <div class="workspace-content">
-          <section id="test-order" class="tool-pane">
-            <h2>Zleć badanie</h2>
-            <p class="section-description muted">Wyniki pozostaną tutaj podczas rozmowy.</p>
-            <form id="test-form">
-              <label for="test-name">Nazwa badania</label>
-              <div class="composer">
-                <input id="test-name" maxlength="80" placeholder="Nazwa lub skrót…" required>
-                <button type="submit" class="primary">Zleć</button>
-              </div>
-            </form>
-            <p id="test-feedback" role="status"></p>
-            <section id="lab-panel" hidden>
-              <h3>Wyniki badań</h3><p class="muted">Wyniki syntetyczne</p><div id="labs"></div>
+        <div class="header-controls">
+          <label class="doctor-setting" for="doctor-gender">
+            <span>Osoba prowadząca</span>
+            <select id="doctor-gender">
+              <option value="male">Mężczyzna — lekarz</option>
+              <option value="female">Kobieta — lekarka</option>
+            </select>
+          </label>
+          <button id="theme-toggle" type="button" aria-pressed="false">
+            Tryb ciemny
+          </button>
+        </div>
+      </header>
+      <nav class="mobile-nav" aria-label="Widok wizyty">
+        <button
+          type="button"
+          data-view="patient"
+          aria-controls="patient-card"
+          aria-pressed="false"
+        >
+          Pacjent
+        </button>
+        <button
+          type="button"
+          data-view="chat"
+          aria-controls="consultation"
+          aria-pressed="true"
+        >
+          Rozmowa
+        </button>
+        <button
+          type="button"
+          data-view="workspace"
+          aria-controls="workspace-panel"
+          aria-pressed="false"
+        >
+          Badania i diagnoza
+        </button>
+      </nav>
+      <div class="workspace">
+        <aside
+          id="patient-card"
+          class="patient-panel panel"
+          aria-label="Karta pacjenta i wybór przypadku"
+        >
+          <section class="patient-profile">
+            <p class="eyebrow">Karta pacjenta</p>
+            <h2 id="profile-demographics">Wczytywanie pacjenta…</h2>
+            <p id="profile-background" class="muted"></p>
+            <section id="visit-stats" aria-label="Zaufanie pacjenta" hidden>
+              <label for="trust-meter"
+                >Zaufanie <strong id="trust-value">50/100</strong></label
+              >
+              <meter id="trust-meter" min="0" max="100" value="50"></meter>
             </section>
           </section>
-          <section id="diagnosis-box" class="tool-pane" hidden>
-            <h2>Rozpoznanie</h2>
-            <p class="section-description muted">Zapisz swoją ocenę po zebraniu wywiadu.</p>
-            <form id="diagnosis-form">
-              <label for="disease-answer">Rozpoznanie robocze</label>
-              <textarea id="disease-answer" maxlength="200" rows="4" placeholder="Wpisz chorobę lub rozpoznanie…" required></textarea>
-              <button type="submit" class="primary">Sprawdź diagnozę</button>
-            </form>
-            <p id="diagnosis-attempts">Pozostałe próby: 3</p>
-            <label for="diagnosis-score">Zgodność z kartą <strong id="diagnosis-score-value">0/100</strong></label>
-            <meter id="diagnosis-score" min="0" max="100" value="0"></meter>
-            <p class="muted">Skala szkoleniowa oparta na nazwie rozpoznania i zapisanych synonimach.</p>
-            <p id="diagnosis-feedback" role="status"></p>
+          <details id="patient-history" hidden>
+            <summary>Historia pacjenta</summary>
+            <ul id="history-entries"></ul>
+          </details>
+          <details class="interview-notes">
+            <summary>Notatki z wywiadu</summary>
+            <h3>Zgłoszenie</h3>
+            <p id="case-summary"></p>
+            <h3>Ustalenia</h3>
+            <p id="empty-facts" class="muted">
+              Szczegóły pojawią się w trakcie rozmowy.
+            </p>
+            <dl id="facts"></dl>
+          </details>
+          <section class="progress-details" aria-label="Przebieg wizyty">
+            <h3>Postęp wizyty</h3>
+            <p id="visit-stage">Wywiad w toku</p>
+            <p id="interview-progress"></p>
+            <p id="trust-feedback">Start: 50/100 · Próg wzrostu: 67%</p>
           </section>
-        </div>
-      </aside>
-    </div>
-  </main>
-</body>
+          <section class="scenario-controls">
+            <h2>Przypadek</h2>
+            <label for="case-picker">Scenariusz</label>
+            <select id="case-picker" disabled>
+              <option>Wczytywanie…</option>
+            </select>
+            <label for="difficulty">Trudność rozmowy</label>
+            <select id="difficulty">
+              <option value="normal">Standardowa</option>
+              <option value="hard">Trudna</option>
+            </select>
+            <button id="random-case" type="button" disabled>
+              Losuj przypadek
+            </button>
+          </section>
+        </aside>
+        <section
+          id="consultation"
+          class="chat-panel panel"
+          aria-label="Rozmowa z pacjentem"
+        >
+          <header class="panel-header">
+            <h2>Rozmowa</h2>
+            <span id="doctor-role" class="role-badge">Ty jesteś lekarzem</span>
+          </header>
+          <section
+            id="messages"
+            role="log"
+            aria-label="Rozmowa"
+            aria-live="polite"
+          ></section>
+          <div class="chat-controls">
+            <p id="status" role="status"></p>
+            <section id="actions" aria-label="Plan wizyty" hidden></section>
+            <form id="chat-form">
+              <label class="sr-only" for="message">Wiadomość do pacjenta</label>
+              <div class="composer">
+                <input
+                  id="message"
+                  maxlength="1500"
+                  placeholder="Napisz do pacjenta…"
+                  required
+                  autocomplete="off"
+                  disabled
+                />
+                <button type="submit" class="primary">Wyślij</button>
+              </div>
+              <div class="voice-controls">
+                <button id="mic" type="button" disabled>Nagraj pytanie</button>
+                <label
+                  ><input id="auto-voice" type="checkbox" /> Czytaj
+                  odpowiedzi</label
+                >
+              </div>
+            </form>
+            <audio
+              id="voice-player"
+              controls
+              hidden
+              aria-label="Głos pacjenta"
+            ></audio>
+          </div>
+        </section>
+        <aside
+          id="workspace-panel"
+          class="workspace-panel panel"
+          aria-label="Badania i rozpoznanie"
+        >
+          <nav class="panel-tabs" aria-label="Narzędzia wizyty">
+            <button
+              type="button"
+              data-panel="test-order"
+              aria-controls="test-order"
+              aria-pressed="true"
+              disabled
+            >
+              Badania
+            </button>
+            <button
+              type="button"
+              data-panel="diagnosis-box"
+              aria-controls="diagnosis-box"
+              aria-pressed="false"
+              disabled
+            >
+              Diagnoza
+            </button>
+          </nav>
+          <div class="workspace-content">
+            <section id="test-order" class="tool-pane">
+              <h2>Zleć badanie</h2>
+              <p class="section-description muted">
+                Wyniki pozostaną tutaj podczas rozmowy.
+              </p>
+              <form id="test-form">
+                <label for="test-name">Nazwa badania</label>
+                <div class="composer">
+                  <input
+                    id="test-name"
+                    maxlength="80"
+                    placeholder="Nazwa lub skrót…"
+                    required
+                  />
+                  <button type="submit" class="primary">Zleć</button>
+                </div>
+              </form>
+              <p id="test-feedback" role="status"></p>
+              <section id="lab-panel" hidden>
+                <h3>Wyniki badań</h3>
+                <p class="muted">Wyniki syntetyczne</p>
+                <div id="labs"></div>
+              </section>
+            </section>
+            <section id="diagnosis-box" class="tool-pane" hidden>
+              <h2>Rozpoznanie</h2>
+              <p class="section-description muted">
+                Zapisz swoją ocenę po zebraniu wywiadu.
+              </p>
+              <form id="diagnosis-form">
+                <label for="disease-answer">Rozpoznanie robocze</label>
+                <textarea
+                  id="disease-answer"
+                  maxlength="200"
+                  rows="4"
+                  placeholder="Wpisz chorobę lub rozpoznanie…"
+                  required
+                ></textarea>
+                <button type="submit" class="primary">Sprawdź diagnozę</button>
+              </form>
+              <p id="diagnosis-attempts">Pozostałe próby: 3</p>
+              <label for="diagnosis-score"
+                >Zgodność z kartą
+                <strong id="diagnosis-score-value">0/100</strong></label
+              >
+              <meter id="diagnosis-score" min="0" max="100" value="0"></meter>
+              <p class="muted">
+                Skala szkoleniowa oparta na nazwie rozpoznania i zapisanych
+                synonimach.
+              </p>
+              <p id="diagnosis-feedback" role="status"></p>
+            </section>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </body>
 </html>

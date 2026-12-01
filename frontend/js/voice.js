@@ -33,7 +33,11 @@ async function playPatient(text) {
     });
     if (!response.ok) {
       const error = await response.json().catch(() => ({}));
-      throw new Error(typeof error.detail === "string" ? error.detail : "Głos pacjenta jest chwilowo niedostępny.");
+      throw new Error(
+        typeof error.detail === "string"
+          ? error.detail
+          : "Głos pacjenta jest chwilowo niedostępny.",
+      );
     }
     const audio = await response.blob();
     if (request !== playback || visitEnded) return;
@@ -44,7 +48,8 @@ async function playPatient(text) {
   } catch (error) {
     if (request === playback && !visitEnded && error.name !== "AbortError")
       statusMessage.textContent = player.hidden
-        ? error.message || "Nie udało się pobrać głosu pacjenta. Kliknij „Odsłuchaj”, aby spróbować ponownie."
+        ? error.message ||
+          "Nie udało się pobrać głosu pacjenta. Kliknij „Odsłuchaj”, aby spróbować ponownie."
         : "Przeglądarka nie rozpoczęła odtwarzania. Użyj odtwarzacza głosu.";
   } finally {
     if (speechRequest === controller) speechRequest = undefined;
@@ -71,7 +76,8 @@ mic.addEventListener("click", async () => {
     !window.MediaRecorder
   ) {
     if (!button.disabled)
-      statusMessage.textContent = "Mikrofon jest niedostępny w tej przeglądarce.";
+      statusMessage.textContent =
+        "Mikrofon jest niedostępny w tej przeglądarce.";
     return;
   }
 
@@ -93,7 +99,8 @@ mic.addEventListener("click", async () => {
       stream.getTracks().forEach((track) => track.stop());
       mic.textContent = "Nagraj pytanie";
       mic.disabled = true;
-      if (visitReady && !visitEnded) statusMessage.textContent = "Rozpoznawanie mowy…";
+      if (visitReady && !visitEnded)
+        statusMessage.textContent = "Rozpoznawanie mowy…";
       try {
         if (form.hidden || visitEnded) return;
         const audio = new Blob(chunks, { type: activeRecorder.mimeType });
@@ -109,8 +116,11 @@ mic.addEventListener("click", async () => {
           .join(" ")
           .slice(0, input.maxLength);
         statusMessage.textContent = "Sprawdź tekst i kliknij „Wyślij”.";
-        if (input.getClientRects().length &&
-            !document.activeElement?.matches("input, textarea, select")) input.focus();
+        if (
+          input.getClientRects().length &&
+          !document.activeElement?.matches("input, textarea, select")
+        )
+          input.focus();
       } catch (error) {
         if (!visitEnded) statusMessage.textContent = error.message;
       } finally {

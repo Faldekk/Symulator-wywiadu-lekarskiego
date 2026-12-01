@@ -30,6 +30,7 @@ CASES, DISEASES, _ = load_data()
 from backend.main.config import PATIENT_MODEL, OLLAMA_URL
 
 MODEL = PATIENT_MODEL
+DoctorGender = Literal["male", "female"]
 
 # Exact short remarks bypass generation. Quoted remarks, negations and longer
 # explanations are assessed with the conversation context by the model.
@@ -42,7 +43,7 @@ DISMISSIVE_REMARKS = {
 
 
 
-def opening(case, difficulty):
+def opening(case, difficulty, doctor_gender: DoctorGender = "male"):
     return case.get("hard", {}).get("opening", case["opening"]) if difficulty == "hard" else case["opening"]
 
 
@@ -73,7 +74,21 @@ def repeats_previous_reply(text, history):
     return repeated >= 2 and repeated >= len(sentences) / 2
 
 
-def reply(history, case, difficulty, trust):
+def wrong_doctor_address(text, doctor_gender):
+    # Check direct forms of address, not every mention of a man or woman.
+    text = re.sub(r'„[^”]*”|"[^"]*"|«[^»]*»', "", text)
+    other = r"(?:pan|pana|panu|panem)" if doctor_gender == "female" else r"(?:pani|panią)"
+    verbs = r"(?:mówi|może|mógłby|mogłaby|chce|wie|uważa|myśli|rozumie|opiera|traktuje|ma|pyta|powie|doradzi|powiedział|powiedziała|zlecił|zleciła|zalecił|zaleciła|wyjaśnił|wyjaśniła)"
+    mismatched_verb = (r"\b(?:powiedział|zlecił|zalecił|wyjaśnił|mógłby|chciałby)\s+pani\b"
+                       if doctor_gender == "female" else r"\b(?:powiedziała|zleciła|zaleciła|wyjaśniła|mogłaby|chciałaby)\s+pan\b")
+    mismatched_title = r"\bpanie doktorze\b" if doctor_gender == "female" else r"\bpani doktor(?=\s*[,!?])"
+    return bool(re.search(r"\b" + verbs + r"\s+" + other + r"\b|\b" + other + r"\s+(?:mi\s+)?" + verbs + r"\b", text, re.I)
+                or re.search(mismatched_verb, text, re.I)
+                or re.search(mismatched_title, text, re.I))
+
+
+def reply(history, case, difficulty, trust, doctor_gender: DoctorGender = "male"):
+    doctor = "pani" if doctor_gender == "female" else "pan"
     last_message = normalize_test_name(history[-1]["content"])
     if last_message in DISMISSIVE_REMARKS:
         return PatientTurn(
@@ -81,9 +96,9 @@ def reply(history, case, difficulty, trust):
             reaction="dismissive",
             ready_for_plan=False,
             reply=(
-                "To mnie przeraża. Dlaczego mówi pan, że umieram? Proszę powiedzieć, na czym opiera pan tę ocenę."
+                f"To mnie przeraża. Dlaczego mówi {doctor}, że umieram? Proszę powiedzieć, na czym opiera {doctor} tę ocenę."
                 if last_message in {"umierasz", "umrzesz", "pan umiera", "pani umiera", "ty umierasz", "i tak umrzesz"}
-                else "Mam wrażenie, że nie traktuje pan moich obaw poważnie. Chcę zrozumieć, co mi dolega i co teraz zrobimy."
+                else f"Mam wrażenie, że nie traktuje {doctor} moich obaw poważnie. Chcę zrozumieć, co mi dolega i co teraz zrobimy."
             ),
             revealed={},
         )
@@ -93,7 +108,7 @@ def reply(history, case, difficulty, trust):
             communication=Communication(respectful=True, relevant=False, acknowledges_concern=False),
             reaction="neutral",
             ready_for_plan=False,
-            reply="Nie rozumiem, co mam zrobić. Czy chce pan zapytać o moje wcześniejsze badania, czy zlecić mi nowe?",
+            reply=f"Nie rozumiem, co mam zrobić. Czy chce {doctor} zapytać o moje wcześniejsze badania, czy zlecić mi nowe?",
             revealed={},
         )
 
@@ -105,31 +120,31 @@ def reply(history, case, difficulty, trust):
         return PatientTurn(
             communication=Communication(respectful=True, relevant=False, acknowledges_concern=False),
             reaction="neutral", ready_for_plan=False,
-            reply="Nie wiem, jakie badania byłyby dla mnie odpowiednie. Liczyłem, że to pan mi doradzi i wyjaśni, co warto sprawdzić.",
+            reply=f"Nie wiem, jakie badania byłyby dla mnie odpowiednie. Liczę, że to {doctor} mi doradzi i wyjaśni, co warto sprawdzić.",
             revealed={},
         )
     if plan.intent == "dismissive":
         return PatientTurn(
             communication=Communication(respectful=False, relevant=False, acknowledges_concern=False),
             reaction="dismissive", ready_for_plan=False,
-            reply="To mnie nie uspokaja. Proszę potraktować moje obawy poważnie i wyjaśnić, co ma pan na myśli.",
+            reply=f"To mnie nie uspokaja. Proszę potraktować moje obawy poważnie i wyjaśnić, co ma {doctor} na myśli.",
             revealed={},
         )
     if plan.intent == "test_result" and len(history) == 1 and not selected and not case.get("patient_knowledge", {}).get("remembered_results"):
         return PatientTurn(
             communication=Communication(respectful=True, relevant=True, acknowledges_concern=True),
             reaction="neutral", ready_for_plan=False,
-            reply="Nie znam dokładnego wyniku. Czy może pan sprawdzić go w dokumentacji albo powiedzieć mi, kiedy będzie dostępny?",
+            reply=f"Nie znam dokładnego wyniku. Czy może {doctor} sprawdzić go w dokumentacji albo powiedzieć mi, kiedy będzie dostępny?",
             revealed={},
         )
 
     instructions = """
-TY jesteś osobą badaną. Użytkownik jest lekarzem i pyta CIEBIE o TWOJE dolegliwości.
+TY jesteś osobą badaną. Użytkownik prowadzi wizytę i pyta CIEBIE o TWOJE dolegliwości.
 Nie uspokajasz lekarza, nie diagnozujesz i nie udzielasz mu porad. Zwróć JSON ze schematu.
 Nawet jeśli lekarz poprosi Cię o zaproponowanie badań lub leczenia, nie dobieraj ich.
 Możesz pamiętać własne wcześniejsze badanie albo prośbę zapisaną w historii,
-ale nie twórz nowego zestawu badań na podstawie objawów. Powiedz, że potrzebujesz jego rady.
-reply to tylko Twoje słowa, w pierwszej osobie, zwyczajnym językiem.
+ale nie twórz nowego zestawu badań na podstawie objawów. Powiedz, że potrzebujesz porady osoby prowadzącej.
+reply to tylko Twoje słowa, w pierwszej osobie, zwyczajnym językiem. Odpowiadaj prozą bez emotikonów.
 Odpowiedz na ostatnią wiadomość w kontekście całej rozmowy. „A kiedy?”, „dlaczego?”
 i „czy nadal?” odnoszą się do ostatniego omawianego tematu. Nie zaczynaj wizyty od nowa.
 Mów jak człowiek opowiadający o swoim zdrowiu, nie jak ankieta lub opis medyczny.
@@ -195,6 +210,11 @@ Nie odgrywaj lekarza i nie dopisuj dialogu.
 
 Stała wiedza pacjenta:
 """ + yaml.safe_dump(patient_context(case), allow_unicode=True)
+    if doctor_gender == "female":
+        instructions += "\nOsobą prowadzącą wizytę jest KOBIETA, LEKARKA. Zwracaj się do niej: pani, panią, do pani, pani doktor. Używaj np. powiedziała pani, zaleciła pani, mogłaby pani. Nie używaj pan, pana, panu ani panem wobec lekarki."
+    else:
+        instructions += "\nOsobą prowadzącą wizytę jest MĘŻCZYZNA, LEKARZ. Zwracaj się do niego: pan, pana, panu, panem, panie doktorze. Używaj np. powiedział pan, zalecił pan, mógłby pan. Nie zwracaj się do niego pani."
+    instructions += "\nPłeć osoby prowadzącej nie zmienia płci pacjenta ani innych osób z historii. Wspomnienie poprzedniego lekarza nie zmienia aktualnie wybranego rozmówcy."
     instructions += "\nFakty szczególnie związane z bieżącym pytaniem (nie ograniczają pamięci):\n"
     instructions += yaml.safe_dump(selected, allow_unicode=True)
     instructions += "\nSens ostatniej wypowiedzi lekarza: " + plan.intent
@@ -218,7 +238,7 @@ Stała wiedza pacjenta:
         "model": MODEL,
         "messages": [
             {"role": "system", "content": instructions},
-            {"role": "assistant", "content": opening(case, difficulty)},
+            {"role": "assistant", "content": opening(case, difficulty, doctor_gender)},
             *history,
         ],
         "think": False,
@@ -233,15 +253,24 @@ Stała wiedza pacjenta:
             data=json.dumps(payload).encode(),
             headers={"Content-Type": "application/json"},
         )
-        with urlopen(request, timeout=90) as response:
-            turn = PatientTurn.model_validate_json(json.load(response)["message"]["content"])
+        try:
+            with urlopen(request, timeout=90) as response:
+                turn = PatientTurn.model_validate_json(json.load(response)["message"]["content"])
+        except ValueError:
+            if attempt == 1:
+                raise
+            payload["messages"][0]["content"] += "\nZwróć kompletny JSON zgodny ze schematem, z zamkniętymi polami i nawiasami. Reply napisz zwykłą prozą, bez emotikonów, ciągów znaków i zapętlonych powtórzeń."
+            continue
+        if wrong_doctor_address(turn.reply, doctor_gender):
+            payload["messages"][0]["content"] += f"\nPopraw formę zwrotu do osoby prowadzącej: {doctor}. Nie zmieniaj przy tym własnej płci ani faktów z historii."
+            continue
         repeat_requested = any(word in last_message for word in ("powtorz", "przypomnij", "podsumuj"))
         if not repeat_requested and repeats_previous_reply(turn.reply, history):
             payload["messages"][0]["content"] += "\nPopraw odpowiedź: powtarzasz poprzednią wypowiedź. Odnieś się tylko do bieżącej wiadomości. Nie przepisuj wcześniejszej listy objawów."
             continue
         if not re.search(
-            r"(?im)(?:^|\n)\s*(?:lekarz|pacjent)\s*:|->|=>|→|chętnie.*odpowiem|"
-            r"czy.*chciałby.*omówić|może pan.*opisać|zalecam|przepiszę|zlecę|"
+            r"(?im)(?:^|\n)\s*(?:lekarz|lekarka|pacjent|pacjentka)\s*:|->|=>|→|chętnie.*odpowiem|"
+            r"czy.*chciał(?:by|aby).*omówić|może (?:pan|pani).*opisać|zalecam|przepiszę|zlecę|"
             r"zlecałem|zlecałam|zleciłem|zleciłam|nie widzę.*objaw|zalecałbym|zalecałabym|"
             r"proszę nie martwić|czy ma pan.*pytani|czy ma pani.*pytani",
             turn.reply,
@@ -251,7 +280,7 @@ Stała wiedza pacjenta:
                 turn.communication.acknowledges_concern = False
                 turn.ready_for_plan = False
                 if re.search(r"(?i)dziękuj|dziekuj|rozumiem.*badanie", turn.reply):
-                    turn.reply = "To mnie nie uspokaja. Proszę potraktować moje obawy poważnie i wyjaśnić, co ma pan na myśli."
+                    turn.reply = f"To mnie nie uspokaja. Proszę potraktować moje obawy poważnie i wyjaśnić, co ma {doctor} na myśli."
                     turn.revealed = {}
             turn.revealed = {
                 key: quote for key, quote in turn.revealed.items()

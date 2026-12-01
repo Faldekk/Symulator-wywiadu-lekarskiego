@@ -11,13 +11,38 @@ const casePicker = document.querySelector("#case-picker");
 let visitEnded = false;
 let visitReady = false;
 let patientName = "Pacjent";
+const doctorGender = document.querySelector("#doctor-gender");
+try {
+  doctorGender.value =
+    localStorage.getItem("doctor-gender") === "female" ? "female" : "male";
+} catch {
+  doctorGender.value = "male";
+}
+function doctorLabel() {
+  return doctorGender.value === "female" ? "Lekarka" : "Lekarz";
+}
+function showDoctorRole() {
+  document.querySelector("#doctor-role").textContent =
+    doctorGender.value === "female"
+      ? "Ty jesteś lekarką"
+      : "Ty jesteś lekarzem";
+}
+showDoctorRole();
+doctorGender.addEventListener("change", () => {
+  showDoctorRole();
+  try {
+    localStorage.setItem("doctor-gender", doctorGender.value);
+  } catch {}
+});
 
 panelButtons.forEach((opener) => {
   opener.addEventListener("click", () => {
     document.querySelectorAll(".tool-pane").forEach((pane) => {
       pane.hidden = pane.id !== opener.dataset.panel;
     });
-    panelButtons.forEach((tab) => tab.setAttribute("aria-pressed", tab === opener));
+    panelButtons.forEach((tab) =>
+      tab.setAttribute("aria-pressed", tab === opener),
+    );
   });
 });
 
@@ -39,7 +64,8 @@ diagnosisForm.addEventListener("submit", async (event) => {
   const field = document.querySelector("#disease-answer");
   const submit = diagnosisForm.querySelector("button");
   const feedback = document.querySelector("#diagnosis-feedback");
-  if (!visitReady || visitEnded || !field.value.trim() || submit.disabled) return;
+  if (!visitReady || visitEnded || !field.value.trim() || submit.disabled)
+    return;
   submit.disabled = true;
   try {
     const response = await fetch("/api/diagnosis" + caseQuery, {
@@ -94,7 +120,8 @@ testForm.addEventListener("submit", async (event) => {
       throw new Error(data.detail || "Nie udało się zlecić badania.");
     if (visitEnded) return;
     if (orderedTests.has(data.test)) {
-      testFeedback.textContent = "Wynik tego badania jest już w panelu pacjenta.";
+      testFeedback.textContent =
+        "Wynik tego badania jest już w panelu pacjenta.";
       return;
     }
     orderedTests.add(data.test);
@@ -114,7 +141,9 @@ const legacyCaseIds = ["headache", "thirst", "checkup", "home-reading"];
 const currentUrl = new URL(location.href);
 const selectedCase = currentUrl.searchParams.get("case_id");
 const caseNumber =
-  Number(selectedCase) || [2, 4, 1, 3][legacyCaseIds.indexOf(selectedCase)] || 1;
+  Number(selectedCase) ||
+  [2, 4, 1, 3][legacyCaseIds.indexOf(selectedCase)] ||
+  1;
 const difficulty = document.querySelector("#difficulty");
 difficulty.value =
   currentUrl.searchParams.get("difficulty") === "hard" ? "hard" : "normal";
@@ -158,7 +187,8 @@ function showCaseLinks(cases) {
 }
 
 casePicker.addEventListener("change", () => {
-  location.href = "?case_id=" + casePicker.value + "&difficulty=" + difficulty.value;
+  location.href =
+    "?case_id=" + casePicker.value + "&difficulty=" + difficulty.value;
 });
 
 function showFacts(details) {
@@ -175,14 +205,7 @@ function showFacts(details) {
   }
 }
 
-function showLabs({
-  labs,
-  lab_note,
-  normal_count,
-  source,
-  test,
-  finding,
-}) {
+function showLabs({ labs, lab_note, normal_count, source, test, finding }) {
   if (!labs.length && !normal_count && !finding) return;
 
   document.querySelector("#lab-panel").hidden = false;
@@ -217,7 +240,6 @@ function showLabs({
     group.append(row);
   }
 
-
   if (lab_note) {
     const note = document.createElement("p");
     note.className = "lab-summary";
@@ -229,8 +251,20 @@ function showLabs({
 
 function addMessage(role, text) {
   const message = document.createElement("p");
-  message.className = role === "Lekarz" ? "message doctor" : role === "Pacjent" ? "message" : "message system";
-  message.textContent = (role === "Pacjent" ? patientName : role) + ": " + text;
+  message.className =
+    role === "Lekarz"
+      ? "message doctor"
+      : role === "Pacjent"
+        ? "message"
+        : "message system";
+  message.textContent =
+    (role === "Pacjent"
+      ? patientName
+      : role === "Lekarz"
+        ? doctorLabel()
+        : role) +
+    ": " +
+    text;
   if (role === "Pacjent") {
     const listen = document.createElement("button");
     listen.type = "button";
@@ -240,7 +274,10 @@ function addMessage(role, text) {
     message.append(" ", listen);
   }
   messages.append(message);
-  messages.scrollTop += message.getBoundingClientRect().top - messages.getBoundingClientRect().top - 16;
+  messages.scrollTop +=
+    message.getBoundingClientRect().top -
+    messages.getBoundingClientRect().top -
+    16;
   return message;
 }
 
@@ -267,9 +304,7 @@ function showActions(options) {
   actions.hidden = false;
 
   for (const { id, label } of options) {
-
-    if (actions.querySelector('[data-action="' + id + '"]'))
-      continue;
+    if (actions.querySelector('[data-action="' + id + '"]')) continue;
 
     const choice = document.createElement("button");
     choice.type = "button";
@@ -320,6 +355,7 @@ form.addEventListener("submit", async (event) => {
   if (!visitReady || visitEnded || !text || button.disabled) return;
 
   button.disabled = true;
+  doctorGender.disabled = true;
   input.readOnly = true;
   statusMessage.textContent = "";
   button.textContent = "Czekaj…";
@@ -332,7 +368,12 @@ form.addEventListener("submit", async (event) => {
     const response = await fetch("/api/chat" + caseQuery, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, history: history.slice(-40), trust }),
+      body: JSON.stringify({
+        text,
+        history: history.slice(-40),
+        trust,
+        doctor_gender: doctorGender.value,
+      }),
     });
     const data = await response.json();
     if (!response.ok)
@@ -357,7 +398,12 @@ form.addEventListener("submit", async (event) => {
         "% · Zmiana zaufania: " +
         (data.trust_change > 0 ? "+" : "") +
         data.trust_change;
-      if (data.plan_ready) visitStage = "Lekarz przedstawił ocenę lub plan";
+      if (data.plan_ready)
+        visitStage =
+          doctorLabel() +
+          " przedstawi" +
+          (doctorGender.value === "female" ? "ła" : "ł") +
+          " ocenę lub plan";
       showStats();
     }
     if (!form.hidden) showActions(data.actions);
@@ -372,19 +418,25 @@ form.addEventListener("submit", async (event) => {
         : error.message;
   } finally {
     typingBubble.remove();
+    doctorGender.disabled = false;
     button.disabled = !visitReady || visitEnded;
     button.textContent = "Wyślij";
     document.querySelector("#mic").disabled = !visitReady || visitEnded;
     messages.setAttribute("aria-busy", "false");
     input.readOnly = visitEnded;
-    if (!visitEnded && (main.dataset.view === "chat" || matchMedia("(min-width: 1051px)").matches)) input.focus();
+    if (
+      !visitEnded &&
+      (main.dataset.view === "chat" ||
+        matchMedia("(min-width: 1051px)").matches)
+    )
+      input.focus();
   }
 });
 
 if (location.protocol === "file:") {
   form.hidden = true;
   statusMessage.textContent =
-    "Uruchom plik „Uruchom czat.cmd” z folderu projektu i otwórz http://127.0.0.1:8000/.";
+    "Uruchom plik „scripts/windows/Uruchom czat.cmd” z folderu projektu i otwórz http://127.0.0.1:8000/.";
 } else {
   button.disabled = true;
   if (legacyCaseIds.includes(selectedCase)) {
@@ -397,7 +449,7 @@ if (location.protocol === "file:") {
     .catch(() => {
       statusMessage.textContent = "Nie udało się wczytać listy przypadków.";
     });
-  fetch("/api/case" + caseQuery)
+  fetch("/api/case" + caseQuery + "&doctor_gender=" + doctorGender.value)
     .then((response) => {
       if (!response.ok) throw new Error();
       return response.json();
@@ -433,14 +485,17 @@ if (location.protocol === "file:") {
         }
         addMessage("Pacjent", opening);
         document.querySelector("#case-summary").textContent = opening;
-        panelButtons.forEach((opener) => { opener.disabled = false; });
+        panelButtons.forEach((opener) => {
+          opener.disabled = false;
+        });
         visitReady = true;
         input.disabled = false;
         document.querySelector("#mic").disabled = false;
       },
     )
     .catch(() => {
-      statusMessage.textContent = "Nie udało się wczytać przypadku. Odśwież stronę.";
+      statusMessage.textContent =
+        "Nie udało się wczytać przypadku. Odśwież stronę.";
     })
     .finally(() => {
       button.disabled = !visitReady;

@@ -1,0 +1,7 @@
+.venv/
+node_modules/
+reports/
+logs/
+backend/conversation/models/
+backend/tts/*.onnx*
+*.sqlite3
