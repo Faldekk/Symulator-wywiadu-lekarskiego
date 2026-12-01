@@ -6,13 +6,14 @@ from starlette.concurrency import run_in_threadpool
 
 from backend.conversation import stt
 from backend.tts import speech
+from backend.main.config import MAX_PATIENT_TEXT
 
 router = APIRouter(prefix="/api/voice")
 logger = logging.getLogger(__name__)
 
 
 class SpeechText(BaseModel):
-    text: str = Field(min_length=1, max_length=1500)
+    text: str = Field(min_length=1, max_length=MAX_PATIENT_TEXT)
 
 
 @router.post("/transcribe")

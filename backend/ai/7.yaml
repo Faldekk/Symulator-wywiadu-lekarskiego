@@ -1,5 +1,6 @@
 opening: Od paru dni wracają potworne bóle głowy.
 profile:
+  name: Adam P.
   sex: Mężczyzna
   age: 39
   background: Pracuje w handlu.
@@ -25,3 +26,63 @@ symptoms:
 patient_knowledge:
   past_events: []
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - zawsze
+    - wokol
+    - praweg
+    - gdzie
+    - ktora strona
+    - promieniuje
+    detail_2:
+    - napady
+    - trwaja
+    - minut
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    detail_3:
+    - trakci
+    - napadu
+    - lzawi
+    - trudno
+    - usiedz
+    - gdzie
+    - ktora strona
+    - promieniuje
+    - rodzina
+    - aktywnosc
+    - tryb zycia
+    detail_4:
+    - miedzy
+    - napada
+    - ustepu
+    - goracz
+    - utrzym
+    - zatkan
+    - nosa
+    - gestej
+    - wydzie
+    - inne objawy
+    - co jeszcze
+    - objawy towarzyszace
+    distinction:
+    - podcza
+    - napadu
+    - lzawi
+    - prawe
+    - napadz
+    - lzawie
+    - ustepu
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    - gdzie
+    - ktora strona
+    - promieniuje
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

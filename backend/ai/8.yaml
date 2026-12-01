@@ -1,5 +1,6 @@
 opening: Od jakiegoś czasu brakuje mi energii.
 profile:
+  name: Maria S.
   sex: Kobieta
   age: 32
   background: Pracuje w sklepie.
@@ -39,3 +40,39 @@ symptoms:
 patient_knowledge:
   past_events: []
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - meczy
+    - schoda
+    - co nasila
+    - co wywoluje
+    - co pomaga
+    - przy ruchu
+    - po jedzeniu
+    detail_2:
+    - miesia
+    - obfite
+    - kilku
+    - miesie
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    detail_3:
+    - zdarza
+    - zjadac
+    - kostki
+    - lodu
+    distinction:
+    - dretwi
+    - stop
+    - klopot
+    - rownow
+    - inne objawy
+    - co jeszcze
+    - objawy towarzyszace
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

@@ -1,5 +1,6 @@
 opening: Od kilku tygodni męczy mnie kaszel.
 profile:
+  name: Joanna Z.
   sex: Kobieta
   age: 36
   background: Pracuje w księgarni.
@@ -22,3 +23,39 @@ symptoms:
 patient_knowledge:
   past_events: []
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - kaszel
+    - zaczal
+    - przezi
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    detail_2:
+    - kazdym
+    - tygodn
+    - slabsz
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    detail_3:
+    - swisto
+    - duszno
+    - powrot
+    - goracz
+    - inne objawy
+    - co jeszcze
+    - objawy towarzyszace
+    distinction:
+    - ustapi
+    - przezi
+    - kaszel
+    - wyrazn
+    - traci
+    - sile
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

@@ -8,3 +8,17 @@ __pycache__/
 /backend/conversation/models/
 /backend/tts/*.onnx
 /backend/tts/*.onnx.json
+
+# Raporty, logi i dane lokalne
+/reports/
+/logs/
+*.log
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.gguf
+.ollama/
+*.sqlite3.bak
+*.sqlite3-wal
+*.sqlite3-shm

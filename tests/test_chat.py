@@ -11,9 +11,9 @@ class ChatTests(unittest.TestCase):
         case_id = str(app.case_catalog()["cases"][0])
         patient_turn = Mock(reply=" Odpowiedź pacjenta. ", ready_for_plan=False, revealed={})
         patient_turn.communication.model_dump.return_value = {
-            "empathy": True,
-            "clarity": True,
-            "respect": True,
+            "respectful": True,
+            "relevant": True,
+            "acknowledges_concern": True,
         }
 
         with patch.object(app.patient, "reply", return_value=patient_turn) as reply:

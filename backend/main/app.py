@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -12,7 +13,22 @@ from backend.ai import patient
 from backend.conversation.exams import Exam, TEST_NAMES, normalize_test_name
 from backend.main.voice import router as voice_router
 
+from backend.main.health import readiness
+from backend.main.config import MAX_PATIENT_TEXT
+
 app = FastAPI()
+
+
+@app.get("/health/live", include_in_schema=False)
+def health_live():
+    return {"status": "ok"}
+
+
+@app.get("/health/ready", include_in_schema=False)
+def health_ready():
+    state = readiness()
+    return JSONResponse(state, status_code=200 if state["ready"] else 503)
+
 app.include_router(voice_router)
 Difficulty = Literal["normal", "hard"]
 LEGACY_CASES = ("headache", "thirst", "checkup", "home-reading")
@@ -23,9 +39,14 @@ def case_catalog():
     return {"cases": sorted(int(key) for key in patient.CASES if key.isdigit())}
 
 
-def get_case(case_id: str):
+def canonical_case_id(case_id: str):
     if case_id in LEGACY_CASES:
-        case_id = str((2, 4, 1, 3)[LEGACY_CASES.index(case_id)])
+        return str((2, 4, 1, 3)[LEGACY_CASES.index(case_id)])
+    return case_id
+
+
+def get_case(case_id: str):
+    case_id = canonical_case_id(case_id)
     case = patient.CASES.get(case_id)
     if case is None:
         raise HTTPException(404, "Nieznany przypadek.")
@@ -34,18 +55,17 @@ def get_case(case_id: str):
 
 class Turn(BaseModel):
     role: Literal["user", "assistant"]
-    content: str = Field(max_length=1500)
+    content: str = Field(max_length=MAX_PATIENT_TEXT)
 
 
 class ChatMessage(BaseModel):
     text: str = Field(max_length=1500)
     trust: int | None = Field(default=None, ge=0, le=100)
-    history: list[Turn] = Field(default_factory=list, max_length=20)
+    history: list[Turn] = Field(default_factory=list, max_length=40)
 
 
 class TestOrder(BaseModel):
     name: str = Field(min_length=1, max_length=80)
-    observed: list[str] = Field(default_factory=list, max_length=32)
 
 
 diagnosis_sessions = {}
@@ -74,7 +94,7 @@ def submit_diagnosis(answer: DiagnosisAnswer, case_id: str = "headache"):
     score = 100 if exact else min(70, round(overlap * 70))
     with diagnosis_lock:
         session = diagnosis_sessions.get(answer.session_id)
-        if session is None or session["case"] != case["diagnosis"]["label"]:
+        if session is None or session["case"] != canonical_case_id(case_id):
             raise HTTPException(409, "Rozpocznij wizytę ponownie.")
         if session["closed"]:
             raise HTTPException(409, "Próby dla tej wizyty zostały zakończone.")
@@ -99,7 +119,7 @@ def case_opening(case_id: str = "headache", difficulty: Difficulty = "normal"):
     case = get_case(case_id)
     session_id = str(uuid4())
     with diagnosis_lock:
-        diagnosis_sessions[session_id] = {"case": case["diagnosis"]["label"], "attempts": 0, "closed": False}
+        diagnosis_sessions[session_id] = {"case": canonical_case_id(case_id), "attempts": 0, "closed": False}
         if len(diagnosis_sessions) > 1000:
             del diagnosis_sessions[next(iter(diagnosis_sessions))]
     return {
@@ -234,16 +254,8 @@ def order_test(order: TestOrder, case_id: str = "headache"):
         exam = Exam(key)
         names = TEST_NAMES[exam]
         if name == normalize_test_name(action["label"]) or name in names:
-            result = visit_action(exam.value, case_id)
-            expected = case.get("indications", {}).get(exam.value, [])
-            matched = [key for key in expected if key in order.observed and key in case["symptoms"]]
-            result["indication"] = (
-                "W zebranym wywiadzie jest przesłanka do tego badania." if matched
-                else "Wywiad nie wykazał jeszcze przesłanki zapisanej dla tego badania."
-                if expected else "Karta nie przypisuje temu badaniu wskazania."
-            )
-            result["matched_facts"] = [case["fact_labels"][key] for key in matched]
-            return result
+            return visit_action(exam.value, case_id)
+
     if any(name in aliases for aliases in TEST_NAMES.values()):
         raise HTTPException(404, "Zlecenie rozpoznane. W tym scenariuszu nie ma przygotowanego wyniku tego badania.")
     raise HTTPException(404, "Nie udało się rozpoznać nazwy badania. Wpisz pełną nazwę lub inny skrót.")

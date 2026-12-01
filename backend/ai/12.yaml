@@ -1,5 +1,6 @@
 opening: Kiepsko sypiam i jestem zmęczony.
 profile:
+  name: Paweł T.
   sex: Mężczyzna
   age: 52
   background: Pracuje jako technik.
@@ -32,3 +33,57 @@ symptoms:
 patient_knowledge:
   past_events: []
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - glosno
+    - chrapi
+    - jak pan spi
+    - jak pani spi
+    - sen
+    - w nocy
+    - chrapanie
+    detail_2:
+    - partne
+    - widzi
+    - przerw
+    - oddych
+    - jak pan spi
+    - jak pani spi
+    - sen
+    - w nocy
+    - chrapanie
+    detail_3:
+    - przesp
+    - nocy
+    - nadal
+    - bywa
+    - senny
+    - jak pan spi
+    - jak pani spi
+    - sen
+    - w nocy
+    - chrapanie
+    distinction:
+    - zdarza
+    - przysy
+    - podcza
+    - spokoj
+    - zajec
+    - dzien
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    - gdzie
+    - ktora strona
+    - promieniuje
+    - jak pan spi
+    - jak pani spi
+    - sen
+    - w nocy
+    - chrapanie
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

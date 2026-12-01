@@ -1,6 +1,6 @@
 from functools import lru_cache
 from io import BytesIO
-from pathlib import Path
+from backend.main.config import WHISPER_DIR
 
 
 @lru_cache(maxsize=1)
@@ -9,7 +9,7 @@ def model():
 
     return WhisperModel(
         "base", device="cpu", compute_type="int8",
-        download_root=str(Path(__file__).with_name("models")),
+        download_root=str(WHISPER_DIR),
         local_files_only=True,
     )
 

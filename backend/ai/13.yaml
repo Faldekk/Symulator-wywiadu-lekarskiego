@@ -1,5 +1,6 @@
 opening: Od kilku tygodni męczy mnie kaszel.
 profile:
+  name: Magdalena P.
   sex: Kobieta
   age: 29
   background: Pracuje w księgarni.
@@ -31,3 +32,53 @@ symptoms:
 patient_knowledge:
   past_events: []
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - kaszel
+    - budzi
+    - nocy
+    - jak pan spi
+    - jak pani spi
+    - sen
+    - w nocy
+    - chrapanie
+    detail_2:
+    - miewa
+    - swisty
+    - wysilk
+    - zimnym
+    - powiet
+    - co nasila
+    - co wywoluje
+    - co pomaga
+    - przy ruchu
+    - po jedzeniu
+    detail_3:
+    - pomied
+    - epizod
+    - oddych
+    - swobod
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    distinction:
+    - objawo
+    - przepl
+    - nocami
+    - kaszel
+    - swisty
+    - wracaj
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    - jak pan spi
+    - jak pani spi
+    - sen
+    - w nocy
+    - chrapanie
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

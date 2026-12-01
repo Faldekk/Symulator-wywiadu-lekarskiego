@@ -7,6 +7,7 @@ behavior:
 - Gdy lekarz uznaje strach i dopytuje, pacjent spokojniej opisuje objawy.
 - Gdy lekarz tłumaczy plan, pacjent może się uspokoić i zapytać o kolejny krok.
 profile:
+  name: Michał D.
   sex: Mężczyzna
   age: 28
   background: Pracuje przy komputerze.
@@ -58,3 +59,53 @@ symptoms:
 patient_knowledge:
   past_events: []
   remembered_results: []
+conversation:
+  question_cues:
+    onset:
+    - trzy
+    - temu
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    intensity:
+    - lekki
+    - okolo
+    - gdzie
+    - ktora strona
+    - promieniuje
+    - jak mocno
+    - jak silny
+    - nasilenie
+    - skala bolu
+    - leki
+    - suplementy
+    - co pan przyjmuje
+    - co pani przyjmuje
+    sensation:
+    - tepy
+    - ucisk
+    - strona
+    - czola
+    - gdzie
+    - ktora strona
+    - promieniuje
+    timing:
+    - najbar
+    - zauwaz
+    - poludn
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    ai_answer:
+    - napisa
+    - jedna
+    - mozliw
+    - przycz
+    - pacjen
+    - odebra
+    - rozpoz
+  opening_facts:
+  - onset
+  - intensity
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

@@ -1,5 +1,6 @@
 opening: Od miesięcy często boli mnie brzuch.
 profile:
+  name: Monika K.
   sex: Kobieta
   age: 33
   background: Pracuje w gastronomii.
@@ -31,3 +32,31 @@ symptoms:
 patient_knowledge:
   past_events: []
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - zwiaze
+    - wyproz
+    detail_2:
+    - zmiane
+    - luznie
+    - twards
+    - stolce
+    detail_3:
+    - krwi
+    - stolcu
+    - utraty
+    - masy
+    - ciala
+    distinction:
+    - dolegl
+    - powtar
+    - miesie
+    - waga
+    - pozost
+    - stabil
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

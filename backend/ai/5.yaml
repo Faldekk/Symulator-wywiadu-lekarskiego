@@ -1,5 +1,6 @@
 opening: Ból głowy wraca po pracy.
 profile:
+  name: Anna L.
   sex: Kobieta
   age: 35
   background: Pracuje zdalnie.
@@ -22,3 +23,42 @@ symptoms:
 patient_knowledge:
   past_events: []
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - ucisk
+    - strona
+    - glowy
+    - gdzie
+    - ktora strona
+    - promieniuje
+    detail_2:
+    - chodze
+    - nasila
+    - bolu
+    - jak mocno
+    - jak silny
+    - nasilenie
+    - skala bolu
+    detail_3:
+    - nudnos
+    - nadwra
+    - swiatl
+    - inne objawy
+    - co jeszcze
+    - objawy towarzyszace
+    distinction:
+    - narast
+    - powoli
+    - zwykle
+    - pozwal
+    - dokonc
+    - prace
+    - gdzie
+    - ktora strona
+    - promieniuje
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

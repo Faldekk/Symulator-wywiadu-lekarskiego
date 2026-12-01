@@ -71,6 +71,7 @@ actions:
       upper: 30
       upper_exclusive: true
 profile:
+  name: Tomasz U.
   sex: Mężczyzna
   age: 54
   background: Pracuje w magazynie.
@@ -98,3 +99,73 @@ symptoms:
 patient_knowledge:
   past_events: []
   remembered_results: []
+conversation:
+  question_cues:
+    distinction:
+    - pije
+    - wiecej
+    - wody
+    - zwykle
+    - pragni
+    - wraca
+    - ciagu
+    - dnia
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    onset:
+    - okolo
+    - miesia
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    - gdzie
+    - ktora strona
+    - promieniuje
+    thirst:
+    - pragni
+    - wieksz
+    - dnia
+    - nawet
+    - wypici
+    - wody
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    urination:
+    - czesci
+    - oddaje
+    - mocz
+    - budzi
+    - nocy
+    - razy
+    - jak pan spi
+    - jak pani spi
+    - sen
+    - w nocy
+    - chrapanie
+    fatigue:
+    - szybci
+    - meczy
+    - zwykly
+    - czynno
+    vision:
+    - czasem
+    - wieczo
+    - widzi
+    - nieost
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    - gdzie
+    - ktora strona
+    - promieniuje
+    weight:
+    - zauwaz
+    - zmiany
+    - wagi
+  opening_facts:
+  - distinction
+  - onset
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

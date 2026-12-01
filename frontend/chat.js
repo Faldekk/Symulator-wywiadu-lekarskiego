@@ -1,10 +1,35 @@
-const form = document.querySelector("form");
+const form = document.querySelector("#chat-form");
 const input = document.querySelector("#message");
 const button = form.querySelector("button");
 const messages = document.querySelector("#messages");
-const status = document.querySelector("#status");
+const statusMessage = document.querySelector("#status");
 const history = [];
-const diagnosisBox = document.querySelector("#diagnosis-box");
+const actions = document.querySelector("#actions");
+const main = document.querySelector("main");
+const panelButtons = [...document.querySelectorAll("[data-panel]")];
+const casePicker = document.querySelector("#case-picker");
+let visitEnded = false;
+let visitReady = false;
+let patientName = "Pacjent";
+
+panelButtons.forEach((opener) => {
+  opener.addEventListener("click", () => {
+    document.querySelectorAll(".tool-pane").forEach((pane) => {
+      pane.hidden = pane.id !== opener.dataset.panel;
+    });
+    panelButtons.forEach((tab) => tab.setAttribute("aria-pressed", tab === opener));
+  });
+});
+
+document.querySelectorAll("button[data-view]").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    main.dataset.view = tab.dataset.view;
+    document.querySelectorAll("button[data-view]").forEach((item) => {
+      item.setAttribute("aria-pressed", item === tab);
+    });
+  });
+});
+
 let diagnosisSession;
 let diagnosisClosed = false;
 const diagnosisForm = document.querySelector("#diagnosis-form");
@@ -14,7 +39,7 @@ diagnosisForm.addEventListener("submit", async (event) => {
   const field = document.querySelector("#disease-answer");
   const submit = diagnosisForm.querySelector("button");
   const feedback = document.querySelector("#diagnosis-feedback");
-  if (!field.value.trim() || submit.disabled) return;
+  if (!visitReady || visitEnded || !field.value.trim() || submit.disabled) return;
   submit.disabled = true;
   try {
     const response = await fetch("/api/diagnosis" + caseQuery, {
@@ -42,19 +67,19 @@ diagnosisForm.addEventListener("submit", async (event) => {
   } catch (error) {
     feedback.textContent = error.message;
   } finally {
-    submit.disabled = diagnosisClosed;
+    submit.disabled = diagnosisClosed || visitEnded || !visitReady;
   }
 });
 
-const testOrder = document.querySelector("#test-order");
 const testForm = document.querySelector("#test-form");
 const testName = document.querySelector("#test-name");
 const orderedTests = new Set();
+const testFeedback = document.querySelector("#test-feedback");
 
 testForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const name = testName.value.trim();
-  if (!name || testName.readOnly) return;
+  if (!visitReady || !name || testName.readOnly || visitEnded) return;
   const submit = testForm.querySelector("button");
   submit.disabled = true;
   testName.readOnly = true;
@@ -62,27 +87,26 @@ testForm.addEventListener("submit", async (event) => {
     const response = await fetch("/api/tests" + caseQuery, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, observed: [...facts.keys()] }),
+      body: JSON.stringify({ name }),
     });
     const data = await response.json();
     if (!response.ok)
       throw new Error(data.detail || "Nie udało się zlecić badania.");
-    if (testOrder.hidden) return;
+    if (visitEnded) return;
     if (orderedTests.has(data.test)) {
-      status.textContent = "Wynik tego badania jest już w panelu pacjenta.";
+      testFeedback.textContent = "Wynik tego badania jest już w panelu pacjenta.";
       return;
     }
     orderedTests.add(data.test);
     showLabs(data);
     addMessage("Symulacja", data.result);
-    status.textContent = "";
+    testFeedback.textContent = "";
     testForm.reset();
-    testOrder.open = false;
   } catch (error) {
-    status.textContent = error.message;
+    testFeedback.textContent = error.message;
   } finally {
-    submit.disabled = false;
-    testName.readOnly = false;
+    submit.disabled = visitEnded || !visitReady;
+    testName.readOnly = visitEnded;
   }
 });
 const facts = new Map();
@@ -90,7 +114,7 @@ const legacyCaseIds = ["headache", "thirst", "checkup", "home-reading"];
 const currentUrl = new URL(location.href);
 const selectedCase = currentUrl.searchParams.get("case_id");
 const caseNumber =
-  Number(selectedCase) || legacyCaseIds.indexOf(selectedCase) + 1 || 1;
+  Number(selectedCase) || [2, 4, 1, 3][legacyCaseIds.indexOf(selectedCase)] || 1;
 const difficulty = document.querySelector("#difficulty");
 difficulty.value =
   currentUrl.searchParams.get("difficulty") === "hard" ? "hard" : "normal";
@@ -115,16 +139,15 @@ function showStats() {
 }
 
 function showCaseLinks(cases) {
-  const list = document.querySelector(".case-list");
+  casePicker.replaceChildren();
   for (const number of cases) {
-    const link = document.createElement("a");
-    link.href = "?case_id=" + number + "&difficulty=" + difficulty.value;
-    link.textContent = "Przypadek " + number;
-    if (number === caseNumber) link.setAttribute("aria-current", "page");
-    list.append(link);
+    const option = document.createElement("option");
+    option.value = number;
+    option.textContent = "Przypadek " + number;
+    casePicker.append(option);
   }
-  document.querySelector("#current-case").textContent =
-    "Przypadek " + caseNumber;
+  casePicker.value = caseNumber;
+  casePicker.disabled = false;
   const randomButton = document.querySelector("#random-case");
   const otherCases = cases.filter((number) => number !== caseNumber);
   randomButton.disabled = !otherCases.length;
@@ -133,6 +156,10 @@ function showCaseLinks(cases) {
     location.href = "?case_id=" + choice + "&difficulty=" + difficulty.value;
   });
 }
+
+casePicker.addEventListener("change", () => {
+  location.href = "?case_id=" + casePicker.value + "&difficulty=" + difficulty.value;
+});
 
 function showFacts(details) {
   for (const [key, fact] of Object.entries(details)) facts.set(key, fact);
@@ -155,8 +182,6 @@ function showLabs({
   source,
   test,
   finding,
-  indication,
-  matched_facts,
 }) {
   if (!labs.length && !normal_count && !finding) return;
 
@@ -192,14 +217,6 @@ function showLabs({
     group.append(row);
   }
 
-  if (indication) {
-    const explanation = document.createElement("p");
-    explanation.className = "lab-summary";
-    explanation.textContent = indication;
-    if (matched_facts.length)
-      explanation.textContent += " " + matched_facts.join(", ") + ".";
-    group.append(explanation);
-  }
 
   if (lab_note) {
     const note = document.createElement("p");
@@ -212,8 +229,8 @@ function showLabs({
 
 function addMessage(role, text) {
   const message = document.createElement("p");
-  message.className = role === "Lekarz" ? "message doctor" : "message";
-  message.textContent = role + ": " + text;
+  message.className = role === "Lekarz" ? "message doctor" : role === "Pacjent" ? "message" : "message system";
+  message.textContent = (role === "Pacjent" ? patientName : role) + ": " + text;
   if (role === "Pacjent") {
     const listen = document.createElement("button");
     listen.type = "button";
@@ -223,20 +240,45 @@ function addMessage(role, text) {
     message.append(" ", listen);
   }
   messages.append(message);
+  messages.scrollTop += message.getBoundingClientRect().top - messages.getBoundingClientRect().top - 16;
+  return message;
+}
+
+function showTyping() {
+  const bubble = document.createElement("div");
+  bubble.className = "message typing";
+  bubble.setAttribute("role", "status");
+  bubble.setAttribute("aria-label", patientName + " odpowiada");
+  const label = document.createElement("span");
+  label.textContent = patientName + " odpowiada";
+  const dots = document.createElement("span");
+  dots.className = "typing-dots";
+  dots.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 3; i++) dots.append(document.createElement("span"));
+  bubble.append(label, dots);
+  messages.append(bubble);
   messages.scrollTop = messages.scrollHeight;
+  return bubble;
 }
 
 function showActions(options) {
   if (!options.length) return;
+
   actions.hidden = false;
+
   for (const { id, label } of options) {
-    if (actions.querySelector('[data-action="' + id + '"]')) continue;
+
+    if (actions.querySelector('[data-action="' + id + '"]'))
+      continue;
+
     const choice = document.createElement("button");
     choice.type = "button";
     choice.dataset.action = id;
     choice.textContent = label;
     choice.addEventListener("click", async () => {
+      if (!visitReady || visitEnded || button.disabled) return;
       choice.disabled = true;
+
       try {
         const response = await fetch(
           "/api/actions/" + encodeURIComponent(id) + caseQuery,
@@ -247,19 +289,24 @@ function showActions(options) {
         const { result, finished } = data;
         addMessage("Symulacja", result);
         showLabs(data);
-        status.textContent = "";
+        statusMessage.textContent = "";
+
         if (finished) {
+          visitEnded = true;
+          diagnosisForm.querySelector("button").disabled = true;
+          document.querySelector("#disease-answer").readOnly = true;
+          testForm.querySelector("button").disabled = true;
+          testName.readOnly = true;
           visitStage = "Wizyta zakończona";
           showStats();
           actions.hidden = true;
           form.hidden = true;
-          testOrder.hidden = true;
           finishRecording();
           stopVoice();
         }
       } catch {
         choice.disabled = false;
-        status.textContent =
+        statusMessage.textContent =
           "Nie udało się wykonać czynności. Spróbuj ponownie.";
       }
     });
@@ -270,17 +317,22 @@ function showActions(options) {
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const text = input.value.trim();
-  if (!text || button.disabled) return;
+  if (!visitReady || visitEnded || !text || button.disabled) return;
 
   button.disabled = true;
   input.readOnly = true;
-  status.textContent = "Wysyłanie…";
+  statusMessage.textContent = "";
+  button.textContent = "Czekaj…";
+  document.querySelector("#mic").disabled = true;
+  messages.setAttribute("aria-busy", "true");
+  const doctorMessage = addMessage("Lekarz", text);
+  const typingBubble = showTyping();
 
   try {
     const response = await fetch("/api/chat" + caseQuery, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, history: history.slice(-20), trust }),
+      body: JSON.stringify({ text, history: history.slice(-40), trust }),
     });
     const data = await response.json();
     if (!response.ok)
@@ -294,7 +346,7 @@ form.addEventListener("submit", async (event) => {
       { role: "user", content: text },
       { role: "assistant", content: reply },
     );
-    addMessage("Lekarz", text);
+    typingBubble.remove();
     addMessage("Pacjent", reply);
     showFacts(data.facts);
     if (!form.hidden) {
@@ -310,23 +362,28 @@ form.addEventListener("submit", async (event) => {
     }
     if (!form.hidden) showActions(data.actions);
     input.value = "";
-    status.textContent = "";
+    statusMessage.textContent = "";
     if (autoVoice.checked && !form.hidden) playPatient(reply);
   } catch (error) {
-    status.textContent =
+    doctorMessage.remove();
+    statusMessage.textContent =
       error instanceof TypeError
         ? "Brak połączenia z serwerem."
         : error.message;
   } finally {
-    button.disabled = false;
-    input.readOnly = false;
-    input.focus();
+    typingBubble.remove();
+    button.disabled = !visitReady || visitEnded;
+    button.textContent = "Wyślij";
+    document.querySelector("#mic").disabled = !visitReady || visitEnded;
+    messages.setAttribute("aria-busy", "false");
+    input.readOnly = visitEnded;
+    if (!visitEnded && (main.dataset.view === "chat" || matchMedia("(min-width: 1051px)").matches)) input.focus();
   }
 });
 
 if (location.protocol === "file:") {
   form.hidden = true;
-  status.textContent =
+  statusMessage.textContent =
     "Uruchom plik „Uruchom czat.cmd” z folderu projektu i otwórz http://127.0.0.1:8000/.";
 } else {
   button.disabled = true;
@@ -338,7 +395,7 @@ if (location.protocol === "file:") {
     .then((response) => response.json())
     .then(({ cases }) => showCaseLinks(cases))
     .catch(() => {
-      status.textContent = "Nie udało się wczytać listy przypadków.";
+      statusMessage.textContent = "Nie udało się wczytać listy przypadków.";
     });
   fetch("/api/case" + caseQuery)
     .then((response) => {
@@ -347,12 +404,13 @@ if (location.protocol === "file:") {
     })
     .then(
       ({ opening, profile, trust: initialTrust, fact_count, session_id }) => {
+        patientName = profile.name || "Pacjent";
         diagnosisSession = session_id;
         trust = initialTrust;
         factCount = fact_count;
         showStats();
         document.querySelector("#profile-demographics").textContent =
-          profile.sex + ", lat " + profile.age;
+          patientName + " · " + profile.sex + ", lat " + profile.age;
         document.querySelector("#profile-background").textContent =
           profile.background;
         const patientHistory = [
@@ -375,14 +433,16 @@ if (location.protocol === "file:") {
         }
         addMessage("Pacjent", opening);
         document.querySelector("#case-summary").textContent = opening;
-        testOrder.hidden = false;
-        diagnosisBox.hidden = false;
+        panelButtons.forEach((opener) => { opener.disabled = false; });
+        visitReady = true;
+        input.disabled = false;
+        document.querySelector("#mic").disabled = false;
       },
     )
     .catch(() => {
-      status.textContent = "Nie udało się wczytać przypadku. Odśwież stronę.";
+      statusMessage.textContent = "Nie udało się wczytać przypadku. Odśwież stronę.";
     })
     .finally(() => {
-      button.disabled = false;
+      button.disabled = !visitReady;
     });
 }

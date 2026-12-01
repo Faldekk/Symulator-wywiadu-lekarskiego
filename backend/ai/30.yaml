@@ -1,5 +1,6 @@
 opening: Od wczoraj spuchła mi jedna łydka.
 profile:
+  name: Dorota D.
   sex: Kobieta
   age: 37
   background: Rekreacyjnie gra w tenisa.
@@ -30,3 +31,36 @@ symptoms:
 patient_knowledge:
   past_events: []
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - poczul
+    - nagle
+    - szarpn
+    - starci
+    - pilki
+    detail_2:
+    - pojawi
+    - miejsc
+    - siniak
+    detail_3:
+    - nasila
+    - wspiec
+    - palce
+    - jak mocno
+    - jak silny
+    - nasilenie
+    - skala bolu
+    distinction:
+    - potraf
+    - wskaza
+    - doklad
+    - miejsc
+    - ktorym
+    - poczul
+    - szarpn
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

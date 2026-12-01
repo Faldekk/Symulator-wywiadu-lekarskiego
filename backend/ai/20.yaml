@@ -1,5 +1,6 @@
 opening: Czasem kręci mi się w głowie.
 profile:
+  name: Zofia J.
   sex: Kobieta
   age: 57
   background: Pracuje w szkole.
@@ -31,3 +32,46 @@ symptoms:
 patient_knowledge:
   past_events: []
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - wrazen
+    - wirowa
+    - obraca
+    - lozku
+    - co nasila
+    - co wywoluje
+    - co pomaga
+    - przy ruchu
+    - po jedzeniu
+    detail_2:
+    - epizod
+    - trwaja
+    - kilkan
+    - sekund
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    detail_3:
+    - zauwaz
+    - utraty
+    - sluchu
+    - inne objawy
+    - co jeszcze
+    - objawy towarzyszace
+    distinction:
+    - nieruc
+    - glowie
+    - objaw
+    - szybko
+    - mija
+    - co nasila
+    - co wywoluje
+    - co pomaga
+    - przy ruchu
+    - po jedzeniu
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

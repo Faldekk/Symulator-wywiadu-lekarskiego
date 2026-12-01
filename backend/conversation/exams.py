@@ -68,3 +68,10 @@ def normalize_test_name(text):
     text = re.sub(r"\br t g\b|\brentgen\b", "rtg", text)
     return re.sub(r"\be k g\b", "ekg", text)
 
+
+
+# Keep the enum as a stable code contract. SQLite stores the editable aliases.
+from backend.data.repository import DATABASE, load_exam_aliases
+
+if DATABASE.exists():
+    TEST_NAMES = {Exam(key): names for key, names in load_exam_aliases().items()}

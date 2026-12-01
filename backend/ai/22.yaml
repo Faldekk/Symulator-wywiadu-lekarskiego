@@ -1,5 +1,6 @@
 opening: Od paru dni boli mnie brzuch.
 profile:
+  name: Barbara Z.
   sex: Kobieta
   age: 44
   background: Pracuje w biurze.
@@ -31,3 +32,48 @@ symptoms:
 patient_knowledge:
   past_events: []
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - prawym
+    - lukiem
+    - zebrow
+    - obfity
+    - posilk
+    - co nasila
+    - co wywoluje
+    - co pomaga
+    - przy ruchu
+    - po jedzeniu
+    detail_2:
+    - napad
+    - trwa
+    - okolo
+    - godzin
+    - ustepu
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    - gdzie
+    - ktora strona
+    - promieniuje
+    detail_3:
+    - goracz
+    - zoltac
+    - inne objawy
+    - co jeszcze
+    - objawy towarzyszace
+    distinction:
+    - miedzy
+    - napada
+    - brzuch
+    - przest
+    - bolec
+    - gdzie
+    - ktora strona
+    - promieniuje
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

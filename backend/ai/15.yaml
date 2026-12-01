@@ -1,5 +1,6 @@
 opening: Od kilku tygodni męczy mnie kaszel.
 profile:
+  name: Andrzej M.
   sex: Mężczyzna
   age: 62
   background: Jest na emeryturze.
@@ -26,3 +27,45 @@ patient_knowledge:
   past_events:
   - Około sześciu tygodni temu rozpoczął przyjmowanie ramiprylu na ciśnienie.
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - kaszel
+    - suchy
+    detail_2:
+    - zaczal
+    - tygodn
+    - zmiani
+    - lekow
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    - leki
+    - suplementy
+    - co pan przyjmuje
+    - co pani przyjmuje
+    detail_3:
+    - towarz
+    - swisty
+    - katar
+    - goracz
+    - inne objawy
+    - co jeszcze
+    - objawy towarzyszace
+    distinction:
+    - przed
+    - zmiana
+    - lekow
+    - taki
+    - uporcz
+    - kaszel
+    - zdarza
+    - leki
+    - suplementy
+    - co pan przyjmuje
+    - co pani przyjmuje
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

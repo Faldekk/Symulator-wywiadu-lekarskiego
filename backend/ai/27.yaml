@@ -1,5 +1,6 @@
 opening: Częściej chodzę do toalety i czuję pieczenie.
 profile:
+  name: Elżbieta K.
   sex: Kobieta
   age: 34
   background: Pracuje w biurze.
@@ -32,3 +33,44 @@ symptoms:
 patient_knowledge:
   past_events: []
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - piecze
+    - oddawa
+    - moczu
+    detail_2:
+    - pojawi
+    - goracz
+    - dreszc
+    - inne objawy
+    - co jeszcze
+    - objawy towarzyszace
+    detail_3:
+    - boli
+    - nudnos
+    - gdzie
+    - ktora strona
+    - promieniuje
+    - inne objawy
+    - co jeszcze
+    - objawy towarzyszace
+    distinction:
+    - dreszc
+    - boku
+    - dolacz
+    - pierws
+    - objawa
+    - oddawa
+    - moczu
+    - gdzie
+    - ktora strona
+    - promieniuje
+    - inne objawy
+    - co jeszcze
+    - objawy towarzyszace
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

@@ -1,5 +1,6 @@
 opening: Od jakiegoś czasu brakuje mi energii.
 profile:
+  name: Ewa F.
   sex: Kobieta
   age: 43
   background: Pracuje w biurze.
@@ -39,3 +40,34 @@ symptoms:
 patient_knowledge:
   past_events: []
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - czesto
+    - marzni
+    - cieply
+    - pokoju
+    - gdzie
+    - ktora strona
+    - promieniuje
+    detail_2:
+    - zaparc
+    - sucha
+    - skore
+    detail_3:
+    - przybr
+    - wadze
+    - zmiany
+    - zwycza
+    distinction:
+    - zaparc
+    - marzni
+    - pojawi
+    - podobn
+    - okresi
+    - zmecze
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

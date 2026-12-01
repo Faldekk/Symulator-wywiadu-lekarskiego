@@ -1,5 +1,6 @@
 opening: Bardzo boli mnie bok.
 profile:
+  name: Robert E.
   sex: Mężczyzna
   age: 42
   background: Pracuje w terenie.
@@ -38,3 +39,48 @@ symptoms:
 patient_knowledge:
   past_events: []
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - falami
+    - schodz
+    - pachwi
+    - gdzie
+    - ktora strona
+    - promieniuje
+    - co nasila
+    - co wywoluje
+    - co pomaga
+    - przy ruchu
+    - po jedzeniu
+    detail_2:
+    - moze
+    - znalez
+    - wygodn
+    - pozycj
+    - co nasila
+    - co wywoluje
+    - co pomaga
+    - przy ruchu
+    - po jedzeniu
+    detail_3:
+    - goracz
+    - inne objawy
+    - co jeszcze
+    - objawy towarzyszace
+    distinction:
+    - pomied
+    - falami
+    - bolu
+    - moze
+    - chwile
+    - rozmaw
+    - swobod
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

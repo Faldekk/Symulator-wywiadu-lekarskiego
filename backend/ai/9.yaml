@@ -1,5 +1,6 @@
 opening: Od jakiegoś czasu brakuje mi energii.
 profile:
+  name: Agnieszka M.
   sex: Kobieta
   age: 58
   background: Pracuje w bibliotece.
@@ -45,3 +46,42 @@ patient_knowledge:
   - Przeszła operację pomostowania żołądkowego kilka lat temu. Miała przyjmować suplementy,
     ale od kilku miesięcy ich nie bierze.
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - mrowie
+    - stop
+    - inne objawy
+    - co jeszcze
+    - objawy towarzyszace
+    detail_2:
+    - pewneg
+    - czasu
+    - gorsza
+    - rownow
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    detail_3:
+    - kilku
+    - ograni
+    - produk
+    - zwierz
+    distinction:
+    - mrowie
+    - zaczel
+    - przed
+    - zauwaz
+    - proble
+    - rownow
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    - inne objawy
+    - co jeszcze
+    - objawy towarzyszace
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

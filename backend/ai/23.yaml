@@ -1,5 +1,6 @@
 opening: Od wczoraj boli mnie brzuch.
 profile:
+  name: Grzegorz W.
   sex: Mężczyzna
   age: 24
   background: Studiuje.
@@ -31,3 +32,42 @@ symptoms:
 patient_knowledge:
   past_events: []
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - przesu
+    - okolic
+    - pepka
+    - prawy
+    - brzuch
+    - gdzie
+    - ktora strona
+    - promieniuje
+    detail_2:
+    - straci
+    - apetyt
+    - nudnos
+    - inne objawy
+    - co jeszcze
+    - objawy towarzyszace
+    detail_3:
+    - chodze
+    - nasila
+    - jak mocno
+    - jak silny
+    - nasilenie
+    - skala bolu
+    distinction:
+    - utrzym
+    - wyrazn
+    - zmieni
+    - miejsc
+    - wczora
+    - gdzie
+    - ktora strona
+    - promieniuje
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

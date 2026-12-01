@@ -1,5 +1,6 @@
 opening: Ból głowy wraca po pracy.
 profile:
+  name: Katarzyna P.
   sex: Kobieta
   age: 34
   background: Pracuje zdalnie.
@@ -24,3 +25,61 @@ symptoms:
 patient_knowledge:
   past_events: []
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - pulsuj
+    - jednej
+    - stroni
+    - gdzie
+    - ktora strona
+    - promieniuje
+    detail_2:
+    - trwa
+    - zwykle
+    - kilkan
+    - godzin
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    detail_3:
+    - przesz
+    - swiatl
+    - ruch
+    - pojawi
+    - nudnos
+    - co nasila
+    - co wywoluje
+    - co pomaga
+    - przy ruchu
+    - po jedzeniu
+    - inne objawy
+    - co jeszcze
+    - objawy towarzyszace
+    detail_4:
+    - objawo
+    - poprze
+    distinction:
+    - podcza
+    - silnie
+    - bolu
+    - przery
+    - prace
+    - kladzi
+    - ciemny
+    - pokoju
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    - gdzie
+    - ktora strona
+    - promieniuje
+    - jak mocno
+    - jak silny
+    - nasilenie
+    - skala bolu
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

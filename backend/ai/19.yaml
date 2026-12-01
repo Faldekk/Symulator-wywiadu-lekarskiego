@@ -1,5 +1,6 @@
 opening: Boli mnie w klatce piersiowej.
 profile:
+  name: Wojciech G.
   sex: Mężczyzna
   age: 30
   background: Pracuje przy przeprowadzkach.
@@ -22,3 +23,42 @@ symptoms:
 patient_knowledge:
   past_events: []
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - zaczel
+    - dzwiga
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    detail_2:
+    - jeden
+    - punkt
+    - boli
+    - ucisni
+    - skreci
+    - tulowi
+    - jak pan spi
+    - jak pani spi
+    - sen
+    - w nocy
+    - chrapanie
+    detail_3:
+    - duszno
+    - omdlen
+    distinction:
+    - moze
+    - doklad
+    - wskaza
+    - bolesn
+    - miejsc
+    - koncem
+    - palca
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

@@ -60,6 +60,7 @@ actions:
       upper: 150
       upper_exclusive: true
 profile:
+  name: Piotr N.
   sex: Mężczyzna
   age: 65
   background: Jest na emeryturze.
@@ -90,3 +91,92 @@ patient_knowledge:
   - W gabinecie wcześniej zwrócono mu uwagę na wysokie ciśnienie. Zalecono zapisywanie
     pomiarów, ale nie prowadził dzienniczka. Nie pamięta poprzednich wartości.
   remembered_results: []
+conversation:
+  question_cues:
+    distinction:
+    - domowy
+    - aparat
+    - kiedyk
+    - sprawd
+    - gabine
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    timing:
+    - pierws
+    - wysoki
+    - odczyt
+    - domu
+    - zauwaz
+    - okolo
+    - dwoch
+    - tygodn
+    - temu
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    - gdzie
+    - ktora strona
+    - promieniuje
+    technique:
+    - mierzy
+    - cisnie
+    - aparat
+    - narami
+    - czasam
+    - zaraz
+    - powroc
+    - pracy
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    - gdzie
+    - ktora strona
+    - promieniuje
+    - co nasila
+    - co wywoluje
+    - co pomaga
+    - przy ruchu
+    - po jedzeniu
+    - jak pan spi
+    - jak pani spi
+    - sen
+    - w nocy
+    - chrapanie
+    log:
+    - zapisy
+    - wartos
+    - godzin
+    - pomiar
+    symptoms:
+    - zglasz
+    - bolu
+    - klatce
+    - piersi
+    - duszno
+    - zaburz
+    - widzen
+    - gdzie
+    - ktora strona
+    - promieniuje
+    - inne objawy
+    - co jeszcze
+    - objawy towarzyszace
+    medicine:
+    - przyjm
+    - lekow
+    - cisnie
+    - jak pan spi
+    - jak pani spi
+    - sen
+    - w nocy
+    - chrapanie
+    - leki
+    - suplementy
+    - co pan przyjmuje
+    - co pani przyjmuje
+  opening_facts:
+  - distinction
+  - timing
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

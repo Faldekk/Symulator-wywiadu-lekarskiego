@@ -1,5 +1,6 @@
 opening: Od jakiegoś czasu brakuje mi energii.
 profile:
+  name: Krzysztof W.
   sex: Mężczyzna
   age: 31
   background: Pracuje na nocne zmiany.
@@ -22,3 +23,65 @@ symptoms:
 patient_knowledge:
   past_events: []
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - pracy
+    - sypia
+    - cztery
+    - pieciu
+    - godzin
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    - co nasila
+    - co wywoluje
+    - co pomaga
+    - przy ruchu
+    - po jedzeniu
+    - jak pan spi
+    - jak pani spi
+    - sen
+    - w nocy
+    - chrapanie
+    detail_2:
+    - wolne
+    - dluzsz
+    - snie
+    - czuje
+    - lepiej
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    - jak pan spi
+    - jak pani spi
+    - sen
+    - w nocy
+    - chrapanie
+    detail_3:
+    - zasypi
+    - mimowo
+    - przesp
+    - nocy
+    - jak pan spi
+    - jak pani spi
+    - sen
+    - w nocy
+    - chrapanie
+    distinction:
+    - kilku
+    - dniach
+    - wolneg
+    - wraca
+    - swojeg
+    - zwykle
+    - poziom
+    - energi
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

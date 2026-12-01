@@ -1,0 +1,42 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8000"
+    environment:
+      APP_HOST: 0.0.0.0
+      APP_PORT: 8000
+      OLLAMA_URL: http://ollama:11434
+      PATIENT_MODEL: ${PATIENT_MODEL:-hf.co/DevQuasar/speakleash.Bielik-4.5B-v3.0-Instruct-GGUF:Q4_K_M}
+      DATABASE_PATH: /app/backend/data/scenarios.sqlite3
+      WHISPER_DIR: /app/backend/conversation/models
+      PIPER_MODEL_PATH: /app/backend/tts/pl_PL-darkman-medium.onnx
+    volumes:
+      - ./backend/data/scenarios.sqlite3:/app/backend/data/scenarios.sqlite3:ro
+      - ./backend/conversation/models:/app/backend/conversation/models:ro
+      - ./backend/tts/pl_PL-darkman-medium.onnx:/app/backend/tts/pl_PL-darkman-medium.onnx:ro
+      - ./backend/tts/pl_PL-darkman-medium.onnx.json:/app/backend/tts/pl_PL-darkman-medium.onnx.json:ro
+    depends_on:
+      ollama:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-m", "backend.main.run", "--check"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama-data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  ollama-data:

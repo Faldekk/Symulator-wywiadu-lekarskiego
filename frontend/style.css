@@ -1,377 +1,136 @@
 :root {
-  color-scheme: light;
-  --page: #edf3f6;
-  --surface: #fff;
-  --chat: #f6f8fb;
-  --text: #172b3c;
-  --muted: #516576;
-  --line: #ccd9e3;
-  --input-line: #788c9c;
-  --accent: #2454a6;
-  --on-accent: #fff;
-  --patient: #e3f2ee;
-  --doctor: #dbe9ff;
-  --results: #fcf7e9;
-  --hover: #eaf0f6;
-  --alert: #a03736;
+  color-scheme:light;
+  --page:#f1f0eb; --surface:#fcfbf7; --chat:#f6f5f0;
+  --text:#26332f; --muted:#616d66; --line:#d7ddd6;
+  --accent:#24695e; --on-accent:#fff; --doctor:#dceee6;
+  --patient:#eeeae1; --results:#f3ead5; --alert:#a03736;
 }
-
 :root[data-theme="dark"] {
-  color-scheme: dark;
-  --page: #101820;
-  --surface: #192530;
-  --chat: #131e28;
-  --text: #e9f1f7;
-  --muted: #b6c6d2;
-  --line: #374c5e;
-  --input-line: #71889a;
-  --accent: #a8c8ff;
-  --on-accent: #122744;
-  --patient: #1d3c37;
-  --doctor: #233c60;
-  --results: #393021;
-  --hover: #283946;
-  --alert: #f49b96;
+  color-scheme:dark;
+  --page:#181b1c; --surface:#242829; --chat:#1c2021;
+  --text:#eceee9; --muted:#b4beb8; --line:#3e4743;
+  --accent:#8bd3bd; --on-accent:#13382f; --doctor:#2b4b42;
+  --patient:#333936; --results:#403a2c; --alert:#f49b96;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0;padding:20px;background:var(--page);color:var(--text);font:15px/1.55 system-ui,sans-serif}
+main {max-width:1560px;margin:auto}
+h1,h2,h3,h4,p {margin:0}
+h1 {font-size:1.35rem;font-weight:650;letter-spacing:-.03em}
+h2 {font-size:1rem;font-weight:650}
+h3 {font-size:.9rem;margin:20px 0 8px}
+h4 {font-size:.9rem}
+button,input,textarea,select {font:inherit}
+button,select,input,textarea {border:1px solid var(--line);border-radius:8px;color:var(--text);background:var(--surface)}
+button {padding:9px 13px;min-height:42px;cursor:pointer}
+button:hover {background:var(--doctor)}
+button:disabled {opacity:.55;cursor:default}
+.primary {background:var(--accent);color:var(--on-accent);border-color:transparent;font-weight:600}
+.primary:hover {filter:brightness(.93);background:var(--accent)}
+input,textarea,select {padding:10px 12px;min-width:0}
+textarea {display:block;width:100%;resize:vertical;min-height:110px}
+:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.app-header {display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 2px 18px}
+.eyebrow {color:var(--muted);font-size:.75rem;margin-bottom:3px}
+#theme-toggle {font-size:.85rem}
+.workspace {display:grid;grid-template-columns:240px minmax(0,1fr) 340px;gap:16px;height:calc(100dvh - 116px);min-height:620px}
+.panel {min-width:0;min-height:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.patient-panel {padding:20px;background:var(--chat);overflow-y:auto}
+.scenario-controls label {display:block;color:var(--muted);font-size:.8rem;margin:14px 0 5px}
+.scenario-controls select,.scenario-controls button {width:100%}
+.scenario-controls button {margin-top:12px;background:var(--surface)}
+.patient-profile {margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+#profile-background {margin-top:5px}
+#visit-stats {margin-top:18px}
+#visit-stats label {display:flex;justify-content:space-between;font-size:.8rem}
+meter {accent-color:var(--accent);height:10px}
+#trust-meter {width:100%;display:block;margin-top:8px}
+details {padding:15px 0;border-bottom:1px solid var(--line)}
+summary {cursor:pointer;font-size:.85rem;font-weight:600}
+#history-entries {padding-left:17px;margin:12px 0 0;font-size:.85rem}
+#history-entries li+li {margin-top:12px}
+#history-entries strong {display:block}
+.interview-notes p,dt,dd {font-size:.85rem;overflow-wrap:anywhere}
+dt {color:var(--muted);margin-top:12px}
+dd {margin:3px 0 0}
+.progress-details p {margin-top:8px;font-size:.8rem;color:var(--muted)}
+.chat-panel {display:flex;flex-direction:column}
+.panel-header {display:flex;justify-content:space-between;align-items:center;gap:12px;padding:19px 22px;border-bottom:1px solid var(--line)}
+#messages {flex:1;min-height:260px;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:18px;background:var(--surface);scrollbar-color:var(--line) transparent}
+.message {align-self:flex-start;max-width:94%;padding:15px 18px;border-radius:12px;background:var(--patient);overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.7;flex-shrink:0}
+.message.doctor {align-self:flex-end;background:var(--doctor);max-width:86%}
+.message.system {align-self:center;background:transparent;color:var(--muted);font-size:.8rem;text-align:center;padding:5px}
+.listen {padding:3px 8px;min-height:28px;font-size:.75rem;margin-left:8px;background:transparent}
+.chat-controls {padding:0 20px 18px;background:var(--chat);border-top:1px solid var(--line)}
+#status:empty {display:none}
+#status {padding:12px 0 0;font-size:.85rem;color:var(--muted);overflow-wrap:anywhere}
+#chat-form {padding-top:16px}
+.composer {display:flex;gap:8px;align-items:stretch}
+.composer input {flex:1;width:0}
+.voice-controls {display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:10px}
+.voice-controls label {display:flex;gap:7px;align-items:center;color:var(--muted);font-size:.8rem}
+.voice-controls input {margin:0;accent-color:var(--accent)}
+#mic {font-size:.8rem;min-height:36px;padding:6px 10px}
+audio {display:block;width:100%;max-width:450px;margin-top:12px}
+#actions {display:flex;gap:8px;flex-wrap:wrap;padding-top:12px}
+#actions button {font-size:.8rem}
+.workspace-panel {display:flex;flex-direction:column}
+.panel-tabs {display:flex;padding:7px;gap:5px;background:var(--chat);border-bottom:1px solid var(--line)}
+.panel-tabs button {flex:1;border-color:transparent;background:transparent;font-size:.85rem}
+.panel-tabs button[aria-pressed="true"] {background:var(--surface);border-color:var(--line);color:var(--accent);font-weight:650}
+.workspace-content {padding:22px 18px;overflow-y:auto;min-height:0}
+.section-description {margin:6px 0 22px}
+.tool-pane label {display:block;font-size:.85rem;margin-bottom:6px}
+#test-feedback,#diagnosis-feedback {margin-top:16px;font-size:.9rem;overflow-wrap:anywhere}
+#test-feedback:empty,#diagnosis-feedback:empty {display:none}
+#diagnosis-form button {margin-top:12px;width:100%}
+#diagnosis-attempts {margin:22px 0 14px;font-size:.85rem}
+#diagnosis-score {display:block;width:100%;margin:8px 0 14px}
+.muted,.lab-summary,.lab-row span {color:var(--muted);font-size:.8rem}
+#labs {display:grid;gap:12px;margin-top:12px}
+.lab-card {padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--results)}
+.lab-card p {margin-top:8px}
+.lab-row {border-left:3px solid var(--alert);padding-left:10px;font-size:.85rem}
+.lab-row span {display:block}
+.mobile-nav {display:none}
+.sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (min-width:1051px) and (max-width:1250px) {
+  body {padding:14px}
+  .workspace {grid-template-columns:210px minmax(0,1fr) 300px;gap:12px}
+  .patient-panel {padding:16px}
+  .panel-header,#messages {padding:18px}
+}
+@media (max-width:1050px) {
+  body {padding:14px}
+  .app-header {padding-bottom:14px}
+  .mobile-nav {display:flex;gap:6px;padding:5px;margin-bottom:12px;border:1px solid var(--line);border-radius:10px;background:var(--chat)}
+  .mobile-nav button {flex:1;min-width:0;border-color:transparent;background:transparent;font-size:.8rem;padding:8px}
+  .mobile-nav button[aria-pressed="true"] {background:var(--surface);border-color:var(--line);color:var(--accent);font-weight:650}
+  .workspace {display:block;height:calc(100dvh - 174px);min-height:520px}
+  .workspace>.panel {height:100%}
+  main:not([data-view="patient"]) .patient-panel,main:not([data-view="chat"]) .chat-panel,main:not([data-view="workspace"]) .workspace-panel {display:none}
+  .patient-panel {padding:22px}
+  .workspace-content {padding:22px}
+  #messages {padding:20px}
+}
+@media (max-width:480px) {
+  body {padding:8px}
+  h1 {font-size:1.1rem}
+  .app-header {gap:8px}
+  #theme-toggle {font-size:.75rem;padding:8px 10px}
+  .panel-header {padding:16px}
+  .panel-header .muted {font-size:.75rem}
+  #messages {padding:14px}
+  .message {padding:12px 14px;max-width:97%}
+  .chat-controls {padding:0 12px 14px}
+  .voice-controls {gap:8px}
 }
 
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  padding: 16px;
-  background: var(--page);
-  color: var(--text);
-  font:
-    16px system-ui,
-    sans-serif;
-}
-main {
-  max-width: 1260px;
-  margin: 0 auto;
-  padding: 16px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-h1 {
-  margin: 0;
-  font-size: 1.4rem;
-}
-#messages {
-  height: 55vh;
-  overflow-y: auto;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-}
-.message {
-  width: fit-content;
-  max-width: 90%;
-  margin: 0 0 10px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: var(--patient);
-  overflow-wrap: anywhere;
-}
-.doctor {
-  margin-left: auto;
-  background: var(--doctor);
-}
-#status {
-  min-height: 1.4em;
-  margin: 8px 0;
-}
-.composer {
-  display: flex;
-  gap: 8px;
-  margin-top: 4px;
-}
-input,
-button {
-  font: inherit;
-  padding: 8px;
-  border-radius: 6px;
-}
-input {
-  flex: 1;
-  min-width: 0;
-  border: 1px solid var(--input-line);
-}
-button {
-  background: var(--accent);
-  color: var(--on-accent);
-  border: 0;
-  cursor: pointer;
-}
-button:disabled {
-  opacity: 0.65;
-  cursor: wait;
-}
-#actions button {
-  margin: 0 8px 8px 0;
-}
-
-.layout {
-  display: grid;
-  grid-template-columns: 170px minmax(0, 2fr) minmax(240px, 1fr);
-  align-items: start;
-  gap: 16px;
-}
-.patient-profile,
-.cases,
-aside {
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-}
-.cases {
-  background: var(--surface);
-}
-.patient-profile h2,
-aside h2 {
-  margin: 0 0 10px;
-  font-size: 1.05rem;
-}
-.case-list {
-  display: grid;
-  gap: 4px;
-}
-.case-list a {
-  padding: 8px 10px;
-  border-radius: 6px;
-  color: var(--text);
-  text-decoration: none;
-}
-.case-list a:hover {
-  background: var(--hover);
-}
-.case-list a[aria-current="page"] {
-  background: var(--doctor);
-  color: var(--text);
-  font-weight: 650;
-}
-#random-case {
-  margin-top: 12px;
-  background: var(--surface);
-  color: var(--accent);
-  border: 1px solid var(--line);
-}
-aside h3 {
-  margin: 0 0 8px;
-  font-size: 1rem;
-}
-aside dt {
-  font-weight: 600;
-}
-aside dd {
-  margin: 0 0 8px;
-}
-
-@media (max-width: 900px) {
-  .layout {
-    grid-template-columns: 150px minmax(0, 1fr);
-  }
-  aside {
-    grid-column: 2;
-  }
-}
-@media (max-width: 560px) {
-  body {
-    padding: 8px;
-  }
-  .layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  aside {
-    grid-column: auto;
-  }
-  .case-list {
-    display: flex;
-    flex-wrap: wrap;
-  }
-}
-
-#labs {
-  padding-left: 0;
-  display: grid;
-  gap: 10px;
-}
-.lab-card {
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 10px;
-}
-.lab-card h4,
-.lab-card p {
-  margin: 0;
-}
-.lab-card p + p,
-.lab-card h4 + p {
-  margin-top: 6px;
-}
-.lab-summary,
-.lab-row span {
-  font-size: 0.875rem;
-  color: var(--muted);
-}
-.lab-row {
-  border-left: 2px solid var(--alert);
-  padding-left: 8px;
-}
-.lab-row span {
-  display: block;
-}
-
-.voice-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-top: 8px;
-}
-.listen {
-  margin-left: 4px;
-  padding: 3px 6px;
-  font-size: 0.85rem;
-}
-#test-order {
-  margin: 12px 0;
-}
-#test-order summary {
-  cursor: pointer;
-}
-#test-form {
-  margin-top: 8px;
-}
-
-.sidebar {
-  display: grid;
-  gap: 10px;
-}
-.patient-profile p {
-  margin: 0;
-}
-.patient-profile p + p {
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-#profile-demographics {
-  font-weight: 600;
-}
-.cases summary {
-  cursor: pointer;
-  font-weight: 600;
-}
-#current-case {
-  display: block;
-  margin: 4px 0 0 14px;
-  font-weight: 400;
-  font-size: 0.875rem;
-}
-.cases .case-list {
-  margin-top: 8px;
-}
-
-#patient-history {
-  margin-top: 12px;
-  font-size: 0.875rem;
-}
-#patient-history summary {
-  cursor: pointer;
-  font-weight: 600;
-}
-#history-entries {
-  margin: 8px 0 0;
-  padding-left: 16px;
-}
-#history-entries li + li {
-  margin-top: 8px;
-}
-#history-entries strong {
-  display: block;
-}
-.cases .case-list {
-  max-height: 280px;
-  overflow: auto;
-}
-
-.app-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding-bottom: 14px;
-  margin-bottom: 16px;
-  border-bottom: 1px solid var(--line);
-}
-#theme-toggle,
-#mic,
-.listen {
-  background: var(--surface);
-  color: var(--accent);
-  border: 1px solid var(--line);
-}
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.patient-profile {
-  background: var(--patient);
-}
-#messages {
-  background: var(--chat);
-}
-.lab-card {
-  background: var(--results);
-}
-input {
-  background: var(--surface);
-  color: var(--text);
-}
-#status,
-#empty-facts {
-  color: var(--muted);
-}
-
-.patient-profile label[for="difficulty"] {
-  display: block;
-  margin-top: 12px;
-  font-size: 0.875rem;
-}
-#difficulty {
-  width: 100%;
-  font: inherit;
-  margin-top: 4px;
-}
-#visit-stats {
-  padding: 8px 10px;
-  margin-bottom: 14px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--chat);
-}
-#visit-stats label,
-#visit-stats p {
-  font-size: 0.875rem;
-}
-#visit-stats p {
-  margin: 4px 0;
-}
-#trust-meter {
-  width: 100%;
-}
-
-#diagnosis-box {
-  margin-top: 16px;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--chat);
-}
-#diagnosis-box h3 {
-  margin: 0 0 8px;
-  font-size: 1rem;
-}
+.typing {display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.9rem}
+.typing-dots {display:flex;gap:4px}
+.typing-dots span {width:6px;height:6px;border-radius:50%;background:var(--accent);animation:typing-pulse 1.2s ease-in-out infinite}
+.typing-dots span:nth-child(2) {animation-delay:.15s}
+.typing-dots span:nth-child(3) {animation-delay:.3s}
+@keyframes typing-pulse {0%,80%,100% {opacity:.35;transform:translateY(0)} 40% {opacity:1;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce) {.typing-dots span {animation:none}}

@@ -58,6 +58,7 @@ actions:
       unit: mg/dl
       lower: 40
 profile:
+  name: Jan P.
   sex: Mężczyzna
   age: 46
   background: Pracuje w biurze.
@@ -88,3 +89,49 @@ patient_knowledge:
   - Miał wcześniej badanie krwi dotyczące cukru. Zalecono kontrolę, na którą nie poszedł.
     Nie pamięta wartości wyniku.
   remembered_results: []
+conversation:
+  question_cues:
+    distinction:
+    - budzi
+    - nocy
+    - powodu
+    - pragni
+    - jak pan spi
+    - jak pani spi
+    - sen
+    - w nocy
+    - chrapanie
+    family:
+    - ojciec
+    - choruj
+    - cukrzy
+    - typu
+    - rodzina
+    - aktywnosc
+    - tryb zycia
+    activity:
+    - praca
+    - siedza
+    - sporad
+    - spacer
+    - rodzina
+    - aktywnosc
+    - tryb zycia
+    thirst:
+    - zauwaz
+    - wzmozo
+    - pragni
+    urination:
+    - oddaje
+    - mocz
+    - czesto
+    - zwykle
+    weight:
+    - waga
+    - ostatn
+    - zmieni
+  opening_facts:
+  - distinction
+  - family
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

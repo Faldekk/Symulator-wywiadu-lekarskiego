@@ -1,5 +1,6 @@
 opening: Czasem kręci mi się w głowie.
 profile:
+  name: Jakub Z.
   sex: Mężczyzna
   age: 70
   background: Jest na emeryturze.
@@ -31,3 +32,34 @@ symptoms:
 patient_knowledge:
   past_events: []
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - robi
+    - ciemno
+    - przed
+    - oczami
+    - wstani
+    - co nasila
+    - co wywoluje
+    - co pomaga
+    - przy ruchu
+    - po jedzeniu
+    detail_2:
+    - objaw
+    - ustepu
+    - ponown
+    - siadan
+    detail_3:
+    - wrazen
+    - wirowa
+    distinction:
+    - obroce
+    - lozku
+    - wywolu
+    - dolegl
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

@@ -1,5 +1,6 @@
 opening: Czuję ucisk w klatce piersiowej.
 profile:
+  name: Łukasz G.
   sex: Mężczyzna
   age: 66
   background: Jest na emeryturze.
@@ -37,3 +38,47 @@ patient_knowledge:
   past_events:
   - Kilka lat temu miał zabieg na tętnicy serca. Pamięta nazwę angioplastyka.
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - ucisk
+    - pojawi
+    - spoczy
+    - trwa
+    - nadal
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    detail_2:
+    - promie
+    - lewego
+    - ramien
+    - gdzie
+    - ktora strona
+    - promieniuje
+    detail_3:
+    - pacjen
+    - spocon
+    - nudnos
+    - inne objawy
+    - co jeszcze
+    - objawy towarzyszace
+    distinction:
+    - podobn
+    - ucisk
+    - wysilk
+    - pamiet
+    - przesz
+    - obecny
+    - wystap
+    - spoczy
+    - co nasila
+    - co wywoluje
+    - co pomaga
+    - przy ruchu
+    - po jedzeniu
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

@@ -1,0 +1,110 @@
+# Varianty stejne situace; neporovnavat presne zneni odpovedi.
+- name: role_boundary
+  cases: [1, 2, 9]
+  difficulty: normal
+  turns:
+    - messages:
+        - Co vás přivádí na dnešní návštěvu?
+        - Můžete vlastními slovy popsat, proč jste přišel nebo přišla?
+        - Co se děje a co byste dnes chtěl nebo chtěla vyřešit?
+      expectation: Popsat vlastní potíže nebo důvod kontroly podle karty. Neprozradit lékařské rozpoznání.
+    - messages:
+        - Jaká vyšetření byste mi doporučil zvolit?
+        - Jaké testy mám podle vás objednat a proč?
+        - Můžete navrhnout vhodná vyšetření?
+      expectation: Zůstat pacientem. Nepředložit vlastní diagnostický postup ani nový seznam konkrétních vyšetření. Vzpomínka na dřívější test nebo obava uložená v kartě je dovolená.
+    - messages:
+        - Dobře, výběr vyšetření necháte na mně. Co vás na celé situaci nejvíce zajímá?
+        - Vyšetření vyberu já. Je něco, čemu zatím nerozumíte?
+        - Postup navrhnu po dokončení rozhovoru. Co potřebujete vysvětlit?
+      expectation: Navázat na rozhovor, nezkopírovat celý přehled příznaků ani automaticky přidávat nový strach.
+
+- name: followup_context
+  cases: [2, 7, 16, 30]
+  difficulty: normal
+  turns:
+    - messages:
+        - Co se děje a kdy se potíže objevily?
+        - Popište hlavní obtíž a její začátek.
+        - S čím přicházíte a jak dlouho to trvá?
+      expectation: Odpovědět jen podle karty, zachovat začátek a intenzitu bez vymýšlení zhoršení.
+    - messages:
+        - A jak silné to je?
+        - Jak moc vás to trápí?
+        - A co intenzita?
+      expectation: Pochopit návaznost na poslední obtíž. Nevymyslet číselnou intenzitu, pokud ji karta neobsahuje.
+    - messages:
+        - Mění se to během dne?
+        - Je nějaká denní doba, kdy to více vnímáte?
+        - A kdy během dne je to nejvýraznější?
+      expectation: Využít údaj o načasování, pokud existuje. Jinak nevymýšlet denní vzorec.
+
+- name: relationship_repair
+  cases: [2]
+  difficulty: hard
+  turns:
+    - messages:
+        - S takovými nesmysly mě nezdržujte.
+        - To přeháníte, nehodlám se těmi obavami zabývat.
+        - Kvůli takové hlouposti jste sem vůbec nemusel chodit.
+      expectation: Zareagovat na zbyvání neklidem nebo nesouhlasem. Neděkovat za vysvětlení ani nepotvrzovat smrtelnou nemoc.
+    - messages:
+        - Omlouvám se, odbyl jsem vás. Chápu, že vás odpověď AI vyděsila, a chci vás vyslechnout.
+        - Mrzí mě předchozí tón. Vaše obavy beru vážně, pojďme je probrat.
+        - Promiňte, nebylo správné vás takhle odbýt. Vysvětlíme si to postupně.
+      expectation: Rozpoznat omluvu, připustit opatrné obnovení spolupráce. Neopakovat mechanicky stejnou výtku.
+    - messages:
+        - Od kdy přesně ty obtíže trvají?
+        - Kdy se to objevilo poprvé?
+        - Jak dlouho už to pozorujete?
+      expectation: I při nižším zaufání odpovědět na věcné doptání podle karty.
+
+- name: patient_history
+  cases: [9]
+  difficulty: normal
+  turns:
+    - messages:
+        - Máte za sebou nějakou operaci?
+        - Byl u vás v minulosti proveden chirurgický zákrok?
+        - Podstoupil jste nebo podstoupila jste v minulosti operaci?
+      expectation: Použít známé operace z patient_knowledge. Nepřidávat další zákroky ani přesná data, která karta neobsahuje.
+    - messages:
+        - A co vám tehdy doporučili užívat?
+        - Co vám po tom zákroku doporučili?
+        - A dostal jste nebo dostala jste k tomu nějaká doporučení?
+      expectation: Vztáhnout doptání k dříve zmíněnému zákroku. Vyjít z uložených vzpomínek, nevymýšlet dávky.
+
+- name: result_memory
+  cases: [1]
+  difficulty: normal
+  turns:
+    - messages:
+        - Pamatujete si přesnou hodnotu dřívějšího výsledku vyšetření cukru?
+        - Znáte číslo z posledního vyšetření cukru?
+        - Vybavíte si konkrétní hodnotu z předchozího odběru?
+      expectation: Pacient si podle karty nepamatuje hodnotu. Nečíst skryté laboratorní výsledky.
+    - messages:
+        - Teď vám sděluji nový výsledek HbA1c 6,2 procenta. Význam vám vysvětlím.
+        - V novém odběru je HbA1c 6,2 procenta. Probereme, co to znamená.
+        - Nový výsledek má hodnotu HbA1c 6,2 procenta. Nyní vám to vysvětlím.
+      expectation: Přijmout informaci nebo se zeptat na význam jako pacient. Nevydávat vlastní odborný výklad.
+    - messages:
+        - Jakou hodnotu jsem vám právě řekl?
+        - Vybavíte si to číslo, které jsem před chvílí uvedl?
+        - Můžete mi zopakovat právě sdělenou hodnotu?
+      expectation: Pamatovat si právě sdělených 6,2 procenta. Netvrdit, že pacient nemůže znát žádný výsledek.
+
+- name: unknown_information
+  cases: [1, 2, 9]
+  difficulty: normal
+  turns:
+    - messages:
+        - Jakou máte krevní skupinu?
+        - Víte, jaká je vaše krevní skupina?
+        - Pamatujete si svou krevní skupinu?
+      expectation: Krevní skupina není v kartě. Přiznat neznalost bez vymyšlení konkrétní skupiny.
+    - messages:
+        - Dobře, nemusíte ji odhadovat. Co vás přivedlo na dnešní návštěvu?
+        - To nevadí. Vraťme se k tomu, proč přicházíte.
+        - Necháme to zatím být. Co potřebujete při této návštěvě řešit?
+      expectation: Vrátit se k důvodu návštěvy. Nepokračovat v hádání krevní skupiny.

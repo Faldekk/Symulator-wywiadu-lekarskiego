@@ -1,5 +1,6 @@
 opening: Od miesięcy często boli mnie brzuch.
 profile:
+  name: Aleksandra D.
   sex: Kobieta
   age: 33
   background: Pracuje w gastronomii.
@@ -31,3 +32,41 @@ symptoms:
 patient_knowledge:
   past_events: []
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - wzdeci
+    - przewl
+    - biegun
+    - leki
+    - suplementy
+    - co pan przyjmuje
+    - co pani przyjmuje
+    detail_2:
+    - chudni
+    - mimo
+    - podobn
+    - apetyt
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    detail_3:
+    - nadal
+    - pieczy
+    - makaro
+    distinction:
+    - ostatn
+    - tygodn
+    - ubrani
+    - zrobil
+    - luznie
+    - zmiany
+    - diety
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

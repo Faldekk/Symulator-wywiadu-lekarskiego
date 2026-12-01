@@ -1,5 +1,6 @@
 opening: Kaszel nie daje mi spokoju.
 profile:
+  name: Marcin N.
   sex: Mężczyzna
   age: 55
   background: Pracuje w serwisie.
@@ -31,3 +32,42 @@ symptoms:
 patient_knowledge:
   past_events: []
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - kilku
+    - goracz
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    - inne objawy
+    - co jeszcze
+    - objawy towarzyszace
+    detail_2:
+    - kaszel
+    - mokry
+    - pojawi
+    - duszno
+    detail_3:
+    - klatki
+    - boli
+    - glebok
+    - wdechu
+    - gdzie
+    - ktora strona
+    - promieniuje
+    distinction:
+    - przeci
+    - pierws
+    - teraz
+    - szybci
+    - lapie
+    - zadysz
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

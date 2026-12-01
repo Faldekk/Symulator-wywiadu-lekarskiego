@@ -1,5 +1,6 @@
 opening: Od wczoraj spuchła mi jedna łydka.
 profile:
+  name: Karolina B.
   sex: Kobieta
   age: 61
   background: Jest na zwolnieniu.
@@ -35,3 +36,41 @@ patient_knowledge:
   past_events:
   - Dwa tygodnie temu przeszła operację kolana. Od tego czasu znacznie mniej chodzi.
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - obrzek
+    - dotycz
+    - jednej
+    - lydki
+    - gdzie
+    - ktora strona
+    - promieniuje
+    detail_2:
+    - duzo
+    - mniej
+    - rusza
+    - operac
+    detail_3:
+    - miala
+    - urazu
+    - lydki
+    - gdzie
+    - ktora strona
+    - promieniuje
+    distinction:
+    - obrzek
+    - rozwij
+    - konkre
+    - ruchu
+    - urazu
+    - co nasila
+    - co wywoluje
+    - co pomaga
+    - przy ruchu
+    - po jedzeniu
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

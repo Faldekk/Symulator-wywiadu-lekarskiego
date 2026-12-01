@@ -1,5 +1,6 @@
 opening: Częściej chodzę do toalety i czuję pieczenie.
 profile:
+  name: Natalia M.
   sex: Kobieta
   age: 27
   background: Pracuje w biurze.
@@ -31,3 +32,43 @@ symptoms:
 patient_knowledge:
   past_events: []
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - piecze
+    - oddawa
+    - moczu
+    detail_2:
+    - oddaje
+    - male
+    - ilosci
+    - moczu
+    - silnym
+    - parcie
+    - jak mocno
+    - jak silny
+    - nasilenie
+    - skala bolu
+    detail_3:
+    - goracz
+    - bolu
+    - boku
+    - gdzie
+    - ktora strona
+    - promieniuje
+    - inne objawy
+    - co jeszcze
+    - objawy towarzyszace
+    distinction:
+    - poza
+    - dolegl
+    - oddawa
+    - moczu
+    - czuje
+    - ogolni
+    - dobrze
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.

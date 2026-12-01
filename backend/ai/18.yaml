@@ -1,5 +1,6 @@
 opening: Czuję dyskomfort w klatce piersiowej.
 profile:
+  name: Marek E.
   sex: Mężczyzna
   age: 41
   background: Pracuje w biurze.
@@ -24,3 +25,65 @@ symptoms:
 patient_knowledge:
   past_events: []
   remembered_results: []
+conversation:
+  question_cues:
+    detail_1:
+    - piecze
+    - poznym
+    - duzym
+    - posilk
+    - co nasila
+    - co wywoluje
+    - co pomaga
+    - przy ruchu
+    - po jedzeniu
+    detail_2:
+    - nasila
+    - poloze
+    - jak mocno
+    - jak silny
+    - nasilenie
+    - skala bolu
+    - co nasila
+    - co wywoluje
+    - co pomaga
+    - przy ruchu
+    - po jedzeniu
+    detail_3:
+    - czasem
+    - kwasny
+    - smak
+    - ustach
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    detail_4:
+    - zauwaz
+    - zwiazk
+    - wysilk
+    - co nasila
+    - co wywoluje
+    - co pomaga
+    - przy ruchu
+    - po jedzeniu
+    distinction:
+    - piecze
+    - pojawi
+    - czesci
+    - kiedy
+    - kladzi
+    - zaraz
+    - jedzen
+    - od kiedy
+    - jak dlugo
+    - kiedy zacz
+    - co nasila
+    - co wywoluje
+    - co pomaga
+    - przy ruchu
+    - po jedzeniu
+  opening_facts:
+  - detail_1
+  - detail_2
+  unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
+    nie pamiętam.
