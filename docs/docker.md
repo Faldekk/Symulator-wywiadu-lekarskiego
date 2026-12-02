@@ -2,6 +2,8 @@
 
 [Wrócić do README](../README.md)
 
+Na macOS skorzystać z [osobnej instrukcji](macos.md), aby użyć natywnej Ollamy.
+
 ## Przygotowanie
 
 1. Zainstalować i uruchomić Docker Desktop z kontenerami Linux.

@@ -1,0 +1,9 @@
+services:
+  app:
+    image: patient-simulator:macos
+    environment:
+      OLLAMA_URL: http://host.docker.internal:11434
+    depends_on: !reset {}
+
+  ollama:
+    profiles: [container-model]

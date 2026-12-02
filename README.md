@@ -30,11 +30,17 @@ Aby włączyć głos, pobrać dodatkowo modele Whisper i Piper według
 [instrukcji uruchomienia](docs/uruchomienie.md).
 Aby korzystać z kontenerów, przejść do [instrukcji Dockera](docs/docker.md).
 
+## Uruchomienie na macOS
+
+Skorzystać z [instrukcji dla Maca](docs/macos.md). Uruchomić aplikację w Dockerze,
+a Bielika w Ollamie na macOS. Wykorzystać skrypty w `scripts/macos/`.
+
 ## Dokumentacja
 
 | Instrukcja | Zakres |
 |---|---|
 | [Uruchomienie i konfiguracja](docs/uruchomienie.md) | Przygotować środowisko, modele głosowe i ustawienia serwera. |
+| [macOS](docs/macos.md) | Przygotować i uruchomić aplikację na Macu. |
 | [Docker](docs/docker.md) | Zbudować obraz, uruchomić kontenery i sprawdzić logi. |
 | [Scenariusze i SQLite](docs/scenariusze.md) | Edytować przypadki, zachować 3NF i odtworzyć bazę. |
 | [Testy kodu i rozmów](docs/testy.md) | Uruchomić testy, skalibrować sędziego AI i odczytać raport. |
@@ -59,6 +65,7 @@ frontend/
   css/            # Style
   js/             # Czat, głos i ustawienia
 scripts/windows/  # Przygotowanie i uruchamianie na Windowsie
+scripts/macos/    # Przygotowanie i uruchamianie na Macu
 tests/            # Szybkie testy kodu
 evals/            # Zestawy rozmów i narzędzie oceniające
 docs/             # Szczegółowe instrukcje
