@@ -86,3 +86,20 @@ na porcie 8000 bez zmian i nie wystawiać portu Ollamy poza sieć kontenerów.
 Domyślnie korzystać z CPU. Obsługę GPU skonfigurować osobno po sprawdzeniu sprzętu.
 Nie zakładać, że samo użycie Dockera przyspieszy generowanie odpowiedzi.
 Po odtworzeniu kontenera rozpocząć nową wizytę, ponieważ sesje diagnozy są w pamięci.
+
+## Aktualizacja wyglądu
+
+Edytować aktywne style w `frontend/css/style.css`, skrypty w `frontend/js/`,
+a układ w `frontend/index.html`. Nie korzystać z kopii plików w starych lokalizacjach.
+Frontend jest kopiowany do obrazu podczas budowania. Dla domyślnej konfiguracji po zmianach wykonać:
+
+```powershell
+docker compose up -d --build app
+```
+
+W wariancie macOS ponownie wykonać `bash scripts/macos/uruchom.sh`, aby zachować połączenie z natywną Ollamą.
+
+Otworzyć wersję Dockerową pod `http://localhost:8080/` i odświeżyć stronę.
+Jeśli przeglądarka nadal pokazuje stary wygląd, wykonać pełne odświeżenie
+`Ctrl+Shift+R` na Windowsie albo `Cmd+Shift+R` na Macu.
+Nie pomylić portu 8080 z wersją uruchomioną bez Dockera na porcie 8000.

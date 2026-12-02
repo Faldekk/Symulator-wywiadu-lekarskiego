@@ -1,36 +1,36 @@
 :root {
   color-scheme: light;
-  --page: #f1f0eb;
-  --surface: #fcfbf7;
-  --chat: #f6f5f0;
-  --text: #26332f;
-  --muted: #616d66;
-  --line: #d7ddd6;
-  --accent: #24695e;
+  --page: #eff3f0;
+  --surface: #fffefa;
+  --chat: #f4f6f2;
+  --text: #233a32;
+  --muted: #5c6e65;
+  --line: #d5e0d8;
+  --accent: #246c59;
   --on-accent: #fff;
-  --doctor: #dceee6;
-  --patient: #eeeae1;
-  --results: #f3ead5;
+  --doctor: #dcefe5;
+  --patient: #f0f1e9;
+  --results: #f8f0dd;
   --alert: #a03736;
   --glow: #c9e6d34d;
   --shadow: #26332f0d;
   --shadow-deep: #26332f14;
   --highlight: #ffffffb3;
   --chat-line: #b8d2c7;
-  --accent-top: #347e70;
+  --accent-top: #2f7b69;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #181b1c;
-  --surface: #242829;
-  --chat: #1c2021;
-  --text: #eceee9;
-  --muted: #b4beb8;
-  --line: #3e4743;
+  --page: #131c1b;
+  --surface: #202b29;
+  --chat: #192321;
+  --text: #edf3ee;
+  --muted: #b5c5bc;
+  --line: #3c5047;
   --accent: #8bd3bd;
   --on-accent: #13382f;
-  --doctor: #2b4b42;
-  --patient: #333936;
+  --doctor: #284f40;
+  --patient: #2c3932;
   --results: #403a2c;
   --alert: #f49b96;
   --glow: #437d6426;
@@ -48,17 +48,17 @@
 }
 body {
   margin: 0;
-  padding: 20px;
+  padding: 24px;
   background:
     radial-gradient(ellipse at 42% 0%, var(--glow), transparent 65%),
     var(--page);
   color: var(--text);
   font:
-    15px/1.55 system-ui,
+    16px/1.55 system-ui,
     sans-serif;
 }
 main {
-  max-width: 1560px;
+  max-width: 1600px;
   margin: auto;
 }
 h1,
@@ -69,7 +69,7 @@ p {
   margin: 0;
 }
 h1 {
-  font-size: 1.35rem;
+  font-size: 1.45rem;
   font-weight: 650;
   letter-spacing: -0.03em;
 }
@@ -95,7 +95,7 @@ select,
 input,
 textarea {
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 10px;
   color: var(--text);
   background: var(--surface);
   transition:
@@ -106,7 +106,7 @@ textarea {
 }
 button {
   padding: 9px 13px;
-  min-height: 42px;
+  min-height: 44px;
   cursor: pointer;
 }
 button:hover:not(:disabled) {
@@ -145,6 +145,11 @@ textarea {
   width: 100%;
   resize: vertical;
   min-height: 110px;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -200,9 +205,9 @@ select:focus {
 }
 .workspace {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr) 340px;
-  gap: 16px;
-  height: calc(100dvh - 125px);
+  grid-template-columns: 250px minmax(0, 1fr) 340px;
+  gap: 18px;
+  height: calc(100dvh - 138px);
   min-height: 620px;
 }
 .panel {
@@ -229,7 +234,7 @@ select:focus {
   overflow-y: auto;
 }
 .scenario-controls {
-  margin-top: 24px;
+  margin-top: 22px;
   padding-top: 20px;
   border-top: 1px solid var(--line);
 }
@@ -249,6 +254,14 @@ select:focus {
 }
 .patient-profile {
   margin: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+#profile-demographics {
+  font-size: 1.04rem;
+  line-height: 1.45;
 }
 #profile-background {
   margin-top: 5px;
@@ -316,6 +329,16 @@ dt {
 dd {
   margin: 3px 0 0;
 }
+.progress-details {
+  margin-top: 18px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.progress-details h3 {
+  margin-top: 0;
+}
 .progress-details p {
   margin-top: 8px;
   font-size: 0.8rem;
@@ -352,22 +375,24 @@ dd {
   flex: 1;
   min-height: 260px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 18px;
-  background: var(--surface);
+  background: linear-gradient(180deg, var(--surface), var(--chat));
   scrollbar-color: var(--line) transparent;
 }
 .message {
   align-self: flex-start;
-  max-width: 94%;
-  padding: 15px 18px;
+  max-width: min(94%, 68ch);
+  padding: 14px 18px;
   border-radius: 14px 14px 14px 4px;
   background: var(--patient);
   overflow-wrap: anywhere;
   white-space: pre-wrap;
-  line-height: 1.7;
+  font-size: 1rem;
+  line-height: 1.65;
   flex-shrink: 0;
   box-shadow: 0 2px 5px var(--shadow);
   animation: message-in 0.22s ease-out both;
@@ -375,8 +400,22 @@ dd {
 .message.doctor {
   align-self: flex-end;
   background: var(--doctor);
-  max-width: 86%;
+  max-width: min(86%, 62ch);
   border-radius: 14px 14px 4px 14px;
+}
+.message-author {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+.message.doctor .message-author {
+  color: var(--accent);
+}
+.message.system .message-author {
+  display: none;
 }
 .message.system {
   align-self: center;
@@ -389,7 +428,7 @@ dd {
 }
 .listen {
   padding: 3px 8px;
-  min-height: 28px;
+  min-height: 32px;
   font-size: 0.75rem;
   margin-left: 8px;
   background: transparent;
@@ -420,6 +459,7 @@ dd {
 .composer input {
   flex: 1;
   width: 0;
+  min-height: 48px;
 }
 .voice-controls {
   display: flex;
@@ -441,7 +481,7 @@ dd {
 }
 #mic {
   font-size: 0.8rem;
-  min-height: 36px;
+  min-height: 42px;
   padding: 6px 10px;
 }
 audio {
@@ -474,6 +514,7 @@ audio {
   flex: 1;
   border-color: transparent;
   background: transparent;
+  min-height: 44px;
   font-size: 0.85rem;
 }
 .panel-tabs button[aria-pressed="true"] {
@@ -484,7 +525,7 @@ audio {
   box-shadow: 0 2px 6px var(--shadow);
 }
 .workspace-content {
-  padding: 22px 18px;
+  padding: 22px 20px;
   overflow-y: auto;
   min-height: 0;
 }
@@ -692,6 +733,7 @@ audio {
   gap: 12px;
   color: var(--muted);
   font-size: 0.9rem;
+  box-shadow: none;
 }
 .typing-dots {
   display: flex;

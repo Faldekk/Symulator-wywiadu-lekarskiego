@@ -5,3 +5,7 @@ logs/
 backend/conversation/models/
 backend/tts/*.onnx*
 *.sqlite3
+
+# Inactive local copies; active sources are in js/ and css/.
+/frontend/chat.js
+/frontend/style.css

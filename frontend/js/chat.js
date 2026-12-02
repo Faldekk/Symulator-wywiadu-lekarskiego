@@ -257,14 +257,15 @@ function addMessage(role, text) {
       : role === "Pacjent"
         ? "message"
         : "message system";
-  message.textContent =
+  const author = document.createElement("span");
+  author.className = "message-author";
+  author.textContent =
     (role === "Pacjent"
       ? patientName
       : role === "Lekarz"
         ? doctorLabel()
-        : role) +
-    ": " +
-    text;
+        : role) + ": ";
+  message.append(author, document.createTextNode(text));
   if (role === "Pacjent") {
     const listen = document.createElement("button");
     listen.type = "button";
