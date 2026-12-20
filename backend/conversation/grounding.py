@@ -30,6 +30,11 @@ def unsupported_details(reply, knowledge, history):
     for frequency in frequencies:
         if frequency not in source:
             issues.append("unsupported_frequency")
+    periods = re.findall(r"\bod (?:okolo )?(roku|tygodnia|miesiaca)\b|\b(poczatku tego roku)\b", answer)
+    for period, calendar in periods:
+        term = period or calendar
+        if term not in source:
+            issues.append("unsupported_period")
     denial = re.search(r"\bnie (?:przyjmuje|biore|zazywam) (?:obecnie |zadnych |regularnie )*(?:lekow|leki)", answer)
     if denial and not re.search(r"nie (?:przyjmuje|biore|zazywa|stosuje).*lek|bez (?:stalych )?lek", source):
         issues.append("unsupported_medication_denial")

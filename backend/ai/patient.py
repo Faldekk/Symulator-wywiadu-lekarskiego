@@ -1,4 +1,5 @@
 import json
+import logging
 from difflib import SequenceMatcher
 import re
 from typing import Literal
@@ -61,6 +62,10 @@ def patient_context(case, question=None, selected=None):
         "visit_reason": case["opening"],
         "symptoms": selected if selected is not None else select_facts(case, question) if question is not None else case["symptoms"],
         "behavior": case["behavior"],
+        "unknown_information": {
+            "medication": not bool(medication_facts(case)),
+            "rule": "Brak zapisu nie oznacza braku choroby, objawu lub leku. Nie zgaduj.",
+        },
         "everyday_context": case["profile"].get("context", []),
         "patient_knowledge": case.get("patient_knowledge", {}),
     }
@@ -98,8 +103,20 @@ def wrong_doctor_address(text, doctor_gender):
 
 def reply(history, case, difficulty, trust, doctor_gender: DoctorGender = "male",
           personality: personalities.Personality = "balanced", emotion_memory: emotions.EmotionMemory | None = None):
+    history = [dict(turn) for turn in history]
+    knowledge = patient_context(case) if any(t["role"] == "assistant" for t in history) else {}
+    for previous in history:
+        if previous["role"] == "assistant" and unsupported_details(previous["content"], knowledge, history):
+            previous["content"] = "Nie potrafię tego dokładnie potwierdzić."
     doctor = "pani" if doctor_gender == "female" else "pan"
     last_message = normalize_test_name(history[-1]["content"])
+    if last_message in {"a od kiedy", "od kiedy", "kiedy dokladnie"}:
+        facts = normalize_test_name(case.get("opening", "") + " " + " ".join(case.get("symptoms", {}).values()))
+        has_time = re.search(r"\b(?:wczoraj|dzis|dni|dzien|tygod\w*|miesi\w*|godzin\w*|sekund\w*|roku|lat)\b", facts)
+        if not has_time:
+            return PatientTurn(reply="Nie pamiętam dokładnie, kiedy to się zaczęło.",
+                               communication=Communication(respectful=True, relevant=True, acknowledges_concern=True),
+                               reaction="neutral", ready_for_plan=False, revealed={})
     test_names = {normalize_test_name(alias) for aliases in TEST_NAMES.values() for alias in aliases}
     if len(history) == 1 and (last_message in test_names or last_message in {"h1ba", "rtg", "tk", "usg", "mri"}):
         return PatientTurn(
@@ -154,9 +171,6 @@ def reply(history, case, difficulty, trust, doctor_gender: DoctorGender = "male"
     Reaguj na sens słów. Obraza może wywołać sprzeciw, empatia uspokojenie,
     a przeprosiny ostrożną poprawę nastawienia. Cytat i rzeczowa trudna wiadomość nie są obrazą.
     Odpowiadaj konkretnie. Nie powtarzaj obawy ani prośby o badania w każdej wypowiedzi.
-    Communication ocenia lekarza, nie Twoje emocje. Reaction ocenia sposób potraktowania pacjenta.
-    Ready_for_plan tylko po omówieniu oceny lub dalszego planu.
-    Revealed zawiera klucz znanego faktu i dosłowny cytat z reply, inaczej {}.
     Zwróć JSON zgodny ze schematem.
 
     Stała wiedza pacjenta:
@@ -190,13 +204,13 @@ def reply(history, case, difficulty, trust, doctor_gender: DoctorGender = "male"
             "Nie udzielaj porad medycznych i nie zmieniaj faktów o swoim zdrowiu. "
             "Na atak możesz odpowiedzieć sprzeciwem, niepokojem lub odmową dalszej rozmowy. "
             "Na przeprosiny reaguj stosownie do urazy i osobowości. Dostosuj długość wypowiedzi do osobowości. "
-            "Zwróć JSON zgodny ze schematem. communication ocenia lekarza, nie pacjenta. "
-            "Atak oznacza dismissive, brak szacunku i brak uznania obawy; przeprosiny oznaczają próbę naprawy. "
-            "ready_for_plan=false, revealed={}.")
+        )
         if plan.intent == "dismissive":
             instructions += "\nLekarz właśnie Cię zaatakował. Zareaguj na to, co było obraźliwe."
         else:
-            instructions += "\nLekarz próbuje naprawić relację."
+            instructions += "\nTo lekarz przeprasza Ciebie. Przyjmij przeprosiny lub zachowaj rezerwę. Nie pocieszaj lekarza i nie omawiaj jego zdrowia."
+            instructions += "\nMów o tym, jak CIEBIE potraktowano, nie o emocjach lekarza. Nie pytaj o objawy rozmówcy."
+
     if emotional_turn:
         instructions += "\nPowód wizyty, którego nie zmieniasz: " + case["opening"]
         instructions += "\nReaguj na zachowanie lekarza. Nie dopisuj objawów ani zdarzeń do powodu wizyty."
@@ -226,12 +240,9 @@ def reply(history, case, difficulty, trust, doctor_gender: DoctorGender = "male"
         instructions += "\nOstatnia wiadomość to dopowiedzenie do tego pytania. Zachowaj jego temat i uwzględnij zmianę czasu lub częstotliwości. Nie zaczynaj wywiadu od nowa."
     instructions += "\nUżywaj tylko zapisanych faktów i informacji ujawnionych w rozmowie. Nie dopowiadaj dat, wyników, leków ani objawów. "
     instructions += "Po empatii możesz się otworzyć, po przeprosinach stopniowo wrócić do rozmowy. Nie powtarzaj pretensji bez nowego powodu."
-    schema = PatientTurn.model_json_schema()
-    schema["properties"]["revealed"] = {
-        "type": "object",
-        "properties": {key: {"type": "string"} for key in case["symptoms"]},
-        "additionalProperties": False,
-    }
+    schema = {"type": "object", "properties": {"reply": {"type": "string"}},
+              "required": ["reply"], "additionalProperties": False}
+    instructions += "\nGenerujesz tylko wypowiedź pacjenta. Zwróć JSON z jednym polem reply. Ocenę rozmowy oblicza aplikacja."
     payload = {
         "model": MODEL,
         "messages": [
@@ -245,7 +256,7 @@ def reply(history, case, difficulty, trust, doctor_gender: DoctorGender = "male"
         "keep_alive": "30m",
         "options": {"num_predict": 200 if emotional_turn else 320, "num_ctx": 4096, "temperature": 0.5},
     }
-    if emotional_turn or topic:
+    if topic:
         transcript = "\n".join(
             f"{'Lekarz' if turn['role'] == 'user' else 'Pacjent'}: {turn['content']}"
             for turn in history[-7:-1]
@@ -262,6 +273,7 @@ def reply(history, case, difficulty, trust, doctor_gender: DoctorGender = "male"
                 "Napisz teraz wyłącznie spontaniczną wypowiedź pacjenta do lekarza (reply w JSON). "
                 "Odpowiedz na bieżącą wiadomość lekarza bez zmiany tematu.")},
         ]
+    last_failure = "unknown"
     for attempt in range(2):
         request = Request(
             OLLAMA_URL + "/api/chat",
@@ -270,14 +282,26 @@ def reply(history, case, difficulty, trust, doctor_gender: DoctorGender = "male"
         )
         try:
             with urlopen(request, timeout=90) as response:
-                turn = PatientTurn.model_validate_json(json.load(response)["message"]["content"])
-        except ValueError:
+                content = json.loads(json.load(response)["message"]["content"])
+                respectful = plan.intent != "dismissive"
+                reaction = "dismissive" if not respectful else "supportive" if plan.intent == "repair" else "neutral"
+                turn = PatientTurn(
+                    reply=content["reply"],
+                    communication=Communication(respectful=respectful, relevant=plan.intent != "other",
+                                                acknowledges_concern=plan.intent not in {"other", "dismissive"}),
+                    reaction=reaction, ready_for_plan=plan.intent == "test_order", revealed={})
+                # Ustalenie faktu wymaga dosłownego wystąpienia treści z karty.
+                turn.revealed = {key: value for key, value in selected.items()
+                                 if value.casefold() in turn.reply.casefold()}
+        except (ValueError, KeyError) as error:
+            last_failure = "invalid_json"
             if attempt == 1:
                 raise
             payload["messages"][0]["content"] += "\nZwróć kompletny JSON zgodny ze schematem, z zamkniętymi polami i nawiasami. Reply napisz zwykłą prozą, bez emotikonów, ciągów znaków i zapętlonych powtórzeń."
             continue
         turn.reply = match_patient_gender(clean_reply(turn.reply), case["profile"]["sex"])
         if not turn.reply or re.search(r"[{}]", turn.reply):
+            last_failure = "format"
             payload["messages"][0]["content"] += "\nPodaj same wypowiadane słowa pacjenta, bez didaskaliów."
             continue
         issues = unsupported_details(turn.reply, patient_context(case), history)
@@ -291,6 +315,7 @@ def reply(history, case, difficulty, trust, doctor_gender: DoctorGender = "male"
             payload["messages"][0]["content"] += "\nUsuń niepotwierdzone szczegóły: " + ", ".join(issues) + ". Nie zgaduj dat, ilości ani przyjmowania leków."
             continue
         if wrong_doctor_address(turn.reply, doctor_gender):
+            last_failure = "doctor_address"
             payload["messages"][0]["content"] += f"\nPopraw formę zwrotu do osoby prowadzącej: {doctor}. Nie zmieniaj przy tym własnej płci ani faktów z historii."
             continue
         if plan.intent == "question" and selected:
@@ -302,7 +327,7 @@ def reply(history, case, difficulty, trust, doctor_gender: DoctorGender = "male"
             )]
             if kept:
                 turn.reply = " ".join(kept)
-        repeat_requested = any(word in last_message for word in ("powtorz", "przypomnij", "podsumuj"))
+        repeat_requested = any(word in last_message for word in ("powtorz", "przypomnij", "podsumuj")) or last_message in {"a od kiedy", "od kiedy", "a jak czesto", "jak czesto"}
         first_sentence = normalize_test_name(re.split(r"[.!?]+", turn.reply.strip(), maxsplit=1)[0])
         repeated_start = len(first_sentence.split()) >= 3 and any(
             first_sentence == normalize_test_name(start) for start in previous_starts
@@ -310,16 +335,19 @@ def reply(history, case, difficulty, trust, doctor_gender: DoctorGender = "male"
         # Krótka odpowiedź na konkretne dopytanie może powtórzyć znany fakt.
         factual_followup = plan.intent == "question" and bool(selected) and len(turn.reply.split()) <= 14
         if not repeat_requested and not factual_followup and (repeated_start or repeats_previous_reply(turn.reply, history) or similar_reply(turn.reply, history)):
+            last_failure = "repetition"
             payload["messages"][0]["content"] += "\nPopraw odpowiedź: użyj innego pierwszego zdania, nie powtarzaj poprzedniej wypowiedzi. Odnieś się tylko do bieżącej wiadomości. Nie przepisuj wcześniejszej listy objawów."
             continue
         role_confusion = re.search(
             r"(?i)czy mog(?:ę|łbym|łabym) (?:panu|pani)?\s*zada[ćc] (?:kilka |jakieś |pewne )?pyta[ńn]|"
             r"(?:pozna[ćc]|oceni[ćc]|zbada[ćc]) (?:pana|pani) (?:stan|zdrowie)|"
             r"(?:kontekst|obraz) (?:pana|pani) (?:stanu zdrowia|zdrowia)|"
-            r"(?:jakie|czy ma pan|czy ma pani) (?:pan |pani )?(?:objawy|dolegliwości)",
+            r"(?:jakie|czy ma pan|czy ma pani) (?:pan |pani )?(?:objawy|dolegliwości)|"
+            r"rozumiem,? że (?:się niepokoisz|może pan czuć|może pani czuć|możesz czuć)|objawy,? które opisujesz|mogę (?:ci |panu |pani )?pomóc w wyjaśnieniu|nie dramatyzuj|twoim zdrowiu|twoich objawach|zaczęłaś odczuwać|zacząłeś odczuwać",
             turn.reply,
         )
         if role_confusion or "\\n" in turn.reply or re.search(r"(?i)pana/pani|histori[ai] pacjenta|nie jest wymienion|proszę o podanie szczegółów", turn.reply):
+            last_failure = "role_confusion"
             payload["messages"][0]["content"] += "\nNie zadawaj lekarzowi pytań o jego objawy i nie prowadź wywiadu. Odpowiedz o sobie, korzystając z faktów pacjenta. Użyj zwykłych spacji."
             continue
         if not re.search(
@@ -350,6 +378,23 @@ def reply(history, case, difficulty, trust, doctor_gender: DoctorGender = "male"
             }
             turn._intent = plan.intent
             return turn
+        last_failure = "doctor_role"
         payload["messages"][0]["content"] += "\nPopraw odpowiedź: jesteś osobą badaną. Opisz własne dolegliwości. Na zlecenie badania zapytaj o przygotowanie. Nie przeprowadzaj wywiadu z lekarzem."
-    raise ValueError("Model nie utrzymał formatu wypowiedzi pacjenta.")
+    if plan.intent == "repair":
+        responses = {
+            "reserved": ["Dobrze. Możemy wrócić do rozmowy.", "Przyjmuję przeprosiny. Proszę pytać."],
+            "skeptical": ["Przyjmuję przeprosiny. Zależy mi, żeby teraz rozmawiać konkretnie.", "Dajmy sobie jeszcze szansę. Potrzebuję spokojnego wyjaśnienia."],
+            "anxious": ["Trochę mi ulżyło. Nadal się denerwuję, więc proszę o chwilę.", "Dobrze, spróbujmy powoli. Po tamtych słowach trudno mi się uspokoić."],
+            "talkative": ["Doceniam przeprosiny. Tamte słowa mnie dotknęły, bo zależy mi na tej wizycie. Możemy spróbować jeszcze raz.", "To dla mnie ważne, że wracamy do spokojnej rozmowy. Chcę dokończyć to, o czym wcześniej rozmawialiśmy."],
+            "balanced": ["Dobrze, spróbujmy dalej spokojnie. Chcę móc swobodnie powiedzieć, co mnie martwi.", "Doceniam przeprosiny. Możemy wrócić do rozmowy."],
+        }[personality]
+        previous = {t["content"] for t in history if t["role"] == "assistant"}
+        answer = next((text for text in responses if text not in previous), responses[-1])
+        logging.getLogger(__name__).warning("patient_repair_fallback reason=%s", last_failure)
+        turn = PatientTurn(reply=answer, communication=Communication(respectful=True, relevant=True, acknowledges_concern=True),
+                           reaction="supportive", ready_for_plan=False, revealed={})
+        turn._intent = "repair"
+        return turn
+    logging.getLogger(__name__).warning("patient_generation_rejected reason=%s", last_failure)
+    raise ValueError("Model nie utrzymał formatu wypowiedzi pacjenta: " + last_failure)
 

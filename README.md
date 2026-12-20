@@ -113,3 +113,11 @@ Uwzględnić ograniczenia Bielika. Kontrola liczb, płci i powtórzeń wykrywa c
 Ocenić także sens wypowiedzi. Nie uznawać przejścia testów kodu za potwierdzenie poprawności wszystkich rozmów.
 
 Przeczytać [wyniki pełnego benchmarku](docs/benchmark-wyniki.md), aby poznać sprawdzone przypadki i pozostałe błędy.
+
+Sprawdzić [uproszczenie generowania i audyt kart](docs/uproszczenie-generacji.md). Generować samą wypowiedź pacjenta, a uproszczoną ocenę obliczać w aplikacji. Rozróżniać brak danych o lekach od potwierdzonego niestosowania leków.
+
+Sprawdzić [wdrożenie na serwerze](docs/deployment.md). Użyć compose.deploy.yaml, automatycznie przygotować model i opcjonalnie dołączyć GPU oraz modele głosowe.
+
+Przeczytać [wyniki poprawek rozmowy i wdrożenia](docs/poprawki-wdrozenia.md). Zachować świadomość ograniczeń modelu i odpowiedzi awaryjnych przy przeprosinach.
+
+Sprawdzić [wyniki Docker Scout](docs/docker-scout.md). Odczytać pozostałe zgłoszenia bez dostępnych poprawek i ponawiać skan po aktualizacjach.

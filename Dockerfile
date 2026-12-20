@@ -14,7 +14,10 @@ RUN pip install -r requirements.txt
 
 COPY backend ./backend
 COPY frontend ./frontend
-RUN useradd --create-home app
+RUN useradd --create-home app \
+    && apt-get purge -y --allow-remove-essential perl-base \
+    && python -m pip uninstall -y pip \
+    && rm -rf /var/lib/apt/lists/*
 USER app
 
 EXPOSE 8000

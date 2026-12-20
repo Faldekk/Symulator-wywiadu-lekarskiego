@@ -75,7 +75,7 @@ class PatientReactionTests(unittest.TestCase):
         plan = planner.TurnPlan(intent='question', questions=['Od kiedy?'], fact_keys=[key])
         with patch.object(patient, 'plan_turn', return_value=plan), patch.object(patient, 'urlopen', return_value=response) as request:
             result = patient.reply([{'role': 'user', 'content': 'Od kiedy?'}], case, 'normal', 50)
-        self.assertEqual(result.revealed, {key: 'Boli mnie głowa'})
+        self.assertEqual(result.revealed, {})
         payload = json.loads(request.call_args.args[0].data)
         self.assertIn(key, payload['messages'][0]['content'])
         self.assertEqual(payload['messages'][-1]['role'], 'user')

@@ -1,0 +1,65 @@
+services:
+  app:
+    build: .
+    image: patient-simulator:local
+    init: true
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${DEPLOY_PORT:-8080}:8000"
+    environment:
+      APP_HOST: 0.0.0.0
+      APP_PORT: 8000
+      OLLAMA_URL: http://ollama:11434
+      PATIENT_MODEL: ${DEPLOY_PATIENT_MODEL:-hf.co/DevQuasar/speakleash.Bielik-4.5B-v3.0-Instruct-GGUF:Q4_K_M}
+      PLANNER_MODEL: ${DEPLOY_PATIENT_MODEL:-hf.co/DevQuasar/speakleash.Bielik-4.5B-v3.0-Instruct-GGUF:Q4_K_M}
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m
+    depends_on:
+      model-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-m", "backend.main.run", "--check"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+    restart: unless-stopped
+    logging: &logs
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+  ollama:
+    image: &ollama_image patient-simulator-ollama:local
+    build: &ollama_build
+      context: .
+      dockerfile: Dockerfile.ollama
+    environment:
+      OLLAMA_MAX_LOADED_MODELS: 1
+      OLLAMA_NUM_PARALLEL: 1
+    volumes:
+      - ollama-data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    logging: *logs
+  model-init:
+    image: *ollama_image
+    build: *ollama_build
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - 'ollama show "$$PATIENT_MODEL" >/dev/null 2>&1 || ollama pull "$$PATIENT_MODEL"'
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      PATIENT_MODEL: ${DEPLOY_PATIENT_MODEL:-hf.co/DevQuasar/speakleash.Bielik-4.5B-v3.0-Instruct-GGUF:Q4_K_M}
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: "no"
+    logging: *logs
+volumes:
+  ollama-data:
+    name: ${OLLAMA_VOLUME:-patient-simulator-models}

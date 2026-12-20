@@ -1,0 +1,6 @@
+services:
+  app:
+    volumes:
+      - ./backend/conversation/models:/app/backend/conversation/models:ro
+      - ./backend/tts/pl_PL-darkman-medium.onnx:/app/backend/tts/pl_PL-darkman-medium.onnx:ro
+      - ./backend/tts/pl_PL-darkman-medium.onnx.json:/app/backend/tts/pl_PL-darkman-medium.onnx.json:ro

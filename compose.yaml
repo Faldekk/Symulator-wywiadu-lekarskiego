@@ -29,7 +29,10 @@ services:
     restart: unless-stopped
 
   ollama:
-    image: ollama/ollama:latest
+    image: patient-simulator-ollama:local
+    build:
+      context: .
+      dockerfile: Dockerfile.ollama
     volumes:
       - ollama-data:/root/.ollama
     healthcheck:
