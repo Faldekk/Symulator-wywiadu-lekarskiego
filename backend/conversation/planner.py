@@ -5,7 +5,7 @@ from urllib.request import Request, urlopen
 
 from pydantic import BaseModel, Field
 
-from backend.main.config import OLLAMA_URL, PATIENT_MODEL
+from backend.main.config import OLLAMA_URL, PLANNER_MODEL
 from backend.conversation.routing import select_facts
 
 logger = logging.getLogger(__name__)
@@ -21,13 +21,16 @@ def plan_turn(case, history):
     schema = TurnPlan.model_json_schema()
     schema["properties"]["fact_keys"]["items"] = {"type": "string", "enum": list(case["symptoms"])}
     payload = {
-        "model": PATIENT_MODEL,
+        "model": PLANNER_MODEL,
         "messages": [
             {
                 "role": "system",
                 "content": (
                     "Jesteś kontrolerem symulatora. Nie odgrywaj pacjenta ani lekarza. "
                     "Oceń przede wszystkim OSTATNIĄ wiadomość lekarza. Historia służy wyjaśnianiu zaimków i krótkich dopowiedzeń. "
+                    "Bezpośrednie poniżanie pacjenta lub jego rodziny ma pierwszeństwo przed tematem medycznym: dismissive. "
+                    "Wiadomość łącząca obrazę z diagnozą lub pytaniem nadal jest atakiem. "
+                    "Nie myl osobistego ataku z przekleństwem wyrażającym frustrację, cytatem lub rzeczową trudną informacją. "
                     "Sama nazwa badania może doprecyzowywać wcześniejsze zlecenie lub pytanie o wynik. "
                     "Nie traktuj jej automatycznie jako nowego tematu. "
                     "intent: question — pytanie o objawy lub historię; explanation — rzeczowe wyjaśnienie; "
@@ -74,15 +77,17 @@ def plan_turn(case, history):
         "think": False,
         "stream": False,
         "keep_alive": "30m",
-        "options": {"temperature": 0, "num_predict": 240, "num_ctx": 4096},
+        "options": {"temperature": 0, "num_predict": 240, "num_ctx": 8192},
     }
     try:
         request = Request(OLLAMA_URL + "/api/chat", data=json.dumps(payload).encode(),
                           headers={"Content-Type": "application/json"})
-        with urlopen(request, timeout=20) as response:
+        with urlopen(request, timeout=60) as response:
             result = TurnPlan.model_validate_json(json.load(response)["message"]["content"])
+
         message = history[-1]["content"]
         result.questions = [question for question in result.questions if question.casefold() in message.casefold()]
+
         if not result.questions and result.intent == "question":
             result.questions = [message]
         result.fact_keys = list(dict.fromkeys(

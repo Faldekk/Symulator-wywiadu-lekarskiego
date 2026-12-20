@@ -1,0 +1,21 @@
+# Współpraca, niepokój przy trudnej informacji oraz odróżnienie cytatu od ataku.
+balanced:
+  - ["Rozumiem, że to może niepokoić. Spokojnie omówimy, co się dzieje.", "Doceniam to. Chętnie odpowiem na pytania, żebyśmy mogli dojść do przyczyny."]
+  - ["Na razie nie mamy pewności, czy to coś poważnego. Potrzeba dalszej oceny.", "Trochę mnie to niepokoi. Co możemy zrobić, żeby się dowiedzieć więcej?"]
+  - ["Nie chcę pana zbywać. Proszę powiedzieć, co najbardziej jest dla pana niejasne.", "Chcę przede wszystkim zrozumieć, czego możemy się spodziewać po tej wizycie."]
+talkative:
+  - ["Rozumiem, że to może niepokoić. Spokojnie omówimy, co się dzieje.", "To mi pomaga, bo łatwiej mi się skupić, kiedy ktoś spokojnie tłumaczy. Chcę opowiedzieć o wszystkim, co może mieć znaczenie."]
+  - ["Na razie nie mamy pewności, czy to coś poważnego. Potrzeba dalszej oceny.", "No właśnie to jest dla mnie najtrudniejsze, że nie wiadomo jeszcze, co się dzieje. Chcę zrozumieć, jakie będą kolejne kroki i ile na to potrzeba czasu."]
+  - ["Nie chcę pana zbywać. Proszę powiedzieć, co najbardziej jest dla pana niejasne.", "To dobrze, bo mam trochę pytań. Czasami trudno mi je od razu poukładać. Najbardziej zależy mi na tym, żeby wiedzieć, jak będziemy postępować."]
+reserved:
+  - ["Rozumiem, że to może niepokoić. Spokojnie omówimy, co się dzieje.", "Dobrze. Proszę pytać."]
+  - ["Na razie nie mamy pewności, czy to coś poważnego. Potrzeba dalszej oceny.", "Rozumiem. Co teraz?"]
+  - ["Nie chcę pana zbywać. Proszę powiedzieć, co najbardziej jest dla pana niejasne.", "Nie wiem jeszcze, czego się spodziewać."]
+anxious:
+  - ["Rozumiem, że to może niepokoić. Spokojnie omówimy, co się dzieje.", "Trochę mi ulżyło, że możemy spokojnie porozmawiać. Czy na bieżąco będzie mi pan tłumaczył, co to wszystko znaczy?"]
+  - ["Na razie nie mamy pewności, czy to coś poważnego. Potrzeba dalszej oceny.", "Ojej, czyli jeszcze nie wiemy? Trochę się boję. Czy da się już powiedzieć, czego powinniśmy się spodziewać?"]
+  - ["Nie chcę pana zbywać. Proszę powiedzieć, co najbardziej jest dla pana niejasne.", "Boję się głównie tego, że nie będę wiedzieć, co robić dalej. Proszę mi spokojnie wytłumaczyć, od czego zaczniemy."]
+skeptical:
+  - ["Rozumiem, że to może niepokoić. Spokojnie omówimy, co się dzieje.", "Dobrze, zależy mi na konkretnej rozmowie. Chcę wiedzieć, dlaczego proponuje pan poszczególne kroki."]
+  - ["Na razie nie mamy pewności, czy to coś poważnego. Potrzeba dalszej oceny.", "Rozumiem, że nie można jeszcze tego rozstrzygnąć. Czego konkretnie potrzebujemy, żeby mieć większą pewność?"]
+  - ["Nie chcę pana zbywać. Proszę powiedzieć, co najbardziej jest dla pana niejasne.", "Chętnie usłyszę, co już udało się ustalić i co nadal pozostaje niejasne. Wtedy łatwiej mi będzie ocenić dalsze propozycje."]

@@ -148,14 +148,48 @@ const difficulty = document.querySelector("#difficulty");
 difficulty.value =
   currentUrl.searchParams.get("difficulty") === "hard" ? "hard" : "normal";
 const caseQuery = "?case_id=" + caseNumber + "&difficulty=" + difficulty.value;
+const personalityPicker = document.querySelector("#personality");
+const personalities = [
+  "balanced",
+  "talkative",
+  "reserved",
+  "anxious",
+  "skeptical",
+];
+const requestedPersonality = currentUrl.searchParams.get("personality");
+personalityPicker.value = [...personalities, "random"].includes(
+  requestedPersonality,
+)
+  ? requestedPersonality
+  : "balanced";
+let personality =
+  personalityPicker.value === "random"
+    ? personalities[Math.floor(Math.random() * personalities.length)]
+    : personalityPicker.value;
+let emotionMemory = {};
+
+function newVisitURL(number) {
+  const url = new URL(location.href);
+  url.searchParams.set("case_id", number);
+  url.searchParams.set("difficulty", difficulty.value);
+  url.searchParams.set("personality", personalityPicker.value);
+  return url.href;
+}
+
+personalityPicker.addEventListener("change", () => {
+  personality =
+    personalityPicker.value === "random"
+      ? personalities[Math.floor(Math.random() * personalities.length)]
+      : personalityPicker.value;
+  window.history.replaceState(null, "", newVisitURL(caseNumber));
+});
+
 let trust = 50;
 let factCount = 0;
 let visitStage = "Wywiad w toku";
 
 difficulty.addEventListener("change", () => {
-  currentUrl.searchParams.set("case_id", caseNumber);
-  currentUrl.searchParams.set("difficulty", difficulty.value);
-  location.href = currentUrl.href;
+  location.href = newVisitURL(caseNumber);
 });
 
 function showStats() {
@@ -182,13 +216,12 @@ function showCaseLinks(cases) {
   randomButton.disabled = !otherCases.length;
   randomButton.addEventListener("click", () => {
     const choice = otherCases[Math.floor(Math.random() * otherCases.length)];
-    location.href = "?case_id=" + choice + "&difficulty=" + difficulty.value;
+    location.href = newVisitURL(choice);
   });
 }
 
 casePicker.addEventListener("change", () => {
-  location.href =
-    "?case_id=" + casePicker.value + "&difficulty=" + difficulty.value;
+  location.href = newVisitURL(casePicker.value);
 });
 
 function showFacts(details) {
@@ -357,6 +390,7 @@ form.addEventListener("submit", async (event) => {
 
   button.disabled = true;
   doctorGender.disabled = true;
+  personalityPicker.disabled = true;
   input.readOnly = true;
   statusMessage.textContent = "";
   button.textContent = "Czekaj…";
@@ -374,6 +408,8 @@ form.addEventListener("submit", async (event) => {
         history: history.slice(-40),
         trust,
         doctor_gender: doctorGender.value,
+        personality,
+        emotion_memory: emotionMemory,
       }),
     });
     const data = await response.json();
@@ -384,6 +420,7 @@ form.addEventListener("submit", async (event) => {
           : "Nie udało się wysłać wiadomości.",
       );
     const { reply } = data;
+    emotionMemory = data.emotion_memory ?? emotionMemory;
     history.push(
       { role: "user", content: text },
       { role: "assistant", content: reply },
@@ -420,6 +457,7 @@ form.addEventListener("submit", async (event) => {
   } finally {
     typingBubble.remove();
     doctorGender.disabled = false;
+    personalityPicker.disabled = history.length > 0 || visitEnded;
     button.disabled = !visitReady || visitEnded;
     button.textContent = "Wyślij";
     document.querySelector("#mic").disabled = !visitReady || visitEnded;

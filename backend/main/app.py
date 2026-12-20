@@ -10,6 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from backend.ai import patient
+from backend.conversation import emotions, personalities
 from backend.conversation.exams import Exam, TEST_NAMES, normalize_test_name
 from backend.main.voice import router as voice_router
 
@@ -59,6 +60,8 @@ class Turn(BaseModel):
 
 
 class ChatMessage(BaseModel):
+    personality: personalities.Personality = "balanced"
+    emotion_memory: emotions.EmotionMemory = Field(default_factory=emotions.EmotionMemory)
     doctor_gender: patient.DoctorGender = "male"
     text: str = Field(max_length=1500)
     trust: int | None = Field(default=None, ge=0, le=100)
@@ -144,7 +147,8 @@ def chat(message: ChatMessage, case_id: str = "headache", difficulty: Difficulty
     history.append({"role": "user", "content": text})
     trust = message.trust if message.trust is not None else (50)
     try:
-        turn = patient.reply(history, case, difficulty, trust, message.doctor_gender)
+        turn = patient.reply(history, case, difficulty, trust, message.doctor_gender,
+                             personality=message.personality, emotion_memory=message.emotion_memory)
     except (OSError, ValueError, KeyError) as error:
         raise HTTPException(503, "Brak poprawnej odpowiedzi pacjenta. Spróbuj ponownie i sprawdź działanie Ollamy.") from error
     explicit_plan = re.match(
@@ -157,6 +161,7 @@ def chat(message: ChatMessage, case_id: str = "headache", difficulty: Difficulty
     trust_change = 12 if communication_score >= 67 else -18
     return {
         "reply": turn.reply.strip(),
+        "emotion_memory": emotions.advance(message.emotion_memory, turn.reaction, turn._intent).model_dump(),
         "communication_score": communication_score,
         "trust_change": trust_change,
         "trust": max(0, min(100, trust + trust_change)),

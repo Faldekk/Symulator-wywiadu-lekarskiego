@@ -1,0 +1,7 @@
+FROM hf.co/DevQuasar/speakleash.Bielik-4.5B-v3.0-Instruct-GGUF:Q4_K_M
+TEMPLATE """{{- range .Messages }}<|im_start|> {{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|> assistant
+{{ .Response }}"""
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"

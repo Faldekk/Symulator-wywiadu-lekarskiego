@@ -19,3 +19,5 @@ htmlcov
 *.gguf
 .ollama
 node_modules/
+
+training/artifacts/

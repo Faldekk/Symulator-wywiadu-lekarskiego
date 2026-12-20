@@ -1,44 +1,50 @@
 :root {
   color-scheme: light;
-  --page: #eff3f0;
-  --surface: #fffefa;
-  --chat: #f4f6f2;
-  --text: #233a32;
-  --muted: #5c6e65;
-  --line: #d5e0d8;
-  --accent: #246c59;
-  --on-accent: #fff;
-  --doctor: #dcefe5;
-  --patient: #f0f1e9;
-  --results: #f8f0dd;
-  --alert: #a03736;
-  --glow: #c9e6d34d;
-  --shadow: #26332f0d;
-  --shadow-deep: #26332f14;
-  --highlight: #ffffffb3;
-  --chat-line: #b8d2c7;
-  --accent-top: #2f7b69;
+  --page: #e9edf4;
+  --surface: #fcfdff;
+  --chat: #f1f4fa;
+  --text: #173855;
+  --muted: #576b83;
+  --line: #d7dfec;
+  --accent: #984566;
+  --on-accent: #ffffff;
+  --doctor: #f4e3ec;
+  --patient: #eef1f7;
+  --results: #f2edf3;
+  --alert: #a53d50;
+  --glow: #9eafea30;
+  --shadow: #17385508;
+  --shadow-deep: #17385514;
+  --highlight: #ffffffcc;
+  --chat-line: #c7d4e8;
+  --accent-top: #b2557c;
+  --rose-glow: #c96b9b36;
+  --profile-start: #ece4f3;
+  --profile-end: #f7dce9;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #131c1b;
-  --surface: #202b29;
-  --chat: #192321;
-  --text: #edf3ee;
-  --muted: #b5c5bc;
-  --line: #3c5047;
-  --accent: #8bd3bd;
-  --on-accent: #13382f;
-  --doctor: #284f40;
-  --patient: #2c3932;
-  --results: #403a2c;
-  --alert: #f49b96;
-  --glow: #437d6426;
-  --shadow: #00000026;
-  --shadow-deep: #00000040;
-  --highlight: #ffffff0b;
-  --chat-line: #4b6a5e;
-  --accent-top: #a7e1d0;
+  --page: #0e1c2b;
+  --surface: #182b40;
+  --chat: #132337;
+  --text: #e7eef9;
+  --muted: #a9bad0;
+  --line: #30455f;
+  --accent: #f1b1cc;
+  --on-accent: #382034;
+  --doctor: #463049;
+  --patient: #20344b;
+  --results: #352f47;
+  --alert: #f2a4b2;
+  --glow: #5f7cc426;
+  --shadow: #020b161c;
+  --shadow-deep: #020b1640;
+  --highlight: #ffffff08;
+  --chat-line: #3a5273;
+  --accent-top: #e79dbf;
+  --rose-glow: #cb6d9d26;
+  --profile-start: #30364f;
+  --profile-end: #493046;
 }
 * {
   box-sizing: border-box;
@@ -50,11 +56,14 @@ body {
   margin: 0;
   padding: 24px;
   background:
-    radial-gradient(ellipse at 42% 0%, var(--glow), transparent 65%),
+    radial-gradient(ellipse at 8% 0%, var(--glow), transparent 52%),
+    radial-gradient(ellipse at 90% 15%, var(--rose-glow), transparent 48%),
     var(--page);
   color: var(--text);
   font:
-    16px/1.55 system-ui,
+    15px/1.6 "Segoe UI Variable",
+    "Segoe UI",
+    system-ui,
     sans-serif;
 }
 main {
@@ -69,13 +78,13 @@ p {
   margin: 0;
 }
 h1 {
-  font-size: 1.45rem;
-  font-weight: 650;
+  font-size: 1.65rem;
+  font-weight: 600;
   letter-spacing: -0.03em;
 }
 h2 {
   font-size: 1rem;
-  font-weight: 650;
+  font-weight: 600;
 }
 h3 {
   font-size: 0.9rem;
@@ -95,7 +104,7 @@ select,
 input,
 textarea {
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 14px;
   color: var(--text);
   background: var(--surface);
   transition:
@@ -166,7 +175,7 @@ select:focus {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding: 0 2px 18px;
+  padding: 0 2px 22px;
 }
 .header-controls {
   display: flex;
@@ -197,24 +206,27 @@ select:focus {
 }
 .eyebrow {
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: 0.66rem;
   margin-bottom: 3px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 #theme-toggle {
   font-size: 0.85rem;
 }
 .workspace {
   display: grid;
-  grid-template-columns: 250px minmax(0, 1fr) 340px;
+  grid-template-columns: 260px minmax(0, 1fr) 320px;
   gap: 18px;
-  height: calc(100dvh - 138px);
+  height: calc(100dvh - 148px);
   min-height: 620px;
 }
 .panel {
   min-width: 0;
   min-height: 0;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 24px;
   background: var(--surface);
   overflow: hidden;
   box-shadow:
@@ -229,8 +241,8 @@ select:focus {
   animation-delay: 0.1s;
 }
 .patient-panel {
-  padding: 20px;
-  background: var(--chat);
+  padding: 18px;
+  background: color-mix(in srgb, var(--surface) 72%, var(--chat));
   overflow-y: auto;
 }
 .scenario-controls {
@@ -254,10 +266,11 @@ select:focus {
 }
 .patient-profile {
   margin: 0;
-  padding: 16px;
+  padding: 20px;
   border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--profile-start), var(--profile-end));
+  border-color: transparent;
 }
 #profile-demographics {
   font-size: 1.04rem;
@@ -281,15 +294,15 @@ meter {
 meter::-webkit-meter-bar {
   background: var(--page);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 14px;
 }
 meter::-webkit-meter-optimum-value {
   background: linear-gradient(90deg, var(--accent), var(--accent-top));
-  border-radius: 10px;
+  border-radius: 14px;
 }
 meter::-moz-meter-bar {
   background: var(--accent);
-  border-radius: 10px;
+  border-radius: 14px;
 }
 #trust-meter {
   width: 100%;
@@ -333,7 +346,7 @@ dd {
   margin-top: 18px;
   padding: 12px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 18px;
   background: var(--surface);
 }
 .progress-details h3 {
@@ -359,7 +372,7 @@ dd {
   gap: 12px;
   padding: 19px 22px;
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(120deg, var(--chat), var(--surface));
+  background: var(--surface);
 }
 .panel-header h2::before {
   content: "";
@@ -387,7 +400,7 @@ dd {
   align-self: flex-start;
   max-width: min(94%, 68ch);
   padding: 14px 18px;
-  border-radius: 14px 14px 14px 4px;
+  border-radius: 20px 20px 20px 6px;
   background: var(--patient);
   overflow-wrap: anywhere;
   white-space: pre-wrap;
@@ -401,14 +414,14 @@ dd {
   align-self: flex-end;
   background: var(--doctor);
   max-width: min(86%, 62ch);
-  border-radius: 14px 14px 4px 14px;
+  border-radius: 20px 20px 6px 20px;
 }
 .message-author {
   display: block;
   margin-bottom: 5px;
   color: var(--muted);
   font-size: 0.75rem;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: 0.01em;
 }
 .message.doctor .message-author {
@@ -432,6 +445,7 @@ dd {
   font-size: 0.75rem;
   margin-left: 8px;
   background: transparent;
+  border-radius: 20px;
 }
 .chat-controls {
   padding: 0 20px 18px;
@@ -505,7 +519,7 @@ audio {
 }
 .panel-tabs {
   display: flex;
-  padding: 7px;
+  padding: 12px;
   gap: 5px;
   background: var(--chat);
   border-bottom: 1px solid var(--line);
@@ -516,12 +530,13 @@ audio {
   background: transparent;
   min-height: 44px;
   font-size: 0.85rem;
+  border-radius: 12px;
 }
 .panel-tabs button[aria-pressed="true"] {
-  background: var(--surface);
+  background: var(--doctor);
   border-color: var(--line);
   color: var(--accent);
-  font-weight: 650;
+  font-weight: 600;
   box-shadow: 0 2px 6px var(--shadow);
 }
 .workspace-content {
@@ -531,6 +546,7 @@ audio {
 }
 .section-description {
   margin: 6px 0 22px;
+  font-size: 0.85rem;
 }
 .tool-pane {
   animation: content-in 0.2s ease-out;
@@ -577,7 +593,7 @@ audio {
 .lab-card {
   padding: 14px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 14px;
   background: var(--results);
   box-shadow: 0 3px 8px var(--shadow);
   animation: content-in 0.2s ease-out;
@@ -651,7 +667,7 @@ audio {
     padding: 5px;
     margin-bottom: 12px;
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 14px;
     background: var(--chat);
   }
   .mobile-nav button {
@@ -663,10 +679,10 @@ audio {
     padding: 8px;
   }
   .mobile-nav button[aria-pressed="true"] {
-    background: var(--surface);
+    background: var(--doctor);
     border-color: var(--line);
     color: var(--accent);
-    font-weight: 650;
+    font-weight: 600;
   }
   .workspace {
     display: block;
@@ -809,5 +825,106 @@ audio {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.brand-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 52px;
+  height: 52px;
+  border: 1px solid var(--chat-line);
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--profile-start), var(--profile-end));
+  box-shadow: inset 0 1px var(--highlight);
+}
+.brand-mark::before,
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--accent);
+}
+.brand-mark::after {
+  transform: rotate(90deg);
+}
+
+.patient-profile::before {
+  content: "+";
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 20px;
+  border: 1px solid var(--chat-line);
+  border-radius: 50%;
+  color: var(--accent);
+  background: var(--highlight);
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+.panel-header h2 {
+  font-size: 1.1rem;
+}
+.tool-pane > h2 {
+  font-size: 1.35rem;
+  letter-spacing: -0.035em;
+}
+
+#chat-form .composer {
+  padding: 5px;
+  border: 1px solid var(--chat-line);
+  border-radius: 19px;
+  background: var(--surface);
+  box-shadow: 0 3px 12px var(--shadow);
+}
+#chat-form .composer input {
+  border-color: transparent;
+  background: transparent;
+}
+#chat-form .composer:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+#chat-form .composer input:focus {
+  box-shadow: none;
+  outline: none;
+}
+#chat-form .primary {
+  border-radius: 13px;
+}
+
+@media (max-width: 480px) {
+  .brand {
+    gap: 9px;
+  }
+  .brand-mark {
+    flex-basis: 36px;
+    height: 36px;
+    border-radius: 12px;
+  }
+  .brand-mark::before,
+  .brand-mark::after {
+    width: 20px;
+    height: 8px;
+  }
+  .brand .eyebrow {
+    font-size: 0.55rem;
+    letter-spacing: 0.06em;
+  }
+  .brand h1 {
+    font-size: 1.05rem;
+  }
+  .panel {
+    border-radius: 20px;
   }
 }

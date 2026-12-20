@@ -23,3 +23,5 @@ htmlcov/
 *.sqlite3-wal
 *.sqlite3-shm
 node_modules/
+
+training/artifacts/

@@ -17,6 +17,7 @@ PORT = int(os.getenv("APP_PORT", "8000"))
 LOG_LEVEL = os.getenv("LOG_LEVEL", "info").lower()
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
 PATIENT_MODEL = os.getenv("PATIENT_MODEL", "hf.co/DevQuasar/speakleash.Bielik-4.5B-v3.0-Instruct-GGUF:Q4_K_M")
+PLANNER_MODEL = os.getenv("PLANNER_MODEL") or PATIENT_MODEL
 DATABASE_PATH = project_path("DATABASE_PATH", "backend/data/scenarios.sqlite3")
 WHISPER_DIR = project_path("WHISPER_DIR", "backend/conversation/models")
 PIPER_MODEL_PATH = project_path("PIPER_MODEL_PATH", "backend/tts/pl_PL-darkman-medium.onnx")

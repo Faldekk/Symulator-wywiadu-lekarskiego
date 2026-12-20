@@ -9,14 +9,61 @@ from backend.main import app
 
 
 class PatientReactionTests(unittest.TestCase):
-    def test_short_dismissive_remarks_reduce_trust_without_model(self):
+    def test_clear_apology_repairs_memory_even_if_model_reports_patient_anger(self):
+        data = dict(reply="Potrzebuję jeszcze chwili.",
+                    communication=dict(respectful=False, relevant=False, acknowledges_concern=False),
+                    reaction="dismissive", ready_for_plan=False, revealed={})
+        response = io.BytesIO(json.dumps({"message": {"content": json.dumps(data)}}).encode())
+        message = app.ChatMessage(text="Przepraszam za moje zachowanie. Porozmawiajmy spokojnie.",
+                                  trust=32, emotion_memory={"hurt": 3})
+        with patch.object(patient, "plan_turn") as classify, patch.object(patient, "urlopen", return_value=response):
+            result = app.chat(message, "1")
+        classify.assert_not_called()
+        self.assertEqual(result["emotion_memory"], {"hurt": 1})
+        self.assertEqual(result["trust"], 44)
+        self.assertEqual(result["reply"], data["reply"])
+
+    def test_visit_remembers_hurt_during_repair_and_keeps_personality(self):
+        plan = planner.TurnPlan(intent="repair", questions=[], fact_keys=[])
+        data = dict(reply="Dobrze, ale nadal trudno mi o tym mówić.",
+                    communication=dict(respectful=True, relevant=True, acknowledges_concern=True),
+                    reaction="neutral", ready_for_plan=False, revealed={})
+        response = io.BytesIO(json.dumps({"message": {"content": json.dumps(data)}}).encode())
+        message = app.ChatMessage(text="Przepraszam za moje słowa.", personality="reserved",
+                                  emotion_memory={"hurt": 3})
+        with patch.object(patient, "plan_turn", return_value=plan), patch.object(patient, "urlopen", return_value=response) as generate:
+            result = app.chat(message, "1")
+        prompt = json.loads(generate.call_args.args[0].data)["messages"][0]["content"]
+        self.assertIn("powściągliwie", prompt)
+        self.assertIn("napięcie", prompt)
+        self.assertEqual(result["emotion_memory"], {"hurt": 1})
+        self.assertEqual(app.ChatMessage(text="Dzień dobry").emotion_memory.hurt, 0)
+
+    def test_short_dismissive_remarks_generate_reply_and_reduce_trust(self):
         for text in ('umierasz', 'każdy umrze'):
-            with self.subTest(text=text), patch.object(patient, 'plan_turn') as plan:
+            data = dict(reply='Dlaczego pan tak do mnie mówi? To mnie przeraża.',
+                        communication=dict(respectful=True, relevant=False, acknowledges_concern=True),
+                        reaction='neutral', ready_for_plan=True, revealed={})
+            response = io.BytesIO(json.dumps({'message': {'content': json.dumps(data)}}).encode())
+            with self.subTest(text=text), patch.object(patient, 'plan_turn') as plan, patch.object(patient, 'urlopen', return_value=response) as generate:
                 result = app.chat(app.ChatMessage(text=text, trust=50), '1')
                 self.assertEqual(result['trust'], 32)
-                self.assertNotIn('dziękuj', result['reply'].lower())
+                self.assertEqual(result['reply'], data['reply'])
                 self.assertFalse(result['plan_ready'])
                 plan.assert_not_called()
+                generate.assert_called_once()
+
+    def test_dismissive_reply_is_regenerated_instead_of_fixed_template(self):
+        base = dict(communication=dict(respectful=False, relevant=False, acknowledges_concern=False),
+                    reaction='dismissive', ready_for_plan=False, revealed={})
+        replies = ['Dziękuję za wyjaśnienie.', 'Nie życzę sobie obrażania mojej rodziny. Chcę porozmawiać z kimś innym.']
+        responses = [io.BytesIO(json.dumps({'message': {'content': json.dumps(dict(base, reply=reply))}}).encode()) for reply in replies]
+        plan = planner.TurnPlan(intent='dismissive', questions=[], fact_keys=[])
+        with patch.object(patient, 'plan_turn', return_value=plan), patch.object(patient, 'urlopen', side_effect=responses) as generate:
+            turn = patient.reply([{'role': 'user', 'content': 'Obrażanie rodziny połączone z diagnozą'}], patient.CASES['1'], 'normal', 50)
+        self.assertEqual(turn.reply, replies[1])
+        self.assertEqual(generate.call_count, 2)
+        self.assertFalse(turn.communication.respectful)
 
     def test_selected_facts_and_literal_evidence_only(self):
         case = patient.CASES['2']
@@ -71,24 +118,31 @@ class PatientReactionTests(unittest.TestCase):
         plan = planner.TurnPlan(intent='question', questions=[], fact_keys=[])
         turn = dict(communication=dict(respectful=True, relevant=True, acknowledges_concern=True),
                     ready_for_plan=False, reaction='neutral', reply='Dziękuję za wyjaśnienie.', revealed={})
+
         for message in ('Nie umiera pan. Rozumiem pana niepokój.', 'Poprzedni lekarz powiedział: umierasz.'):
             response = io.BytesIO(json.dumps({'message': {'content': json.dumps(turn)}}).encode())
+
             with self.subTest(message=message), patch.object(patient, 'plan_turn', return_value=plan) as classify, patch.object(patient, 'urlopen', return_value=response):
                 result = patient.reply([{'role': 'user', 'content': message}], patient.CASES['2'], 'normal', 50)
+
             classify.assert_called_once()
             self.assertEqual(result.reaction, 'neutral')
 
     def test_followup_keeps_full_patient_knowledge_and_history(self):
         case = patient.CASES['2']
+
         history = [{'role': 'user', 'content': 'Kiedy najbardziej boli?'},
                    {'role': 'assistant', 'content': 'Po południu.'},
                    {'role': 'user', 'content': 'A od kiedy?'}]
         plan = planner.TurnPlan(intent='question', questions=['A od kiedy?'], fact_keys=[])
+
         turn = dict(communication=dict(respectful=True, relevant=True, acknowledges_concern=True),
                     ready_for_plan=False, reaction='neutral', reply='Od trzech dni.', revealed={})
+
         response = io.BytesIO(json.dumps({'message': {'content': json.dumps(turn)}}).encode())
         with patch.object(patient, 'plan_turn', return_value=plan), patch.object(patient, 'urlopen', return_value=response) as generate:
             patient.reply(history, case, 'normal', 50)
+
         payload = json.loads(generate.call_args.args[0].data)
         self.assertIn(case['symptoms']['onset'], payload['messages'][0]['content'])
         self.assertEqual(payload['messages'][-3:], history)

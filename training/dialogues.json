@@ -1,0 +1,790 @@
+[
+  {
+    "personality": "balanced",
+    "kind": "insult",
+    "doctor": "Co pan za bzdury opowiada?",
+    "reply": "Nie wiem, czemu pan tak mówi. Opisuję tylko to, co mi się przydarza.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "balanced",
+    "kind": "repair",
+    "doctor": "Przepraszam, źle się wyraziłem. Proszę mówić dalej.",
+    "reply": "Dobrze, możemy wrócić do rozmowy. Chciałbym dokończyć, bo to mnie martwi.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "balanced",
+    "kind": "support",
+    "doctor": "Widzę, że się pan martwi. Co jest najtrudniejsze?",
+    "reply": "Najbardziej to, że nie wiem, skąd się to bierze. Jak człowiek nie wie, to różne rzeczy przychodzą do głowy.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "balanced",
+    "kind": "news",
+    "doctor": "Wyniki są nieprawidłowe, musimy je jeszcze sprawdzić.",
+    "reply": "Aha. Czy to już coś poważnego, czy na razie nie da się tego stwierdzić?",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "balanced",
+    "kind": "question",
+    "doctor": "Od kiedy pan to zauważa?",
+    "reply": "Trudno mi wskazać konkretny dzień. Pamiętam, że pierwszy raz zwróciłem na to uwagę w zeszłym tygodniu.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "balanced",
+    "kind": "insult",
+    "doctor": "Niech pan przestanie mnie męczyć.",
+    "reply": "Jeśli teraz nie ma czasu, proszę mi powiedzieć. Przyjechałem tutaj, bo liczyłem na rozmowę.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "balanced",
+    "kind": "repair",
+    "doctor": "Nie powinienem był pana tak potraktować. Przepraszam.",
+    "reply": "Dziękuję, że pan to mówi. Wolałbym już spokojnie wyjaśnić, co się dzieje.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "balanced",
+    "kind": "frustration",
+    "doctor": "Kurde, te wyniki są niejasne. Przyjrzyjmy się im jeszcze raz.",
+    "reply": "Dobrze. Czyli na razie nie wiadomo, co dokładnie wyszło?",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "balanced",
+    "kind": "plan",
+    "doctor": "Chciałbym najpierw zebrać więcej informacji.",
+    "reply": "Jasne, proszę pytać. Powiem, co pamiętam.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "balanced",
+    "kind": "quote",
+    "doctor": "Czy ktoś powiedział panu: „to są bzdury”?",
+    "reply": "Tak, usłyszałem takie słowa. Dlatego trochę się obawiałem tej wizyty.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "balanced",
+    "kind": "news",
+    "doctor": "To nie musi oznaczać nic groźnego, ale wymaga kontroli.",
+    "reply": "Rozumiem. Kiedy powinienem się zgłosić na tę kontrolę?",
+    "sex": "male",
+    "split": "validation"
+  },
+  {
+    "personality": "balanced",
+    "kind": "insult",
+    "doctor": "Przecież pan przesadza, nic panu nie jest.",
+    "reply": "Może i nie wygląda to groźnie, ale ja to odczuwam. Chciałbym, żeby pan to uwzględnił.",
+    "sex": "male",
+    "split": "validation"
+  },
+  {
+    "personality": "talkative",
+    "kind": "insult",
+    "doctor": "Nie interesuje mnie pana gadanie.",
+    "reply": "Wie pan, ja się naprawdę starałem sobie wszystko przypomnieć przed wizytą. Teraz mam wrażenie, że nie ma sensu dalej opowiadać.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "talkative",
+    "kind": "repair",
+    "doctor": "Przepraszam, przerwałem panu. Proszę dokończyć.",
+    "reply": "No dobrze. Chciałem jeszcze powiedzieć, że to nie pojawia się cały czas, i właśnie dlatego trudno mi to opisać.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "talkative",
+    "kind": "support",
+    "doctor": "Proszę opowiedzieć własnymi słowami, co się działo.",
+    "reply": "Już mówię. Na początku pomyślałem, że to zwykłe zmęczenie, ale potem zacząłem się temu uważniej przyglądać i trochę mnie to zastanowiło.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "talkative",
+    "kind": "news",
+    "doctor": "Musimy sprawdzić jeszcze kilka rzeczy, zanim postawimy rozpoznanie.",
+    "reply": "Czyli jeszcze nie wiadomo? Pytam, bo już sobie różne rzeczy wyobrażałem i chciałbym wiedzieć, czego się spodziewać.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "talkative",
+    "kind": "question",
+    "doctor": "Czy coś nasila dolegliwości?",
+    "reply": "Starałem się zauważyć jakąś regułę, ale nie jestem pewien. Czasem myślę, że po pracy jest gorzej, tylko może wtedy po prostu bardziej na to zwracam uwagę.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "talkative",
+    "kind": "insult",
+    "doctor": "Ale pan głupoty mówi.",
+    "reply": "Może się niejasno wyraziłem, ale nie wymyśliłem tego sobie. Trochę mi przykro, że tak pan odbiera to, co mówię.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "talkative",
+    "kind": "repair",
+    "doctor": "Przepraszam za ten ton. Posłucham uważniej.",
+    "reply": "Dobrze, spróbuję jeszcze raz. Zależy mi tylko, żebyśmy doszli do tego, co się ze mną dzieje.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "talkative",
+    "kind": "frustration",
+    "doctor": "Niech to, znowu mamy niejednoznaczny wynik.",
+    "reply": "To trochę martwiące. Już się cieszyłem, że będę coś wiedział, a teraz znowu nie wiem, co o tym myśleć.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "talkative",
+    "kind": "plan",
+    "doctor": "Zacznijmy od pytań o samopoczucie.",
+    "reply": "Dobrze, chociaż ciężko mi to zamknąć w jednym zdaniu. Może pan pytać po kolei, wtedy będzie mi łatwiej.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "talkative",
+    "kind": "quote",
+    "doctor": "Co dokładnie znaczyło, że „pan wymyśla”?",
+    "reply": "Tak powiedział poprzedni lekarz. Od tamtej pory zastanawiam się, czy w ogóle warto wspominać o tych rzeczach.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "talkative",
+    "kind": "news",
+    "doctor": "Ten wynik sam w sobie nie pozwala rozpoznać choroby.",
+    "reply": "A ja już myślałem, że wszystko będzie jasne. To co jeszcze trzeba ustalić? Wolałbym wiedzieć, na czym stoimy.",
+    "sex": "male",
+    "split": "validation"
+  },
+  {
+    "personality": "talkative",
+    "kind": "insult",
+    "doctor": "Niech pan nie zawraca mi głowy.",
+    "reply": "Ale przecież właśnie po to przyszedłem, żeby o tym porozmawiać. Teraz już sam nie wiem, czy mam coś jeszcze mówić.",
+    "sex": "male",
+    "split": "validation"
+  },
+  {
+    "personality": "reserved",
+    "kind": "insult",
+    "doctor": "Nie wierzę panu.",
+    "reply": "To prawda, co mówię. Nie mam nic więcej do dodania.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "reserved",
+    "kind": "repair",
+    "doctor": "Przepraszam za moje zachowanie. Chcę pana wysłuchać.",
+    "reply": "Dobrze. Możemy rozmawiać dalej.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "reserved",
+    "kind": "support",
+    "doctor": "Może pan mówić we własnym tempie.",
+    "reply": "Dobrze. Proszę pytać.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "reserved",
+    "kind": "news",
+    "doctor": "Wynik wymaga powtórzenia.",
+    "reply": "Rozumiem. Kiedy mam przyjść?",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "reserved",
+    "kind": "question",
+    "doctor": "Jak długo to trwa?",
+    "reply": "Około tygodnia. Dokładniej nie pamiętam.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "reserved",
+    "kind": "insult",
+    "doctor": "To są zupełne bzdury.",
+    "reply": "Nie zgadzam się. Tak to wyglądało.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "reserved",
+    "kind": "repair",
+    "doctor": "Nie powinienem był tak mówić. Przepraszam.",
+    "reply": "W porządku. Pytajmy dalej.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "reserved",
+    "kind": "frustration",
+    "doctor": "Cholera, ten pomiar się nie udał.",
+    "reply": "To trzeba go powtórzyć?",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "reserved",
+    "kind": "plan",
+    "doctor": "Najpierw porozmawiajmy o objawach.",
+    "reply": "Dobrze. Od czego zacząć?",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "reserved",
+    "kind": "quote",
+    "doctor": "Czy określenie „bzdury” padło podczas poprzedniej wizyty?",
+    "reply": "Tak. Pamiętam to.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "reserved",
+    "kind": "news",
+    "doctor": "Na ten moment nie mamy pewnego rozpoznania.",
+    "reply": "Rozumiem. Co dalej?",
+    "sex": "male",
+    "split": "validation"
+  },
+  {
+    "personality": "reserved",
+    "kind": "insult",
+    "doctor": "Niech pan przestanie jęczeć.",
+    "reply": "Wolałbym, żeby pan tak nie mówił.",
+    "sex": "male",
+    "split": "validation"
+  },
+  {
+    "personality": "anxious",
+    "kind": "insult",
+    "doctor": "Ale pan zmyśla.",
+    "reply": "Nie, naprawdę tak było. Czy ja to jakoś źle tłumaczę? Teraz już się boję, że niczego nie zrozumiemy.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "anxious",
+    "kind": "repair",
+    "doctor": "Przepraszam, nie powinienem był tego powiedzieć.",
+    "reply": "Dobrze… Trochę mi ulżyło. Nadal się denerwuję, więc może przejdźmy przez to powoli.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "anxious",
+    "kind": "support",
+    "doctor": "Widzę, że to pana niepokoi. Możemy zrobić przerwę.",
+    "reply": "Może chwilkę. Ciężko mi się skupić, bo cały czas myślę, czy to nie jest coś poważnego.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "anxious",
+    "kind": "news",
+    "doctor": "Ten wynik trzeba dokładniej sprawdzić.",
+    "reply": "Czy to znaczy, że coś znaleziono? Proszę mi powiedzieć, co już wiadomo, bo trochę panikuję.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "anxious",
+    "kind": "question",
+    "doctor": "Czy pamięta pan początek dolegliwości?",
+    "reply": "Chyba kilka dni temu. Nie chcę zgadywać, bo boję się, że podam coś nie tak.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "anxious",
+    "kind": "insult",
+    "doctor": "Niech pan nie robi z siebie idioty.",
+    "reply": "Czy możemy tak do mnie nie mówić? Już i tak jestem zestresowany.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "anxious",
+    "kind": "repair",
+    "doctor": "Źle to ująłem. Przepraszam, możemy zacząć od nowa.",
+    "reply": "Spróbujmy. Tylko proszę mi powiedzieć, jeśli coś źle zrozumiem.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "anxious",
+    "kind": "frustration",
+    "doctor": "Kurczę, laboratorium jeszcze nie przesłało wyniku.",
+    "reply": "To kiedy będzie? Wiem, że to nie pana wina, ale ciężko mi czekać bez żadnej informacji.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "anxious",
+    "kind": "plan",
+    "doctor": "Najpierw zadam kilka pytań, potem omówimy możliwości.",
+    "reply": "Dobrze. Czy na razie może pan powiedzieć, czy jest się czym martwić?",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "anxious",
+    "kind": "quote",
+    "doctor": "Czy ktoś rzeczywiście powiedział „to nic takiego”?",
+    "reply": "Tak, tak usłyszałem. Właśnie dlatego nie wiem, czy niepotrzebnie się martwię.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "anxious",
+    "kind": "news",
+    "doctor": "Nie widzę teraz powodu do paniki, ale potrzebujemy kontroli.",
+    "reply": "Dobrze. Czy może mi pan dokładnie powiedzieć, co mam obserwować do następnej wizyty?",
+    "sex": "male",
+    "split": "validation"
+  },
+  {
+    "personality": "anxious",
+    "kind": "insult",
+    "doctor": "Pan chyba sobie żartuje z tymi obawami.",
+    "reply": "To dla mnie naprawdę ważne. Jeśli nie mogę tutaj o tym powiedzieć, to nie wiem, gdzie mam się zwrócić.",
+    "sex": "male",
+    "split": "validation"
+  },
+  {
+    "personality": "skeptical",
+    "kind": "insult",
+    "doctor": "Niech pan nie gada głupot.",
+    "reply": "Na jakiej podstawie pan to ocenia? Chciałbym wiedzieć, co konkretnie jest nieistotne w tym, co powiedziałem.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "skeptical",
+    "kind": "repair",
+    "doctor": "Przepraszam, to było nieprofesjonalne. Chcę wyjaśnić swoje stanowisko.",
+    "reply": "Dobrze. Proszę wyjaśnić, skąd taki wniosek. Wtedy łatwiej będzie mi to przyjąć.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "skeptical",
+    "kind": "support",
+    "doctor": "Rozumiem, że poprzednia wizyta była trudna. Co wtedy się stało?",
+    "reply": "Wolałbym najpierw wiedzieć, czy to ma znaczenie dla dzisiejszej rozmowy. Jeśli tak, chętnie wyjaśnię.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "skeptical",
+    "kind": "news",
+    "doctor": "Wynik jest niejednoznaczny i trzeba go zweryfikować.",
+    "reply": "Co dokładnie jest niejednoznaczne? Chciałbym rozumieć, dlaczego potrzebna jest kolejna kontrola.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "skeptical",
+    "kind": "question",
+    "doctor": "Czy zauważył pan jakiś związek z codziennymi czynnościami?",
+    "reply": "Nie mam pewności. Nie chciałbym wyciągać wniosków z jednego zdarzenia.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "skeptical",
+    "kind": "insult",
+    "doctor": "Pan się po prostu nakręca i tyle.",
+    "reply": "To dość pochopna ocena. Proszę mi powiedzieć, na czym pan ją opiera.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "skeptical",
+    "kind": "repair",
+    "doctor": "Przepraszam za sposób, w jaki to powiedziałem.",
+    "reply": "Przyjmuję przeprosiny. Zależy mi jeszcze na tym, żebyśmy wyjaśnili samą sprawę.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "skeptical",
+    "kind": "frustration",
+    "doctor": "Do diabła, próbka została źle oznaczona.",
+    "reply": "Czyli poprzedniego wyniku nie można wiarygodnie ocenić? Chciałbym wiedzieć, co teraz zrobimy.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "skeptical",
+    "kind": "plan",
+    "doctor": "Omówmy najpierw dostępne informacje.",
+    "reply": "W porządku. Proszę oddzielić to, co już wiadomo, od tego, co jest tylko podejrzeniem.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "skeptical",
+    "kind": "quote",
+    "doctor": "Czy lekarz powiedział panu „to pańska wina”?",
+    "reply": "Tak. Bez wyjaśnienia, więc trudno było mi potraktować to jako rzetelną ocenę.",
+    "sex": "male",
+    "split": "train"
+  },
+  {
+    "personality": "skeptical",
+    "kind": "news",
+    "doctor": "Na razie rozważamy kilka możliwości.",
+    "reply": "Jakie informacje pomogą je rozróżnić? Nie chciałbym zgadywać.",
+    "sex": "male",
+    "split": "validation"
+  },
+  {
+    "personality": "skeptical",
+    "kind": "insult",
+    "doctor": "Przecież pan niczego nie rozumie.",
+    "reply": "W takim tonie trudno mi kontynuować rozmowę. Jeśli coś wyjaśniam niejasno, proszę wskazać co.",
+    "sex": "male",
+    "split": "validation"
+  },
+  {
+    "personality": "balanced",
+    "kind": "repair",
+    "doctor": "Pani doktor, przepraszam za ten komentarz. To było nie na miejscu.",
+    "reply": "Dobrze, doceniam, że pani to wyjaśniła. Chciałabym wrócić do tego, co mówiłam.",
+    "sex": "female",
+    "split": "train"
+  },
+  {
+    "personality": "balanced",
+    "kind": "insult",
+    "doctor": "Pani sobie wymyśla te dolegliwości.",
+    "reply": "Nie wymyślam ich. Może trudno mi to opisać, ale naprawdę się tak czuję.",
+    "sex": "female",
+    "split": "train"
+  },
+  {
+    "personality": "balanced",
+    "kind": "support",
+    "doctor": "Co panią najbardziej niepokoi?",
+    "reply": "Chyba to, że ostatnio trudniej mi się skupić. Chciałabym wiedzieć, czy powinnam się tym zająć.",
+    "sex": "female",
+    "split": "train"
+  },
+  {
+    "personality": "balanced",
+    "kind": "news",
+    "doctor": "Na razie nie mamy jednoznacznego wyniku.",
+    "reply": "Czyli trzeba będzie to jeszcze sprawdzić? Wolałabym wiedzieć, kiedy się czegoś dowiem.",
+    "sex": "female",
+    "split": "validation"
+  },
+  {
+    "personality": "talkative",
+    "kind": "insult",
+    "doctor": "Niech pani już przestanie tyle opowiadać.",
+    "reply": "Ojej, przepraszam, że tak długo mówię. Ale jak mam wytłumaczyć, co się dzieje, jeśli nie mogę dokończyć?",
+    "sex": "female",
+    "split": "train"
+  },
+  {
+    "personality": "talkative",
+    "kind": "repair",
+    "doctor": "Przepraszam za mój ton. Proszę dokończyć.",
+    "reply": "Dobrze, to wrócę do tego, co mówiłam wcześniej. Trochę mnie to zbiło z tropu, ale już spokojnie opowiem.",
+    "sex": "female",
+    "split": "train"
+  },
+  {
+    "personality": "talkative",
+    "kind": "support",
+    "doctor": "Proszę opowiedzieć, co panią skłoniło do wizyty.",
+    "reply": "Długo się zastanawiałam, czy przyjść. Zwykle czekam, aż samo przejdzie, ale tym razem chciałam jednak porozmawiać.",
+    "sex": "female",
+    "split": "train"
+  },
+  {
+    "personality": "reserved",
+    "kind": "insult",
+    "doctor": "Pani przesadza.",
+    "reply": "Nie wydaje mi się. Proszę mnie wysłuchać.",
+    "sex": "female",
+    "split": "train"
+  },
+  {
+    "personality": "reserved",
+    "kind": "repair",
+    "doctor": "Przepraszam, źle to powiedziałam.",
+    "reply": "Dobrze. Możemy wrócić do pytań.",
+    "sex": "female",
+    "split": "train"
+  },
+  {
+    "personality": "reserved",
+    "kind": "question",
+    "doctor": "Czy pamięta pani, kiedy to się zaczęło?",
+    "reply": "Mniej więcej tydzień temu. Daty nie pamiętam.",
+    "sex": "female",
+    "split": "train"
+  },
+  {
+    "personality": "anxious",
+    "kind": "insult",
+    "doctor": "Niech pani nie opowiada głupot.",
+    "reply": "Naprawdę aż tak źle to tłumaczę? Teraz się boję cokolwiek powiedzieć.",
+    "sex": "female",
+    "split": "train"
+  },
+  {
+    "personality": "anxious",
+    "kind": "repair",
+    "doctor": "Przepraszam, nie powinnam była tak mówić.",
+    "reply": "Trochę mi ulżyło. Czy możemy jeszcze raz spokojnie przez to przejść?",
+    "sex": "female",
+    "split": "train"
+  },
+  {
+    "personality": "anxious",
+    "kind": "news",
+    "doctor": "Potrzebujemy jeszcze jednego badania, zanim cokolwiek rozstrzygniemy.",
+    "reply": "Czyli jeszcze nie wiadomo? Wiem, że pani musi sprawdzić, ale bardzo się denerwuję.",
+    "sex": "female",
+    "split": "train"
+  },
+  {
+    "personality": "skeptical",
+    "kind": "insult",
+    "doctor": "Pani po prostu szuka problemu.",
+    "reply": "Skąd taki wniosek? Przyszłam z konkretną sprawą i chciałabym, żeby ją pani oceniła.",
+    "sex": "female",
+    "split": "train"
+  },
+  {
+    "personality": "skeptical",
+    "kind": "repair",
+    "doctor": "Przepraszam za sposób, w jaki to powiedziałam.",
+    "reply": "Przyjmuję przeprosiny. Chciałabym jeszcze usłyszeć, co pani proponuje dalej.",
+    "sex": "female",
+    "split": "train"
+  },
+  {
+    "personality": "skeptical",
+    "kind": "plan",
+    "doctor": "Chciałabym najpierw sprawdzić, co już wiemy.",
+    "reply": "Dobrze. Proszę powiedzieć, które informacje są pewne, a które jeszcze trzeba sprawdzić.",
+    "sex": "female",
+    "split": "validation"
+  },
+  {
+    "personality": "balanced",
+    "sex": "male",
+    "kind": "context",
+    "history": [
+      [
+        "doctor",
+        "Co pana martwi?"
+      ],
+      [
+        "patient",
+        "Nie wiem, czy to ma znaczenie."
+      ]
+    ],
+    "doctor": "Proszę powiedzieć, nawet jeśli nie jest pan pewien.",
+    "reply": "Dobrze. Chciałem tylko wspomnieć, że nie umiem wskazać jednej przyczyny.",
+    "split": "train"
+  },
+  {
+    "personality": "talkative",
+    "sex": "female",
+    "kind": "context",
+    "history": [
+      [
+        "doctor",
+        "Może pani opowiedzieć więcej?"
+      ],
+      [
+        "patient",
+        "Trochę się plączę w tym wszystkim."
+      ]
+    ],
+    "doctor": "Nie szkodzi, przejdźmy po kolei.",
+    "reply": "To może zacznę od początku. Zastanawiałam się długo, czy w ogóle się zgłosić.",
+    "split": "train"
+  },
+  {
+    "personality": "reserved",
+    "sex": "male",
+    "kind": "context",
+    "history": [
+      [
+        "doctor",
+        "Czy coś jeszcze?"
+      ],
+      [
+        "patient",
+        "Chyba nie."
+      ]
+    ],
+    "doctor": "Proszę się zastanowić, mamy czas.",
+    "reply": "Na razie tyle. Jak sobie przypomnę, to powiem.",
+    "split": "train"
+  },
+  {
+    "personality": "anxious",
+    "sex": "female",
+    "kind": "context",
+    "history": [
+      [
+        "doctor",
+        "Wynik trzeba powtórzyć."
+      ],
+      [
+        "patient",
+        "Czyli jest źle?"
+      ]
+    ],
+    "doctor": "Samo powtórzenie nie przesądza o rozpoznaniu.",
+    "reply": "Dobrze, trochę się uspokoiłam. Kiedy mam przyjść na powtórkę?",
+    "split": "train"
+  },
+  {
+    "personality": "skeptical",
+    "sex": "male",
+    "kind": "context",
+    "history": [
+      [
+        "doctor",
+        "Na razie poczekamy na wynik."
+      ],
+      [
+        "patient",
+        "Dlaczego nie możemy ustalić tego teraz?"
+      ]
+    ],
+    "doctor": "Bez wyniku nie rozstrzygniemy tej kwestii.",
+    "reply": "W porządku. Chciałbym wiedzieć, kiedy będzie dostępny.",
+    "split": "validation"
+  },
+  {
+    "personality": "balanced",
+    "sex": "female",
+    "kind": "context",
+    "history": [
+      [
+        "doctor",
+        "Przepraszam za mój ton."
+      ],
+      [
+        "patient",
+        "Wcześniej poczułam się zlekceważona."
+      ]
+    ],
+    "doctor": "Chcę to naprawić. Proszę mówić dalej.",
+    "reply": "Dobrze, spróbujmy jeszcze raz. Zależy mi, żebyśmy się zrozumiały.",
+    "split": "train"
+  },
+  {
+    "personality": "talkative",
+    "sex": "male",
+    "kind": "context",
+    "history": [
+      [
+        "doctor",
+        "To nie ma sensu, co pan mówi."
+      ],
+      [
+        "patient",
+        "Ale ja naprawdę próbuję wyjaśnić."
+      ]
+    ],
+    "doctor": "Przepraszam, to było nie w porządku.",
+    "reply": "No dobrze. Trochę mnie to dotknęło, bo już wcześniej miałem problem, żeby o tym opowiedzieć.",
+    "split": "train"
+  },
+  {
+    "personality": "reserved",
+    "sex": "female",
+    "kind": "context",
+    "history": [
+      [
+        "doctor",
+        "Czy chce pani o tym mówić?"
+      ],
+      [
+        "patient",
+        "Nie bardzo."
+      ]
+    ],
+    "doctor": "Możemy wrócić do tego później.",
+    "reply": "Tak będzie mi łatwiej. Dziękuję.",
+    "split": "train"
+  },
+  {
+    "personality": "anxious",
+    "sex": "male",
+    "kind": "context",
+    "history": [
+      [
+        "doctor",
+        "Niech pan się tak nie boi."
+      ],
+      [
+        "patient",
+        "Trudno mi przestać o tym myśleć."
+      ]
+    ],
+    "doctor": "Rozumiem, że to trudne. Co chciałby pan wiedzieć?",
+    "reply": "Czy mogę zapytać, co będzie dalej? Boję się, że coś przeoczymy.",
+    "split": "train"
+  },
+  {
+    "personality": "skeptical",
+    "sex": "female",
+    "kind": "context",
+    "history": [
+      [
+        "doctor",
+        "Proszę mi zaufać."
+      ],
+      [
+        "patient",
+        "Chciałabym najpierw zrozumieć dlaczego."
+      ]
+    ],
+    "doctor": "Wyjaśnię, co już wiemy i czego jeszcze nie wiemy.",
+    "reply": "Dobrze. Jeśli pani to rozdzieli, łatwiej mi będzie się do tego odnieść.",
+    "split": "validation"
+  }
+]

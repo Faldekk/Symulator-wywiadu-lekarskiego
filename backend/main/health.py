@@ -16,7 +16,8 @@ def readiness():
         with urlopen(config.OLLAMA_URL + "/api/tags", timeout=2) as response:
             names = {model["name"] for model in json.load(response)["models"]}
         checks["ollama"] = True
-        checks["model"] = config.PATIENT_MODEL in names or config.PATIENT_MODEL + ":latest" in names
+        checks["model"] = all(model in names or model + ":latest" in names
+                              for model in {config.PATIENT_MODEL, config.PLANNER_MODEL})
     except (OSError, ValueError, KeyError):
         pass
     return {"ready": all(checks.values()), "checks": checks}

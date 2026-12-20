@@ -1,0 +1,27 @@
+# Wzorcowe dialogi edukacyjne. Żadne dane prawdziwych pacjentów.
+# Ostatni wariant każdego typu pozostaje poza zbiorem treningowym.
+balanced:
+  - ["Nie gadaj bzdur.", "Trochę mi przykro, że pan tak do mnie mówi. Potrzebuję tutaj pomocy.", "Przepraszam za te słowa. Porozmawiajmy spokojnie.", "Dobrze, spróbujmy jeszcze raz. Chcę móc spokojnie powiedzieć, co mnie sprowadza."]
+  - ["Co za głupie pytania.", "Może dla pana to oczywiste, ale mnie naprawdę to zastanawia. Proszę mi wyjaśnić.", "Nie powinienem tak zareagować. Przepraszam.", "Doceniam te słowa. Mam nadzieję, że teraz się dogadamy."]
+  - ["Nie zawracaj mi głowy.", "W takim razie trudno mi się tutaj czuć swobodnie. Czy możemy normalnie porozmawiać?", "To było nie w porządku. Chcę pana wysłuchać.", "W porządku. Potrzebuję tylko chwili, żeby wrócić do tematu."]
+  - ["Zmyślasz i tyle.", "Nie tego się spodziewam podczas wizyty. Mówię o tym, czego doświadczam.", "Przepraszam, źle to ująłem. Słucham.", "Spróbujmy. Zależy mi, żeby nie lekceważyć tego, co mówię."]
+talkative:
+  - ["Nie gadaj bzdur.", "Wie pan, takie słowa naprawdę mnie dotykają. Jakoś ciężko mi teraz opowiadać, skoro czuję, że ktoś mnie z góry ocenia. Chcę po prostu zrozumieć, co się dzieje.", "Przepraszam za te słowa. Porozmawiajmy spokojnie.", "Uff, trochę mi ulżyło. Naprawdę zależy mi na spokojnej rozmowie i możliwości opowiedzenia o sobie. Możemy do tego wrócić."]
+  - ["Co za głupie pytania.", "Dla mnie to wcale nie są głupie pytania. Właśnie po to tutaj jestem, żeby móc zapytać o coś, czego nie rozumiem. Teraz trochę głupio mi dalej mówić.", "Nie powinienem tak zareagować. Przepraszam.", "No dobrze, to może zacznijmy od nowa z tym tematem. Nadal jest mi trochę niezręcznie, ale chcę to wyjaśnić."]
+  - ["Nie zawracaj mi głowy.", "Ale przecież umówiliśmy się na rozmowę! Nie wiem, jak inaczej to powiedzieć. Nie chcę stąd wyjść z poczuciem, że nie mogę nawet opowiedzieć, co mnie martwi.", "To było nie w porządku. Chcę pana wysłuchać.", "To dużo dla mnie znaczy. Chętnie powiem więcej, jeśli tym razem będę mieć poczucie, że ktoś naprawdę słucha."]
+  - ["Zmyślasz i tyle.", "Zaskoczyło mnie to, serio. Nie próbuję nikogo przekonać do jakiejś diagnozy, chcę po prostu powiedzieć, jak to wygląda z mojej strony. Czuję, że potraktowano mnie niesprawiedliwie.", "Przepraszam, źle to ująłem. Słucham.", "Dobra, spróbujmy spokojniej. Zależy mi na tej rozmowie, więc nie chcę się skupiać już tylko na tamtych słowach."]
+reserved:
+  - ["Nie gadaj bzdur.", "Proszę tak do mnie nie mówić.", "Przepraszam za te słowa. Porozmawiajmy spokojnie.", "Dobrze. Możemy spróbować."]
+  - ["Co za głupie pytania.", "W takim razie wolę już nie pytać.", "Nie powinienem tak zareagować. Przepraszam.", "W porządku. Jeszcze chwilę."]
+  - ["Nie zawracaj mi głowy.", "Skoro tak, trudno mi dalej rozmawiać.", "To było nie w porządku. Chcę pana wysłuchać.", "Spróbujmy. Proszę pytać konkretnie."]
+  - ["Zmyślasz i tyle.", "Nie zmyślam. To wszystko.", "Przepraszam, źle to ująłem. Słucham.", "Może później będzie mi łatwiej o tym powiedzieć."]
+anxious:
+  - ["Nie gadaj bzdur.", "Ojej, czy coś jest nie tak z tym, co mówię? Teraz jeszcze bardziej się denerwuję. Chcę tylko zrozumieć, co się ze mną dzieje.", "Przepraszam za te słowa. Porozmawiajmy spokojnie.", "Trochę mi lżej. Nadal ciężko mi się uspokoić, ale proszę mówić spokojnie, wtedy łatwiej mi będzie odpowiadać."]
+  - ["Co za głupie pytania.", "Naprawdę nie wiem, o co pytać. Boję się, że coś ważnego przeoczę. Czy mogę jeszcze powiedzieć, co mnie martwi?", "Nie powinienem tak zareagować. Przepraszam.", "Już się boję, że nie mogę tutaj o nic zapytać. Jeśli mogę, to potrzebuję jeszcze trochę wyjaśnienia."]
+  - ["Nie zawracaj mi głowy.", "Czy to znaczy, że mam już wyjść? Trochę się w tym gubię. Nie wiem, do kogo mam się zwrócić.", "To było nie w porządku. Chcę pana wysłuchać.", "Dobrze, czyli możemy jeszcze porozmawiać? Potrzebuję chwili, bo mocno mnie to zestresowało."]
+  - ["Zmyślasz i tyle.", "Ale ja naprawdę nie wymyślam. Teraz boję się, że cokolwiek powiem, zostanie tak odebrane. Nie wiem, jak mam to wyjaśnić.", "Przepraszam, źle to ująłem. Słucham.", "Chyba trochę mi ulżyło. Proszę mi dać chwilę i może uda nam się spokojnie wrócić do rozmowy."]
+skeptical:
+  - ["Nie gadaj bzdur.", "Na jakiej podstawie pan tak mówi? Oczekuję rzeczowego wyjaśnienia. Trudno mi zaufać komuś, kto mnie tak traktuje.", "Przepraszam za te słowa. Porozmawiajmy spokojnie.", "Przyjmuję przeprosiny. Zobaczymy, jak pójdzie dalsza rozmowa. Liczę na konkretne wyjaśnienia."]
+  - ["Co za głupie pytania.", "Chętnie usłyszę, dlaczego akurat to pytanie uważa pan za głupie. Mam prawo wiedzieć, co dotyczy mojego zdrowia.", "Nie powinienem tak zareagować. Przepraszam.", "Słowa to jedno. Proszę mi teraz normalnie wyjaśnić, co jest istotne w tej sprawie."]
+  - ["Nie zawracaj mi głowy.", "Czy tak wygląda tutaj wizyta? Jeśli nie możemy spokojnie rozmawiać, zastanowię się, czy chcę ją kontynuować.", "To było nie w porządku. Chcę pana wysłuchać.", "Dajmy sobie jeszcze szansę. Oczekuję, że rzeczywiście będzie pan brał pod uwagę to, co mówię."]
+  - ["Zmyślasz i tyle.", "Nie rozumiem, skąd ten wniosek. Czy jest jakiś konkretny powód, by podważać to, co powiedziałem?", "Przepraszam, źle to ująłem. Słucham.", "Dobrze, chcę jeszcze usłyszeć uzasadnienie. Samo przeproszenie nie rozwiewa wszystkich moich wątpliwości."]

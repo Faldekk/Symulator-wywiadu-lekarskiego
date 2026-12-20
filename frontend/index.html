@@ -4,45 +4,48 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Symulator wywiadu</title>
-    <meta name="theme-color" content="#24695e" />
+    <meta name="theme-color" content="#173855" />
     <link
       rel="icon"
-      href="favicon.ico?v=20261202-polish"
+      href="favicon.ico?v=20261204-rose"
       sizes="16x16 32x32 48x48"
     />
     <link
       rel="icon"
       type="image/png"
       sizes="32x32"
-      href="icons/favicon-32.png?v=20261202-polish"
+      href="icons/favicon-32.png?v=20261204-rose"
     />
     <link
       rel="icon"
       type="image/png"
       sizes="192x192"
-      href="icons/favicon-192.png?v=20261202-polish"
+      href="icons/favicon-192.png?v=20261204-rose"
     />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="icons/favicon.svg?v=20261202-polish"
+      href="icons/favicon.svg?v=20261204-rose"
     />
     <link
       rel="apple-touch-icon"
       sizes="180x180"
-      href="icons/apple-touch-icon.png?v=20261202-polish"
+      href="icons/apple-touch-icon.png?v=20261204-rose"
     />
-    <script src="js/theme.js?v=20261202-polish"></script>
-    <link rel="stylesheet" href="css/style.css?v=20261202-polish" />
-    <script src="js/chat.js?v=20261202-polish" defer></script>
-    <script src="js/voice.js?v=20261202-polish" defer></script>
+    <script src="js/theme.js?v=20261204-rose"></script>
+    <link rel="stylesheet" href="css/style.css?v=20261204-rose" />
+    <script src="js/chat.js?v=visit-memory" defer></script>
+    <script src="js/voice.js?v=20261204-rose" defer></script>
   </head>
   <body>
     <main data-view="chat">
       <header class="app-header">
-        <div>
-          <p class="eyebrow">Trening rozmowy z pacjentem</p>
-          <h1>Symulator wywiadu</h1>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow">Trening rozmowy z pacjentem</p>
+            <h1>Symulator wywiadu</h1>
+          </div>
         </div>
         <div class="header-controls">
           <label class="doctor-setting" for="doctor-gender">
@@ -130,6 +133,15 @@
             <select id="difficulty">
               <option value="normal">Standardowa</option>
               <option value="hard">Trudna</option>
+            </select>
+            <label for="personality">Osobowość pacjenta</label>
+            <select id="personality">
+              <option value="balanced">Zrównoważony</option>
+              <option value="talkative">Rozmowny</option>
+              <option value="reserved">Powściągliwy</option>
+              <option value="anxious">Lękliwy</option>
+              <option value="skeptical">Sceptyczny</option>
+              <option value="random">Losowa</option>
             </select>
             <button id="random-case" type="button" disabled>
               Losuj przypadek

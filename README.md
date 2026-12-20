@@ -43,6 +43,7 @@ a Bielika w Ollamie na macOS. Wykorzystać skrypty w `scripts/macos/`.
 | [macOS](docs/macos.md) | Przygotować i uruchomić aplikację na Macu. |
 | [Docker](docs/docker.md) | Zbudować obraz, uruchomić kontenery i sprawdzić logi. |
 | [Scenariusze i SQLite](docs/scenariusze.md) | Edytować przypadki, zachować 3NF i odtworzyć bazę. |
+| [Dotrenowanie Bielika](docs/trening.md) | Przygotować dane, dotrenować adapter i porównać odpowiedzi. |
 | [Testy kodu i rozmów](docs/testy.md) | Uruchomić testy, skalibrować sędziego AI i odczytać raport. |
 
 ## Stos i pliki projektu
@@ -68,6 +69,7 @@ scripts/windows/  # Przygotowanie i uruchamianie na Windowsie
 scripts/macos/    # Przygotowanie i uruchamianie na Macu
 tests/            # Szybkie testy kodu
 evals/            # Zestawy rozmów i narzędzie oceniające
+training/         # Przykłady i osobny kontener QLoRA
 docs/             # Szczegółowe instrukcje
 ```
 
