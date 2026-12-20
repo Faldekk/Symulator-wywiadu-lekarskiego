@@ -44,6 +44,7 @@ a Bielika w Ollamie na macOS. Wykorzystać skrypty w `scripts/macos/`.
 | [Docker](docs/docker.md) | Zbudować obraz, uruchomić kontenery i sprawdzić logi. |
 | [Scenariusze i SQLite](docs/scenariusze.md) | Edytować przypadki, zachować 3NF i odtworzyć bazę. |
 | [Dotrenowanie Bielika](docs/trening.md) | Przygotować dane, dotrenować adapter i porównać odpowiedzi. |
+| [Jakość rozmów i benchmark](docs/jakosc-rozmow.md) | Uruchomić polskie rozmowy, sprawdzić kontekst, emocje, płeć i zgodność z kartą. |
 | [Testy kodu i rozmów](docs/testy.md) | Uruchomić testy, skalibrować sędziego AI i odczytać raport. |
 
 ## Stos i pliki projektu
@@ -78,3 +79,37 @@ Korzystać z fikcyjnych wywiadów oraz wybranych syntetycznych danych z
 Traktować projekt jako ćwiczenie, a wyniki ocen jako pomoc w treningu.
 Do repozytorium dodawać kod i syntetyczną bazę. Pomijać `.env`, modele, logi
 oraz raporty zgodnie z `.gitignore`.
+
+## Sprawdzanie odpowiedzi
+
+Uruchomić testy kodu i pełny polski benchmark w katalogu projektu.
+
+```powershell
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests -q
+.\.venv\Scripts\python.exe -B -m evals.run --suite evals/polish.yaml --limit 0 --doctor-gender female --no-timing
+```
+
+Powtórzyć z `--doctor-gender male`, aby sprawdzić obie formy zwrotu.
+Zestaw obejmuje 65 rozmów i do 165 odpowiedzi przy jednym wariancie.
+Sprawdzić raport w `reports/chat-eval`. Odczytać `needs_review` jako konieczność oceny treści.
+Przy błędzie API uwzględnić niepełną rozmowę w wynikach.
+Porównać odpowiedzi z kartą, zwrócić uwagę na dopisane daty, leki, objawy i powtórzenia.
+
+## Korzystanie z modelu po treningu
+
+Przygotować model według [instrukcji treningu](docs/trening.md).
+Ustawić `TRAINED_PATIENT_MODEL` w lokalnym pliku `.env` na nazwę modelu dostępnego w Ollamie.
+Uruchomić oba pliki Compose.
+
+```powershell
+docker compose -f compose.yaml -f compose.training.yaml up -d --build app
+```
+
+Otworzyć [wersję Docker](http://localhost:8080/).
+Używać tego samego modelu do planowania i wypowiedzi przy obecnej konfiguracji jednej instancji na GPU.
+Zachować wagi i adaptery w `training/artifacts`, poza repozytorium.
+
+Uwzględnić ograniczenia Bielika. Kontrola liczb, płci i powtórzeń wykrywa część błędów.
+Ocenić także sens wypowiedzi. Nie uznawać przejścia testów kodu za potwierdzenie poprawności wszystkich rozmów.
+
+Przeczytać [wyniki pełnego benchmarku](docs/benchmark-wyniki.md), aby poznać sprawdzone przypadki i pozostałe błędy.

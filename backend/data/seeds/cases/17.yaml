@@ -10,6 +10,8 @@ profile:
   context:
   - Pamięta wcześniejszą angioplastykę, ale obecny ucisk zaczął się bez wysiłku.
   - Objawy utrzymują się w chwili rozmowy.
+  - Podczas wizyty zależy mu na zrozumieniu kolejnych kroków i tego, kiedy zgłosić
+    się ponownie.
 fact_labels:
   detail_1: Charakter objawów
   detail_2: Okoliczności

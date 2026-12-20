@@ -7,6 +7,8 @@ profile:
   context:
   - Po kilku godzinach przy ekranie zaczyna zwracać uwagę na ucisk.
   - Pracę zwykle kończy mimo dolegliwości.
+  - Podczas wizyty zależy jej na zrozumieniu kolejnych kroków i tego, kiedy zgłosić
+    się ponownie.
 fact_labels:
   detail_1: Charakter objawów
   detail_2: Okoliczności
@@ -62,3 +64,5 @@ conversation:
   - detail_2
   unknown_response: Nie umiem tego dokładnie powiedzieć. Tego nie zauważyłem albo
     nie pamiętam.
+source:
+  clinical_context: https://www.nice.org.uk/guidance/cg150/chapter/Recommendations

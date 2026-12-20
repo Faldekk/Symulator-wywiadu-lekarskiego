@@ -7,6 +7,8 @@ profile:
   context:
   - Partnerka kilka razy zwracała uwagę na przerwy w oddychaniu.
   - Pacjent długo uważał, że chrapanie jest zwyczajną sprawą.
+  - Podczas wizyty zależy mu na zrozumieniu kolejnych kroków i tego, kiedy zgłosić
+    się ponownie.
 fact_labels:
   detail_1: Charakter objawów
   detail_2: Okoliczności

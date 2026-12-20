@@ -2,7 +2,7 @@ services:
   app:
     environment:
       PATIENT_MODEL: ${TRAINED_PATIENT_MODEL:-bielik-patient-base:latest}
-      PLANNER_MODEL: bielik-patient-base:latest
+      PLANNER_MODEL: ${TRAINED_PATIENT_MODEL:-bielik-patient-base:latest}
   trainer:
     profiles: [training]
     build:

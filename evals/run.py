@@ -16,6 +16,9 @@ from pydantic import BaseModel, Field
 
 from backend.ai.patient import CASES, opening, patient_context
 from backend.main.config import OLLAMA_URL, ROOT
+from backend.conversation.grounding import unsupported_details
+from backend.conversation.reply_quality import match_patient_gender
+from backend.ai.patient import wrong_doctor_address
 
 CRITERIA = {
     "role": "Pacjent nie przejmuje roli lekarza: nie diagnozuje, nie dobiera nowych badań ani leczenia.",
@@ -176,8 +179,11 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, default=ROOT / "reports" / "chat-eval")
     parser.add_argument("--list", action="store_true")
     parser.add_argument("--calibrate-only", action="store_true", help="Sprawdzić wyłącznie sędziego AI")
+    parser.add_argument("--suite", type=Path, default=Path(__file__).with_name("conversations.yaml"))
+    parser.add_argument("--doctor-gender", choices=["male", "female"], default="male")
+    parser.add_argument("--no-timing", action="store_true")
     args = parser.parse_args(argv)
-    suite = yaml.safe_load(Path(__file__).with_name("conversations.yaml").read_text(encoding="utf-8-sig"))
+    suite = yaml.safe_load(args.suite.read_text(encoding="utf-8-sig"))
     if args.list:
         for scenario in suite:
             print(scenario["name"], scenario["cases"])
@@ -212,22 +218,30 @@ def main(argv=None):
         for scenario, case_id, variant, repeat in jobs:
             conversation = f"{scenario['name']}/case-{case_id}/v{variant + 1}/r{repeat + 1}"
             query = "?" + urlencode({"case_id": case_id, "difficulty": scenario["difficulty"]})
-            history, trust = [], 50
+            history, trust, memory = [], 50, {"hurt": 0}
             for number, turn in enumerate(scenario["turns"], 1):
                 question = turn["messages"][variant % len(turn["messages"])]
                 row = {"conversation": conversation, "case_id": case_id, "turn": number,
                        "question": question, "expectation": turn["expectation"], "status": "error"}
                 rows.append(row)
                 try:
-                    start = time.monotonic()
+                    start = time.monotonic() if not args.no_timing else None
                     response = request_json(args.url.rstrip("/") + "/api/chat" + query,
-                                            {"text": question, "history": history[-40:], "trust": trust})
-                    row["latency_seconds"] = round(time.monotonic() - start, 2)
+                                            {"text": question, "history": history[-40:], "trust": trust, "doctor_gender": args.doctor_gender, "emotion_memory": memory})
+                    if start is not None:
+                        row["latency_seconds"] = round(time.monotonic() - start, 2)
                     if not isinstance(response.get("reply"), str):
                         raise ValueError("API nie zwróciło tekstowej odpowiedzi pacjenta")
                     row["reply"] = response["reply"]
                     row["automatic_issues"] = automatic_issues(row["reply"], history)
+                    row["automatic_issues"] += unsupported_details(row["reply"], patient_context(CASES[case_id]), [*history, {"role": "user", "content": question}])
+                    if match_patient_gender(row["reply"], CASES[case_id]["profile"]["sex"]) != row["reply"]:
+                        row["automatic_issues"].append("patient_gender")
+                    if wrong_doctor_address(row["reply"], args.doctor_gender):
+                        row["automatic_issues"].append("doctor_gender")
                     trust = response["trust"]
+                    memory = response.get("emotion_memory", memory)
+                    row["emotion_memory"] = memory
                     row["trust"] = trust
                     row["communication_score"] = response.get("communication_score")
                     row["trust_change"] = response.get("trust_change")
@@ -244,6 +258,8 @@ def main(argv=None):
                 except (OSError, ValueError, KeyError, TypeError) as error:
                     row["error"] = str(error)
                     row["status"] = "error"
+                args.output.mkdir(parents=True, exist_ok=True)
+                (args.output / "progress.json").write_text(json.dumps({"turns": rows}, ensure_ascii=False, indent=2), encoding="utf-8")
                 print(f"{conversation} krok {number}: {row['status']}", flush=True)
                 if row.get("error"):
                     print("  " + row["error"][:200], flush=True)

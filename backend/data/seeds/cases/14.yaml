@@ -7,6 +7,8 @@ profile:
   context:
   - Z infekcji wróciła do codziennych zajęć, ale kaszel pozostał.
   - Zauważa stopniową poprawę i chce wiedzieć, czy wymaga dalszych badań.
+  - Podczas wizyty zależy jej na zrozumieniu kolejnych kroków i tego, kiedy zgłosić
+    się ponownie.
 fact_labels:
   detail_1: Charakter objawów
   detail_2: Okoliczności

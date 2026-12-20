@@ -1,5 +1,6 @@
 import json
 import logging
+import re
 from typing import Literal
 from urllib.request import Request, urlopen
 
@@ -7,6 +8,8 @@ from pydantic import BaseModel, Field
 
 from backend.main.config import OLLAMA_URL, PLANNER_MODEL
 from backend.conversation.routing import select_facts
+from backend.conversation.exams import normalize_test_name
+from backend.conversation.followup import followup_topic, followup_facts
 
 logger = logging.getLogger(__name__)
 
@@ -17,7 +20,28 @@ class TurnPlan(BaseModel):
     fact_keys: list[str] = Field(max_length=12)
 
 
+def simple_question(case, message):
+    # Obsłużyć wyłącznie krótkie, jednoznaczne pytania o objawy.
+    text = normalize_test_name(message)
+    patterns = (
+        r"od kiedy (?:to trwa|trwaja (?:te )?dolegliwosci|boli(?: pana| pania)?|ma pan(?:i)? te dolegliwosci)",
+        r"jak dlugo (?:to trwa|trwaja (?:te )?dolegliwosci)",
+        r"co (?:sie dzieje|pana sprowadza|pania sprowadza)",
+        r"(?:jakie objawy (?:pan|pani) (?:ma|odczuwa)|co (?:panu|pani) dolega)",
+    )
+    if any(re.fullmatch(pattern, text) for pattern in patterns):
+        return TurnPlan(intent="question", questions=[message], fact_keys=list(select_facts(case, message)))
+    return None
+
+
 def plan_turn(case, history):
+    topic = followup_topic(history)
+    facts = followup_facts(case, history) if topic else []
+    if topic and facts:
+        return TurnPlan(intent="question", questions=[history[-1]["content"]], fact_keys=facts)
+    direct = simple_question(case, history[-1]["content"])
+    if direct:
+        return direct
     schema = TurnPlan.model_json_schema()
     schema["properties"]["fact_keys"]["items"] = {"type": "string", "enum": list(case["symptoms"])}
     payload = {
@@ -77,7 +101,7 @@ def plan_turn(case, history):
         "think": False,
         "stream": False,
         "keep_alive": "30m",
-        "options": {"temperature": 0, "num_predict": 240, "num_ctx": 8192},
+        "options": {"temperature": 0, "num_predict": 120, "num_ctx": 4096},
     }
     try:
         request = Request(OLLAMA_URL + "/api/chat", data=json.dumps(payload).encode(),

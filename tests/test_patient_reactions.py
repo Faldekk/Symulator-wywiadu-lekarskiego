@@ -145,7 +145,9 @@ class PatientReactionTests(unittest.TestCase):
 
         payload = json.loads(generate.call_args.args[0].data)
         self.assertIn(case['symptoms']['onset'], payload['messages'][0]['content'])
-        self.assertEqual(payload['messages'][-3:], history)
+        transcript = payload['messages'][-1]['content']
+        for turn in history:
+            self.assertIn(turn['content'], transcript)
         self.assertNotIn('diagnosis:', payload['messages'][0]['content'])
 
     def test_api_accepts_twenty_turn_pairs(self):

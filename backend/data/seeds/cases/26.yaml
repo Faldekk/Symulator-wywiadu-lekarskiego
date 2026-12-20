@@ -7,6 +7,8 @@ profile:
   context:
   - Częste wizyty w toalecie przeszkadzają jej w pracy.
   - Poza pieczeniem i parciem nie zauważa pogorszenia ogólnego samopoczucia.
+  - Podczas wizyty zależy jej na zrozumieniu kolejnych kroków i tego, kiedy zgłosić
+    się ponownie.
 fact_labels:
   detail_1: Charakter objawów
   detail_2: Okoliczności

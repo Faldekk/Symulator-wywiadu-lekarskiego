@@ -7,6 +7,8 @@ profile:
   context:
   - Mimo dolegliwości nadal je produkty zawierające gluten.
   - Luźniejsze ubrania zwróciły uwagę na spadek masy ciała.
+  - Podczas wizyty zależy jej na zrozumieniu kolejnych kroków i tego, kiedy zgłosić
+    się ponownie.
 fact_labels:
   detail_1: Charakter objawów
   detail_2: Okoliczności
@@ -38,10 +40,6 @@ conversation:
     - wzdeci
     - przewl
     - biegun
-    - leki
-    - suplementy
-    - co pan przyjmuje
-    - co pani przyjmuje
     detail_2:
     - chudni
     - mimo

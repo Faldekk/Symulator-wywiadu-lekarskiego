@@ -7,6 +7,8 @@ profile:
   context:
   - Późna kolacja często wypada tuż przed położeniem się do łóżka.
   - Chce wiedzieć, skąd bierze się pieczenie i kwaśny smak.
+  - Podczas wizyty zależy mu na zrozumieniu kolejnych kroków i tego, kiedy zgłosić
+    się ponownie.
 fact_labels:
   detail_1: Charakter objawów
   detail_2: Okoliczności

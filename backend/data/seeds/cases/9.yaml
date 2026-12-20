@@ -11,6 +11,8 @@ profile:
   context:
   - Po operacji żołądka miała zaleconą suplementację.
   - Przez kilka miesięcy nie uzupełniała preparatów, a mrowienie nasilało niepokój.
+  - Podczas wizyty zależy jej na zrozumieniu kolejnych kroków i tego, kiedy zgłosić
+    się ponownie.
 fact_labels:
   detail_1: Charakter objawów
   detail_2: Okoliczności

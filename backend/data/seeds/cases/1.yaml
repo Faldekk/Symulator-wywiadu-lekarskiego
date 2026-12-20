@@ -6,6 +6,7 @@ source:
   condition_date: '2013-05-30'
   observation_date: '2019-06-06'
   reference: https://doi.org/10.2337/dc26-S002
+  clinical_context: https://www.nhs.uk/conditions/type-2-diabetes/symptoms/
 fact_labels:
   distinction: Dodatkowe informacje
   family: Wywiad rodzinny
@@ -71,6 +72,8 @@ profile:
   context:
   - Na kontrolę zgłosił się po rozmowie z ojcem o badaniach.
   - Przy pracy przy biurku często pomija spacer w dni robocze.
+  - Podczas wizyty zależy mu na zrozumieniu kolejnych kroków i tego, kiedy zgłosić
+    się ponownie.
 indications:
   hba1c:
   - family

@@ -7,6 +7,8 @@ profile:
   context:
   - Obserwuje nawroty dolegliwości od miesięcy.
   - Stara się ustalić, czy ból zależy od wypróżnienia i zmiany konsystencji stolca.
+  - Podczas wizyty zależy jej na zrozumieniu kolejnych kroków i tego, kiedy zgłosić
+    się ponownie.
 fact_labels:
   detail_1: Charakter objawów
   detail_2: Okoliczności

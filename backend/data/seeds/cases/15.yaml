@@ -10,6 +10,8 @@ profile:
   context:
   - Nie wiązał kaszlu z lekiem, dopóki nie zapytano go o datę zmiany terapii.
   - Nie przerwał samodzielnie przyjmowania ramiprylu.
+  - Podczas wizyty zależy mu na zrozumieniu kolejnych kroków i tego, kiedy zgłosić
+    się ponownie.
 fact_labels:
   detail_1: Charakter objawów
   detail_2: Okoliczności

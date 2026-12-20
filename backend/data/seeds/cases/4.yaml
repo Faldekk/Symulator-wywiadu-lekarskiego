@@ -5,6 +5,7 @@ source:
   patient: 10bb8914-0338-90ea-87ff-9231ff231563
   condition_date: '1991-05-03'
   observation_date: '1999-06-18'
+  clinical_context: https://www.nhs.uk/conditions/type-2-diabetes/symptoms/
 fact_labels:
   distinction: Dodatkowe informacje
   onset: Początek objawów
@@ -78,6 +79,8 @@ profile:
   context:
   - Pragnienie zauważa także w pracy, gdzie coraz częściej sięga po wodę.
   - Nocne wyjścia do toalety przerywają mu sen.
+  - Podczas wizyty zależy mu na zrozumieniu kolejnych kroków i tego, kiedy zgłosić
+    się ponownie.
 indications:
   hba1c:
   - thirst

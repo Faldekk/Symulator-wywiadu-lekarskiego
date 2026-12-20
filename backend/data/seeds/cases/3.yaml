@@ -73,6 +73,8 @@ profile:
   context:
   - Po wcześniejszej wizycie próbował mierzyć ciśnienie, ale bez stałych godzin.
   - Na konsultację przyszedł bez zapisanych odczytów.
+  - Podczas wizyty zależy mu na zrozumieniu kolejnych kroków i tego, kiedy zgłosić
+    się ponownie.
 indications:
   pressure:
   - timing

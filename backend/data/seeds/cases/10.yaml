@@ -7,6 +7,8 @@ profile:
   context:
   - Marznięcie i suchą skórę początkowo tłumaczyła pogodą.
   - Dopiero połączenie ich ze zmęczeniem skłoniło ją do wizyty.
+  - Podczas wizyty zależy jej na zrozumieniu kolejnych kroków i tego, kiedy zgłosić
+    się ponownie.
 fact_labels:
   detail_1: Charakter objawów
   detail_2: Okoliczności
