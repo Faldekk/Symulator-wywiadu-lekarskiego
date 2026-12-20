@@ -121,3 +121,7 @@ Sprawdzić [wdrożenie na serwerze](docs/deployment.md). Użyć compose.deploy.y
 Przeczytać [wyniki poprawek rozmowy i wdrożenia](docs/poprawki-wdrozenia.md). Zachować świadomość ograniczeń modelu i odpowiedzi awaryjnych przy przeprosinach.
 
 Sprawdzić [wyniki Docker Scout](docs/docker-scout.md). Odczytać pozostałe zgłoszenia bez dostępnych poprawek i ponawiać skan po aktualizacjach.
+
+## Wydanie prototypowe
+
+Pobrać paczkę z [GitHub Releases](https://github.com/Faldekk/Symulator-wywiadu-lekarskiego/releases). Uruchomić według [START_PROTOTYP.md](START_PROTOTYP.md). Wymagać Dockera i pobrania modelu. Uwzględnić ograniczenia wydania alpha.
